@@ -16,50 +16,59 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::create([
-            'nom' => 'Admin Plateforme',
-            'email' => 'admin@agrogest.test',
-            'password' => Hash::make('password'),
-            'is_platform_admin' => true,
-            'statut' => 'actif',
-        ]);
+        $admin = User::updateOrCreate(
+            ['email' => 'admin@agrogest.test'],
+            [
+                'nom' => 'Admin Plateforme',
+                'password' => Hash::make('password'),
+                'is_platform_admin' => true,
+                'statut' => 'actif',
+            ]
+        );
 
-        $gestionnaire = User::create([
-            'nom' => 'Gestionnaire Demo',
-            'email' => 'gestionnaire@agrogest.test',
-            'password' => Hash::make('password'),
-            'is_platform_admin' => false,
-            'statut' => 'actif',
-        ]);
+        $gestionnaire = User::updateOrCreate(
+            ['email' => 'gestionnaire@agrogest.test'],
+            [
+                'nom' => 'Gestionnaire Demo',
+                'password' => Hash::make('password'),
+                'is_platform_admin' => false,
+                'statut' => 'actif',
+            ]
+        );
 
-        $agent = User::create([
-            'nom' => 'Agent Demo',
-            'email' => 'agent@agrogest.test',
-            'password' => Hash::make('password'),
-            'is_platform_admin' => false,
-            'statut' => 'actif',
-        ]);
+        $agent = User::updateOrCreate(
+            ['email' => 'agent@agrogest.test'],
+            [
+                'nom' => 'Agent Demo',
+                'password' => Hash::make('password'),
+                'is_platform_admin' => false,
+                'statut' => 'actif',
+            ]
+        );
 
-        $exploitation = Exploitation::create([
-            'nom' => 'Ferme Maraichere Andoharanofotsy',
-            'localisation' => 'Antananarivo',
-            'type' => 'maraichage',
-            'superficie' => 2.50,
-            'statut' => 'actif',
-            'created_by' => $gestionnaire->id,
-        ]);
+        $exploitation = Exploitation::firstOrCreate(
+            ['nom' => 'Ferme Maraichere Andoharanofotsy', 'created_by' => $gestionnaire->id],
+            [
+                'localisation' => 'Antananarivo',
+                'type' => 'maraichage',
+                'superficie' => 2.50,
+                'statut' => 'actif',
+            ]
+        );
 
-        ExploitationUser::create([
+        ExploitationUser::firstOrCreate([
             'user_id' => $gestionnaire->id,
             'exploitation_id' => $exploitation->id,
+        ], [
             'role' => RoleExploitation::Gestionnaire->value,
             'statut' => StatutMembre::Actif->value,
             'date_adhesion' => now()->toDateString(),
         ]);
 
-        ExploitationUser::create([
+        ExploitationUser::firstOrCreate([
             'user_id' => $agent->id,
             'exploitation_id' => $exploitation->id,
+        ], [
             'role' => RoleExploitation::Agent->value,
             'statut' => StatutMembre::Actif->value,
             'date_adhesion' => now()->toDateString(),
@@ -72,11 +81,11 @@ class DatabaseSeeder extends Seeder
             ['nom' => 'Millilitre', 'symbole' => 'mL', 'categorie' => 'volume', 'facteur_conversion' => 0.001],
             ['nom' => 'Pièce', 'symbole' => 'pc', 'categorie' => 'nombre', 'facteur_conversion' => 1],
         ] as $u) {
-            UniteMesure::create($u);
+            UniteMesure::firstOrCreate(['symbole' => $u['symbole']], $u);
         }
 
         foreach (['Tomate', 'Laitue', 'Carotte', 'Chou', 'Oignon'] as $nom) {
-            Culture::create(['nom' => $nom, 'actif' => true]);
+            Culture::firstOrCreate(['nom' => $nom], ['actif' => true]);
         }
     }
 }
