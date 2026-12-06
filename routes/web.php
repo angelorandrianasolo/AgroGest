@@ -1,7 +1,69 @@
 <?php
 
+use App\Http\Controllers\Web\AuthController;
+use App\Http\Controllers\Web\CampagneController;
+use App\Http\Controllers\Web\DashboardController;
+use App\Http\Controllers\Web\ExploitationController;
+use App\Http\Controllers\Web\ParcelleController;
+use App\Http\Controllers\Web\RecolteController;
+use App\Http\Controllers\Web\StockController;
+use App\Http\Controllers\Web\ActiviteController;
+use App\Http\Controllers\Web\ObservationController;
+use App\Http\Controllers\Web\TraitementController;
+use App\Http\Controllers\Web\FinanceController;
+use App\Http\Controllers\Web\PrevisionController;
+use App\Http\Controllers\Web\MembreController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', fn () => redirect()->route('dashboard'));
+
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/exploitations', [ExploitationController::class, 'index'])->name('exploitations.index');
+    Route::get('/exploitations/create', [ExploitationController::class, 'create'])->name('exploitations.create');
+    Route::post('/exploitations', [ExploitationController::class, 'store'])->name('exploitations.store');
+
+    Route::middleware('exploitation.access')->group(function () {
+    Route::get('/exploitations/{exploitation}', [ExploitationController::class, 'show'])->name('exploitations.show');
+
+    Route::get('/exploitations/{exploitation}/parcelles', [ParcelleController::class, 'index'])->name('parcelles.index');
+    Route::post('/exploitations/{exploitation}/parcelles', [ParcelleController::class, 'store'])->name('parcelles.store');
+
+    Route::get('/exploitations/{exploitation}/campagnes', [CampagneController::class, 'index'])->name('campagnes.index');
+    Route::post('/exploitations/{exploitation}/campagnes', [CampagneController::class, 'store'])->name('campagnes.store');
+    Route::post('/exploitations/{exploitation}/campagnes/{campagne}/demarrer', [CampagneController::class, 'demarrer'])->name('campagnes.demarrer');
+
+    Route::get('/exploitations/{exploitation}/stocks', [StockController::class, 'index'])->name('stocks.index');
+    Route::post('/exploitations/{exploitation}/stocks', [StockController::class, 'storeIntrant'])->name('stocks.storeIntrant');
+    Route::post('/exploitations/{exploitation}/mouvements-stock', [StockController::class, 'storeMouvement'])->name('stocks.mouvements.store');
+
+    Route::get('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'index'])->name('recoltes.index');
+    Route::post('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'store'])->name('recoltes.store');
+    Route::post('/exploitations/{exploitation}/recoltes/{recolte}/valider', [RecolteController::class, 'valider'])->name('recoltes.valider');
+    Route::post('/exploitations/{exploitation}/recoltes/{recolte}/rejeter', [RecolteController::class, 'rejeter'])->name('recoltes.rejeter');
+
+    Route::get('/exploitations/{exploitation}/activites', [ActiviteController::class, 'index'])->name('activites.index');
+    Route::post('/exploitations/{exploitation}/activites', [ActiviteController::class, 'store'])->name('activites.store');
+
+    Route::get('/exploitations/{exploitation}/observations', [ObservationController::class, 'index'])->name('observations.index');
+    Route::post('/exploitations/{exploitation}/observations', [ObservationController::class, 'store'])->name('observations.store');
+
+    Route::get('/exploitations/{exploitation}/traitements', [TraitementController::class, 'index'])->name('traitements.index');
+    Route::post('/exploitations/{exploitation}/traitements', [TraitementController::class, 'store'])->name('traitements.store');
+
+    Route::get('/exploitations/{exploitation}/finances', [FinanceController::class, 'index'])->name('finances.index');
+    Route::post('/exploitations/{exploitation}/finances', [FinanceController::class, 'store'])->name('finances.store');
+
+    Route::get('/exploitations/{exploitation}/previsions', [PrevisionController::class, 'index'])->name('previsions.index');
+    Route::post('/exploitations/{exploitation}/previsions', [PrevisionController::class, 'store'])->name('previsions.store');
+
+    Route::get('/exploitations/{exploitation}/membres', [MembreController::class, 'index'])->name('membres.index');
+    Route::post('/exploitations/{exploitation}/membres', [MembreController::class, 'store'])->name('membres.store');
+    Route::post('/exploitations/{exploitation}/membres/affecter-campagne', [MembreController::class, 'affecterCampagne'])->name('membres.affecter');
+    });
 });
