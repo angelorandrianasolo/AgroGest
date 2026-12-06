@@ -13,7 +13,7 @@ class Traitement extends Model
     protected $fillable = [
         'exploitation_id', 'campagne_id', 'activite_id', 'intrant_id', 'user_id',
         'produit_snapshot', 'substance_active_snapshot', 'quantite_appliquee', 'unite_id',
-        'date_traitement', 'dar_jours_snapshot', 'date_recolte_autorisee', 'mouvement_stock_id',
+        'date_traitement', 'dar_jours_snapshot', 'date_recolte_autorisee', 'mouvement_stock_id', 'photo_preuve_path',
     ];
 
     protected function casts(): array
