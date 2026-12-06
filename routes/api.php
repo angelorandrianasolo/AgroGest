@@ -1,8 +1,18 @@
 <?php
 
+use App\Http\Controllers\Api\RecolteController;
+use App\Http\Controllers\Api\StockController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/exploitations/{exploitation}/stocks', [StockController::class, 'index']);
+    Route::post('/exploitations/{exploitation}/mouvements-stock', [StockController::class, 'storeMouvement']);
+
+    Route::get('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'index']);
+    Route::post('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'store']);
+});

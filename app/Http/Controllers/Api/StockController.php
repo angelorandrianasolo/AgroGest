@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreMouvementStockRequest;
+use App\Http\Resources\MouvementStockResource;
+use App\Models\Exploitation;
+use App\Models\Stock;
+use App\Services\StockService;
+use Illuminate\Http\Request;
+
+class StockController extends Controller
+{
+    public function index(Request $request, Exploitation $exploitation)
+    {
+        abort_unless($request->user()->estMembreActif($exploitation->id) || $request->user()->is_platform_admin, 403);
+
+        $stocks = Stock::query()
+            ->where('exploitation_id', $exploitation->id)
+            ->with('intrant')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json(['data' => $stocks]);
+    }
+
+    public function storeMouvement(StoreMouvementStockRequest $request, Exploitation $exploitation, StockService $service)
+    {
+        $user = $request->user();
+        abort_unless($user->estMembreActif($exploitation->id), 403);
+
+        $data = $request->validated();
+        $data['stock_id'] = $request->integer('stock_id');
+
+        // Autorisation simple: entrées/ajustements réservés au gestionnaire
+        $type = $data['type_mouvement'];
+        $gestionnaireSeulement = in_array($type, ['entree', 'ajustement_positif', 'ajustement_negatif', 'sortie'], true);
+        if ($gestionnaireSeulement) {
+            abort_unless($user->estGestionnaire($exploitation->id), 403);
+        } else {
+            // consommation: gestionnaire ou agent membre (permission campagne vérifiée côté UI/service plus tard)
+            abort_unless($user->estMembreActif($exploitation->id), 403);
+        }
+
+        $mouvement = $service->enregistrerMouvement($data, $user, $exploitation);
+
+        return (new MouvementStockResource($mouvement))
+            ->response()
+            ->setStatusCode(201);
+    }
+}
