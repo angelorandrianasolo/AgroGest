@@ -102,6 +102,9 @@ class RecolteService
     public function valider(Recolte $recolte, User $validateur): Recolte
     {
         return DB::transaction(function () use ($recolte, $validateur) {
+            if ($recolte->statut !== StatutRecolte::EnAttente) {
+                throw ValidationException::withMessages(['statut' => 'Seule une récolte en attente peut être validée.']);
+            }
             $this->verifierDar($recolte->campagne_id, $recolte->date_recolte->format('Y-m-d'));
             $avant = $recolte->toArray();
 
@@ -120,6 +123,9 @@ class RecolteService
     public function rejeter(Recolte $recolte, User $validateur, string $motif): Recolte
     {
         return DB::transaction(function () use ($recolte, $validateur, $motif) {
+            if ($recolte->statut !== StatutRecolte::EnAttente) {
+                throw ValidationException::withMessages(['statut' => 'Seule une récolte en attente peut être rejetée.']);
+            }
             $avant = $recolte->toArray();
             $recolte->update([
                 'statut' => StatutRecolte::Rejetee->value,
@@ -135,6 +141,9 @@ class RecolteService
     public function corrigerValidee(Recolte $recolte, User $gestionnaire, array $data, string $motif): Recolte
     {
         return DB::transaction(function () use ($recolte, $gestionnaire, $data, $motif) {
+            if ($recolte->statut !== StatutRecolte::Validee) {
+                throw ValidationException::withMessages(['statut' => 'Seule une récolte validée peut être corrigée par ce flux.']);
+            }
             $this->verifierDar($recolte->campagne_id, $data['date_recolte'] ?? $recolte->date_recolte->format('Y-m-d'));
             $avant = $recolte->toArray();
 
