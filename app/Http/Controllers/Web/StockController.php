@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Http\Controllers\Web;
+
+use App\Enums\TypeMouvementStock;
+use App\Http\Controllers\Controller;
+use App\Models\Exploitation;
+use App\Models\Intrant;
+use App\Models\MouvementStock;
+use App\Models\Stock;
+use App\Models\UniteMesure;
+use App\Services\StockService;
+use Illuminate\Http\Request;
+
+class StockController extends Controller
+{
+    public function index(Request $request, Exploitation $exploitation)
+    {
+        abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
+        $stocks = Stock::where('exploitation_id', $exploitation->id)->with('intrant.unite')->get();
+        $intrants = Intrant::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
+        $unites = UniteMesure::orderBy('nom')->get();
+        $mouvements = MouvementStock::where('exploitation_id', $exploitation->id)->with(['stock.intrant','user'])->latest('date_mouvement')->limit(20)->get();
+        $types = array_column(TypeMouvementStock::cases(), 'value');
+        return view('stocks.index', compact('exploitation','stocks','intrants','unites','mouvements','types'));
+    }
+
+    public function storeIntrant(Request $request, Exploitation $exploitation)
+    {
+        abort_unless($request->user()->estGestionnaire($exploitation->id), 403);
+        $data = $request->validate([
+            'nom' => ['required','string','max:150'],
+            'categorie' => ['nullable','string','max:50'],
+            'unite_id' => ['required','integer','exists:unites_mesure,id'],
+            'is_phytosanitaire' => ['nullable','boolean'],
+            'substance_active' => ['nullable','string','max:150'],
+            'delai_avant_recolte_jours' => ['nullable','integer','min:0'],
+            'seuil_alerte' => ['nullable','numeric','min:0'],
+        ]);
+        $data['exploitation_id'] = $exploitation->id;
+        $data['is_phytosanitaire'] = (bool)($data['is_phytosanitaire'] ?? false);
+        $intrant = Intrant::create($data);
+        Stock::create([
+            'exploitation_id' => $exploitation->id,
+            'intrant_id' => $intrant->id,
+            'quantite_disponible' => 0,
+            'seuil_alerte' => $data['seuil_alerte'] ?? null,
+        ]);
+        return back()->with('success', 'Intrant et stock créés.');
+    }
+
+    public function storeMouvement(Request $request, Exploitation $exploitation, StockService $service)
+    {
+        abort_unless($request->user()->estMembreActif($exploitation->id), 403);
+        $data = $request->validate([
+            'stock_id' => ['required','integer','exists:stocks,id'],
+            'campagne_id' => ['nullable','integer','exists:campagnes,id'],
+            'unite_id' => ['required','integer','exists:unites_mesure,id'],
+            'type_mouvement' => ['required','string'],
+            'quantite' => ['required','numeric','gt:0'],
+            'motif' => ['nullable','string','max:255'],
+        ]);
+
+        $type = $data['type_mouvement'];
+        $gestionnaireSeulement = in_array($type, ['entree','ajustement_positif','ajustement_negatif','sortie'], true);
+        if ($gestionnaireSeulement) {
+            abort_unless($request->user()->estGestionnaire($exploitation->id), 403);
+        }
+        $service->enregistrerMouvement($data, $request->user(), $exploitation);
+        return back()->with('success', 'Mouvement enregistré.');
+    }
+}
