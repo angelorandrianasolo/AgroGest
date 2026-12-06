@@ -1,0 +1,95 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: agrogest-app
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-agrogest}
+      DB_USERNAME: ${DB_USERNAME:-agrogest}
+      DB_PASSWORD: ${DB_PASSWORD:-agrogest}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - agrogest
+
+  web:
+    image: nginx:1.27-alpine
+    container_name: agrogest-web
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - agrogest
+
+  db:
+    image: mysql:8.0
+    container_name: agrogest-db
+    ports:
+      - "${FORWARD_DB_PORT:-3307}:3306"
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-agrogest}
+      MYSQL_USER: ${DB_USERNAME:-agrogest}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-agrogest}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - agrogest
+
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: agrogest-queue
+    working_dir: /var/www/html
+    command: php artisan queue:work --verbose --tries=3 --timeout=90
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-agrogest}
+      DB_USERNAME: ${DB_USERNAME:-agrogest}
+      DB_PASSWORD: ${DB_PASSWORD:-agrogest}
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        condition: service_started
+    networks:
+      - agrogest
+
+volumes:
+  db_data:
+
+networks:
+  agrogest:
+    driver: bridge
