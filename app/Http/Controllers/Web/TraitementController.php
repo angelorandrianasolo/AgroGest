@@ -15,9 +15,17 @@ class TraitementController extends Controller
 {
     public function index(Request $request, Exploitation $exploitation)
     {
-        abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
-        $traitements = Traitement::where('exploitation_id', $exploitation->id)->with(['campagne','intrant','user','unite'])->latest('date_traitement')->get();
-        $campagnes = Campagne::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
+        $user = $request->user();
+        abort_unless($user->is_platform_admin || $user->estMembreActif($exploitation->id), 403);
+        $tq = Traitement::where('exploitation_id', $exploitation->id)->with(['campagne','intrant','user','unite'])->latest('date_traitement');
+        $campagnesQ = Campagne::where('exploitation_id', $exploitation->id)->orderBy('nom');
+        if ($user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
+            $ids = $user->campagnesAffectees()->wherePivot('actif', true)->pluck('campagnes.id');
+            $tq->whereIn('campagne_id', $ids);
+            $campagnesQ->whereIn('id', $ids);
+        }
+        $traitements = $tq->get();
+        $campagnes = $campagnesQ->get();
         $intrants = Intrant::where('exploitation_id', $exploitation->id)->where('is_phytosanitaire', true)->where('actif', true)->orderBy('nom')->get();
         $unites = UniteMesure::orderBy('nom')->get();
         return view('traitements.index', compact('exploitation','traitements','campagnes','intrants','unites'));
@@ -37,8 +45,7 @@ class TraitementController extends Controller
         ]);
         $campagne = Campagne::where('id', $data['campagne_id'])->where('exploitation_id', $exploitation->id)->firstOrFail();
         if ($user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
-            $affecte = $user->campagnesAffectees()->where('campagnes.id', $campagne->id)->wherePivot('actif', true)->exists();
-            abort_unless($affecte, 403);
+            abort_unless($user->peutSurCampagne($campagne->id, 'peut_enregistrer_traitements'), 403, 'Affectation ou permission manquante sur cette campagne.');
         }
         $data['exploitation_id'] = $exploitation->id;
         if ($request->hasFile('photo_preuve')) {

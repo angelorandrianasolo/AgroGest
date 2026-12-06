@@ -21,7 +21,13 @@ class TraitementService
                 throw ValidationException::withMessages(['intrant_id' => 'L\'intrant sélectionné n\'est pas phytosanitaire.']);
             }
 
-            $dar = (int) ($intrant->delai_avant_recolte_jours ?? 0);
+            if ($intrant->delai_avant_recolte_jours === null) {
+                throw ValidationException::withMessages(['intrant_id' => 'DAR manquant pour cet intrant phytosanitaire. Traitement refusé (aucune valeur réglementaire inventée).']);
+            }
+            $dar = (int) $intrant->delai_avant_recolte_jours;
+            if ($dar < 0) {
+                throw ValidationException::withMessages(['intrant_id' => 'DAR invalide.']);
+            }
             $dateTraitement = Carbon::parse($data['date_traitement'])->startOfDay();
             $dateAutorisee = $dateTraitement->copy()->addDays($dar);
 

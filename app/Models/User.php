@@ -90,4 +90,20 @@ class User extends Authenticatable
 
         return $membre?->role;
     }
+
+    public function peutSurCampagne(int $campagneId, string $permission): bool
+    {
+        $campagne = \App\Models\Campagne::find($campagneId);
+        if (! $campagne) return false;
+        if ($this->is_platform_admin) return true;
+        if ($this->estGestionnaire($campagne->exploitation_id)) return true;
+        if (! $this->estMembreActif($campagne->exploitation_id)) return false;
+
+        $aff = $this->campagnesAffectees()
+            ->where('campagnes.id', $campagneId)
+            ->wherePivot('actif', true)
+            ->first();
+        if (! $aff) return false;
+        return (bool) $aff->pivot->{$permission};
+    }
 }

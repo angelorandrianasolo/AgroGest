@@ -33,14 +33,12 @@ class StockController extends Controller
         $data = $request->validated();
         $data['stock_id'] = $request->integer('stock_id');
 
-        // Autorisation simple: entrées/ajustements réservés au gestionnaire
         $type = $data['type_mouvement'];
         $gestionnaireSeulement = in_array($type, ['entree', 'ajustement_positif', 'ajustement_negatif', 'sortie'], true);
         if ($gestionnaireSeulement) {
             abort_unless($user->estGestionnaire($exploitation->id), 403);
-        } else {
-            // consommation: gestionnaire ou agent membre (permission campagne vérifiée côté UI/service plus tard)
-            abort_unless($user->estMembreActif($exploitation->id), 403);
+        } elseif ($type === 'consommation' && $user->roleDansExploitation($exploitation->id) === 'agent' && ! $user->is_platform_admin) {
+            abort_unless(!empty($data['campagne_id']) && $user->peutSurCampagne((int) $data['campagne_id'], 'peut_enregistrer_traitements'), 403);
         }
 
         $mouvement = $service->enregistrerMouvement($data, $user, $exploitation);

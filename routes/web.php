@@ -46,6 +46,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'store'])->name('recoltes.store');
     Route::post('/exploitations/{exploitation}/recoltes/{recolte}/valider', [RecolteController::class, 'valider'])->name('recoltes.valider');
     Route::post('/exploitations/{exploitation}/recoltes/{recolte}/rejeter', [RecolteController::class, 'rejeter'])->name('recoltes.rejeter');
+    Route::post('/exploitations/{exploitation}/recoltes/{recolte}/resoumettre', [RecolteController::class, 'resoumettre'])->name('recoltes.resoumettre');
+    Route::post('/exploitations/{exploitation}/recoltes/{recolte}/annuler', [RecolteController::class, 'annuler'])->name('recoltes.annuler');
+    Route::post('/exploitations/{exploitation}/recoltes/{recolte}/corriger', [RecolteController::class, 'corriger'])->name('recoltes.corriger');
 
     Route::get('/exploitations/{exploitation}/activites', [ActiviteController::class, 'index'])->name('activites.index');
     Route::post('/exploitations/{exploitation}/activites', [ActiviteController::class, 'store'])->name('activites.store');
@@ -64,6 +67,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/exploitations/{exploitation}/membres', [MembreController::class, 'index'])->name('membres.index');
     Route::post('/exploitations/{exploitation}/membres', [MembreController::class, 'store'])->name('membres.store');
+    Route::post('/exploitations/{exploitation}/membres/{user}', [MembreController::class, 'update'])->name('membres.update');
     Route::post('/exploitations/{exploitation}/membres/affecter-campagne', [MembreController::class, 'affecterCampagne'])->name('membres.affecter');
     });
 });

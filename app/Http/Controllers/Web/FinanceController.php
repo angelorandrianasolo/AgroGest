@@ -13,7 +13,7 @@ class FinanceController extends Controller
 {
     public function index(Request $request, Exploitation $exploitation)
     {
-        abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
+        abort_unless($request->user()->is_platform_admin || $request->user()->estGestionnaire($exploitation->id), 403);
         $operations = OperationFinanciere::where('exploitation_id', $exploitation->id)->with(['campagne','user'])->latest('date_operation')->get();
         $campagnes = Campagne::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
         $recettes = (float) $operations->where('type', TypeOperationFinanciere::Recette)->sum('montant');

@@ -8,6 +8,8 @@ use App\Models\Exploitation;
 use App\Models\MouvementStock;
 use App\Models\Stock;
 use App\Models\User;
+use App\Models\Campagne;
+use App\Models\UniteMesure;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -20,27 +22,33 @@ class StockService
                 ->where('id', $data['stock_id'])
                 ->where('exploitation_id', $exploitation->id)
                 ->lockForUpdate()
+                ->with('intrant.unite')
                 ->firstOrFail();
 
             $type = $data['type_mouvement'];
             $quantite = (float) $data['quantite'];
-
             if ($quantite <= 0) {
                 throw ValidationException::withMessages(['quantite' => 'La quantité doit être positive.']);
-            }
-
-            // Règles simples de permissions métier (complétées par Policy côté contrôleur)
-            if (in_array($type, [TypeMouvementStock::Entree->value, TypeMouvementStock::AjustementPositif->value], true)) {
-                // réservé gestionnaire (contrôlé aussi par Policy)
             }
 
             if ($type === TypeMouvementStock::Consommation->value) {
                 if (empty($data['campagne_id'])) {
                     throw ValidationException::withMessages(['campagne_id' => 'La campagne est obligatoire pour une consommation.']);
                 }
+                Campagne::where('id', $data['campagne_id'])
+                    ->where('exploitation_id', $exploitation->id)
+                    ->firstOrFail();
+            } elseif (!empty($data['campagne_id'])) {
+                Campagne::where('id', $data['campagne_id'])
+                    ->where('exploitation_id', $exploitation->id)
+                    ->firstOrFail();
             }
 
-            $delta = $this->delta($type, $quantite);
+            $unite = UniteMesure::findOrFail($data['unite_id']);
+            $uniteStock = $stock->intrant?->unite;
+            $quantiteStock = $this->convertirVersUniteStock($quantite, $unite, $uniteStock);
+
+            $delta = $this->delta($type, $quantiteStock);
             $nouveauSolde = (float) $stock->quantite_disponible + $delta;
 
             if ($nouveauSolde < 0) {
@@ -73,6 +81,27 @@ class StockService
 
             return $mouvement;
         });
+    }
+
+    private function convertirVersUniteStock(float $quantite, UniteMesure $uniteMouvement, ?UniteMesure $uniteStock): float
+    {
+        if (! $uniteStock) {
+            return $quantite;
+        }
+        if ($uniteMouvement->id === $uniteStock->id) {
+            return $quantite;
+        }
+        if (($uniteMouvement->categorie ?? null) !== ($uniteStock->categorie ?? null)) {
+            throw ValidationException::withMessages(['unite_id' => 'Unité incompatible avec l\'unité du stock.']);
+        }
+        // conversion via facteur vers unité de référence de la même catégorie
+        $facteurMvt = (float) ($uniteMouvement->facteur_conversion ?? 1);
+        $facteurStock = (float) ($uniteStock->facteur_conversion ?? 1);
+        if ($facteurStock <= 0) {
+            throw ValidationException::withMessages(['unite_id' => 'Facteur de conversion du stock invalide.']);
+        }
+        // quantité en unité de référence = quantite * facteurMvt ; puis en unité stock = / facteurStock
+        return ($quantite * $facteurMvt) / $facteurStock;
     }
 
     private function delta(string $type, float $quantite): float

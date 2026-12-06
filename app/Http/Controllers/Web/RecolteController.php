@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Web;
 
-use App\Enums\StatutRecolte;
 use App\Http\Controllers\Controller;
 use App\Models\Campagne;
 use App\Models\Exploitation;
@@ -24,7 +23,8 @@ class RecolteController extends Controller
 
     public function store(Request $request, Exploitation $exploitation, RecolteService $service)
     {
-        abort_unless($request->user()->estMembreActif($exploitation->id), 403);
+        $user = $request->user();
+        abort_unless($user->estMembreActif($exploitation->id), 403);
         $data = $request->validate([
             'campagne_id' => ['required','integer','exists:campagnes,id'],
             'unite_id' => ['required','integer','exists:unites_mesure,id'],
@@ -32,8 +32,11 @@ class RecolteController extends Controller
             'date_recolte' => ['required','date'],
         ]);
         $campagne = Campagne::where('id', $data['campagne_id'])->where('exploitation_id', $exploitation->id)->firstOrFail();
+        if ($user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
+            abort_unless($user->peutSurCampagne($campagne->id, 'peut_declarer_recoltes'), 403, 'Affectation ou permission manquante sur cette campagne.');
+        }
         $data['exploitation_id'] = $exploitation->id;
-        $service->declarer($data, $request->user());
+        $service->declarer($data, $user);
         return back()->with('success', 'Récolte déclarée (en attente de validation).');
     }
 
@@ -52,5 +55,48 @@ class RecolteController extends Controller
         $data = $request->validate(['motif_rejet' => ['required','string','max:255']]);
         $service->rejeter($recolte, $request->user(), $data['motif_rejet']);
         return back()->with('success', 'Récolte rejetée.');
+    }
+
+    public function resoumettre(Request $request, Exploitation $exploitation, Recolte $recolte, RecolteService $service)
+    {
+        $user = $request->user();
+        abort_unless($user->estMembreActif($exploitation->id), 403);
+        abort_unless($recolte->exploitation_id === $exploitation->id, 403);
+        $data = $request->validate([
+            'quantite' => ['required','numeric','gt:0'],
+            'date_recolte' => ['required','date'],
+            'unite_id' => ['required','integer','exists:unites_mesure,id'],
+            'motif' => ['nullable','string','max:255'],
+        ]);
+        if ($user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
+            abort_unless($user->peutSurCampagne($recolte->campagne_id, 'peut_declarer_recoltes'), 403);
+        }
+        $service->resoumettre($recolte, $user, $data);
+        return back()->with('success', 'Récolte corrigée et resoumise.');
+    }
+
+    public function annuler(Request $request, Exploitation $exploitation, Recolte $recolte, RecolteService $service)
+    {
+        $user = $request->user();
+        abort_unless($user->estMembreActif($exploitation->id), 403);
+        abort_unless($recolte->exploitation_id === $exploitation->id, 403);
+        $data = $request->validate(['motif' => ['nullable','string','max:255']]);
+        $service->annuler($recolte, $user, $data['motif'] ?? null);
+        return back()->with('success', 'Récolte annulée.');
+    }
+
+    public function corriger(Request $request, Exploitation $exploitation, Recolte $recolte, RecolteService $service)
+    {
+        $user = $request->user();
+        abort_unless($user->estGestionnaire($exploitation->id), 403);
+        abort_unless($recolte->exploitation_id === $exploitation->id, 403);
+        $data = $request->validate([
+            'quantite' => ['required','numeric','gt:0'],
+            'date_recolte' => ['required','date'],
+            'unite_id' => ['required','integer','exists:unites_mesure,id'],
+            'motif' => ['required','string','max:255'],
+        ]);
+        $service->corrigerValidee($recolte, $user, $data, $data['motif']);
+        return back()->with('success', 'Récolte validée corrigée (historisée).');
     }
 }

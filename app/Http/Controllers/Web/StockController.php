@@ -39,6 +39,13 @@ class StockController extends Controller
         ]);
         $data['exploitation_id'] = $exploitation->id;
         $data['is_phytosanitaire'] = (bool)($data['is_phytosanitaire'] ?? false);
+        if ($data['is_phytosanitaire'] && !array_key_exists('delai_avant_recolte_jours', $data)) {
+            return back()->withErrors(['delai_avant_recolte_jours' => 'Le DAR est obligatoire pour un intrant phytosanitaire.'])->withInput();
+        }
+        if (! $data['is_phytosanitaire']) {
+            $data['delai_avant_recolte_jours'] = null;
+            $data['substance_active'] = $data['substance_active'] ?? null;
+        }
         $intrant = Intrant::create($data);
         Stock::create([
             'exploitation_id' => $exploitation->id,
@@ -51,7 +58,8 @@ class StockController extends Controller
 
     public function storeMouvement(Request $request, Exploitation $exploitation, StockService $service)
     {
-        abort_unless($request->user()->estMembreActif($exploitation->id), 403);
+        $user = $request->user();
+        abort_unless($user->estMembreActif($exploitation->id), 403);
         $data = $request->validate([
             'stock_id' => ['required','integer','exists:stocks,id'],
             'campagne_id' => ['nullable','integer','exists:campagnes,id'],
@@ -64,9 +72,12 @@ class StockController extends Controller
         $type = $data['type_mouvement'];
         $gestionnaireSeulement = in_array($type, ['entree','ajustement_positif','ajustement_negatif','sortie'], true);
         if ($gestionnaireSeulement) {
-            abort_unless($request->user()->estGestionnaire($exploitation->id), 403);
+            abort_unless($user->estGestionnaire($exploitation->id), 403);
         }
-        $service->enregistrerMouvement($data, $request->user(), $exploitation);
+        if ($type === 'consommation' && $user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
+            abort_unless(!empty($data['campagne_id']) && $user->peutSurCampagne((int)$data['campagne_id'], 'peut_enregistrer_traitements'), 403, 'Affectation ou permission manquante sur cette campagne.');
+        }
+        $service->enregistrerMouvement($data, $user, $exploitation);
         return back()->with('success', 'Mouvement enregistré.');
     }
 }
