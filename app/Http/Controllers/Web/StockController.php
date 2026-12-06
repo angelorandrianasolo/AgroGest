@@ -20,9 +20,10 @@ class StockController extends Controller
         $stocks = Stock::where('exploitation_id', $exploitation->id)->with('intrant.unite')->get();
         $intrants = Intrant::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
         $unites = UniteMesure::orderBy('nom')->get();
+        $campagnes = \App\Models\Campagne::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
         $mouvements = MouvementStock::where('exploitation_id', $exploitation->id)->with(['stock.intrant','user'])->latest('date_mouvement')->limit(20)->get();
         $types = array_column(TypeMouvementStock::cases(), 'value');
-        return view('stocks.index', compact('exploitation','stocks','intrants','unites','mouvements','types'));
+        return view('stocks.index', compact('exploitation','stocks','intrants','unites','campagnes','mouvements','types'));
     }
 
     public function storeIntrant(Request $request, Exploitation $exploitation)

@@ -1,25 +1,46 @@
 @extends('layouts.app')
 @section('content')
-<div class="card"><h2>Activités — {{ $exploitation->nom }}</h2><a class="btn secondary" href="{{ route('exploitations.show',$exploitation) }}">Retour</a></div>
-<div class="card">
-  <h3>Nouvelle activité</h3>
-  <form method="POST" action="{{ route('activites.store',$exploitation) }}">@csrf
-    <label>Campagne</label>
-    <select name="campagne_id" required>@foreach($campagnes as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select>
-    <label>Type</label><input name="type" required placeholder="semis, irrigation, sarclage...">
-    <label>Date</label><input type="date" name="date_activite" value="{{ date('Y-m-d') }}" required>
-    <label>Coût (optionnel)</label><input type="number" step="0.01" min="0" name="cout">
-    <label>Description</label><textarea name="description"></textarea>
-    <button class="btn">Enregistrer</button>
-  </form>
+<div class="page-head reveal">
+    <div>
+        <a class="back-link" href="{{ route('exploitations.show', $exploitation) }}">← Retour à l'exploitation</a>
+        <div class="page-kicker">Module</div>
+        <h1>Activités — {{ $exploitation->nom }}</h1>
+        <p class="muted">Enregistrez les travaux réalisés sur vos campagnes (semis, irrigation, entretien...).</p>
+    </div>
 </div>
-<div class="card">
-  <h3>Historique</h3>
-  <table><tr><th>Date</th><th>Campagne</th><th>Type</th><th>Coût</th><th>Auteur</th></tr>
-  @forelse($activites as $a)
-    <tr><td>{{ $a->date_activite?->format('d/m/Y') }}</td><td>{{ $a->campagne?->nom }}</td><td>{{ $a->type }}</td><td>{{ $a->cout }}</td><td>{{ $a->user?->name }}</td></tr>
-  @empty <tr><td colspan="5">Aucune activité.</td></tr>
-  @endforelse
-  </table>
+
+<div class="card reveal delay-1">
+    <div class="card-header"><div><h3>Nouvelle activité</h3><p class="card-sub">L'activité est liée à une campagne de l'exploitation.</p></div></div>
+    <form method="POST" action="{{ route('activites.store', $exploitation) }}">
+        @csrf
+        <div class="grid">
+            <div class="form-row"><label>Campagne</label><select name="campagne_id" required>@foreach($campagnes as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select></div>
+            <div class="form-row"><label>Type</label><input name="type" value="{{ old('type') }}" required placeholder="Semis, irrigation, désherbage..."></div>
+            <div class="form-row"><label>Date</label><input type="date" name="date_activite" value="{{ old('date_activite', date('Y-m-d')) }}" required></div>
+            <div class="form-row"><label>Coût estimé (Ar)</label><input type="number" step="0.01" min="0" name="cout_estime" value="{{ old('cout_estime') }}"></div>
+        </div>
+        <div class="form-row"><label>Commentaire</label><textarea name="commentaire" placeholder="Détails utiles (optionnel)">{{ old('commentaire') }}</textarea></div>
+        <div class="form-actions"><button class="btn" type="submit">Enregistrer l'activité</button></div>
+    </form>
 </div>
+<div class="card flush reveal delay-2">
+    <div class="card-header"><div><h3>Historique des activités</h3></div></div>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Type</th><th>Campagne</th><th>Utilisateur</th><th>Commentaire</th></tr></thead>
+        <tbody>
+        @forelse($activites as $a)
+            <tr>
+                <td>{{ $a->date_activite?->format('d/m/Y') }}</td>
+                <td><strong>{{ $a->type }}</strong></td>
+                <td>{{ $a->campagne?->nom }}</td>
+                <td>{{ $a->user?->nom }}</td>
+                <td class="muted">{{ $a->commentaire ?: '—' }}</td>
+            </tr>
+        @empty
+            <tr><td colspan="5" class="table-empty">Aucune activité enregistrée.</td></tr>
+        @endforelse
+        </tbody>
+    </table></div>
+</div>
+
 @endsection

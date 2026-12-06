@@ -1,29 +1,45 @@
 @extends('layouts.app')
 @section('content')
-<h1>Parcelles — {{ $exploitation->nom }}</h1>
-<div class="card">
-    <h3>Nouvelle parcelle</h3>
+<div class="page-head reveal">
+    <div>
+        <a class="back-link" href="{{ route('exploitations.show', $exploitation) }}">← Retour à l'exploitation</a>
+        <div class="page-kicker">Module</div>
+        <h1>Parcelles — {{ $exploitation->nom }}</h1>
+        <p class="muted">Structurez vos unités de production pour suivre les campagnes avec précision.</p>
+    </div>
+</div>
+
+<div class="card reveal delay-1">
+    <div class="card-header"><div><h3>Nouvelle parcelle</h3><p class="card-sub">Ajoutez une parcelle rattachée à cette exploitation.</p></div></div>
     <form method="POST" action="{{ route('parcelles.store', $exploitation) }}">
         @csrf
         <div class="grid">
-            <div><label>Code</label><input name="code" required></div>
-            <div><label>Nom</label><input name="nom" required></div>
-            <div><label>Superficie (ha)</label><input type="number" step="0.01" name="superficie" required></div>
-            <div><label>Localisation</label><input name="localisation"></div>
+            <div class="form-row"><label>Code</label><input name="code" value="{{ old('code') }}" required placeholder="Ex. P-01"></div>
+            <div class="form-row"><label>Nom</label><input name="nom" value="{{ old('nom') }}" required placeholder="Nom de la parcelle"></div>
+            <div class="form-row"><label>Superficie (ha)</label><input type="number" step="0.01" min="0.01" name="superficie" value="{{ old('superficie') }}" required></div>
+            <div class="form-row"><label>Localisation</label><input name="localisation" value="{{ old('localisation') }}" placeholder="Zone / repère"></div>
         </div>
-        <button class="btn" type="submit">Ajouter</button>
+        <div class="form-actions"><button class="btn" type="submit">Ajouter la parcelle</button></div>
     </form>
 </div>
-<div class="card">
-    <table>
+<div class="card flush reveal delay-2">
+    <div class="card-header"><div><h3>Parcelles enregistrées</h3><p class="card-sub">Vue d'ensemble des surfaces disponibles.</p></div></div>
+    <div class="table-wrap"><table>
         <thead><tr><th>Code</th><th>Nom</th><th>Superficie</th><th>Localisation</th><th>Statut</th></tr></thead>
         <tbody>
         @forelse($parcelles as $p)
-            <tr><td>{{ $p->code }}</td><td>{{ $p->nom }}</td><td>{{ $p->superficie }}</td><td>{{ $p->localisation }}</td><td>{{ $p->statut }}</td></tr>
+            <tr>
+                <td><strong>{{ $p->code }}</strong></td>
+                <td>{{ $p->nom }}</td>
+                <td>{{ rtrim(rtrim(number_format((float)$p->superficie, 2, ',', ' '), '0'), ',') }} ha</td>
+                <td>{{ $p->localisation ?: '—' }}</td>
+                <td><span class="badge {{ $p->statut }}">{{ $p->statut }}</span></td>
+            </tr>
         @empty
-            <tr><td colspan="5">Aucune parcelle.</td></tr>
+            <tr><td colspan="5" class="table-empty">Aucune parcelle. Ajoutez la première parcelle pour créer des campagnes.</td></tr>
         @endforelse
         </tbody>
-    </table>
+    </table></div>
 </div>
+
 @endsection

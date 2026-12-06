@@ -1,18 +1,46 @@
 @extends('layouts.app')
 @section('content')
-<div class="card"><h2>Prévisions de récolte — {{ $exploitation->nom }}</h2><a class="btn secondary" href="{{ route('exploitations.show',$exploitation) }}">Retour</a></div>
-<div class="card"><h3>Nouvelle prévision (versionnée)</h3>
-<form method="POST" action="{{ route('previsions.store',$exploitation) }}">@csrf
-  <label>Campagne</label><select name="campagne_id" required>@foreach($campagnes as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select>
-  <label>Quantité prévue</label><input type="number" step="0.001" min="0.001" name="quantite_prevue" required>
-  <label>Unité</label><select name="unite_id" required>@foreach($unites as $u)<option value="{{ $u->id }}">{{ $u->nom }}</option>@endforeach</select>
-  <label>Date de récolte prévue</label><input type="date" name="date_recolte_prevue" value="{{ date('Y-m-d') }}" required>
-  <button class="btn">Enregistrer</button>
-</form></div>
-<div class="card"><h3>Historique des prévisions</h3>
-<table><tr><th>Date prévue</th><th>Campagne</th><th>Version</th><th>Quantité</th><th>Auteur</th></tr>
-@forelse($previsions as $p)
-<tr><td>{{ $p->date_recolte_prevue?->format('d/m/Y') }}</td><td>{{ $p->campagne?->nom }}</td><td>v{{ $p->numero_version }}</td><td>{{ $p->quantite_prevue }} {{ $p->unite?->symbole }}</td><td>{{ $p->user?->name }}</td></tr>
-@empty<tr><td colspan="5">Aucune prévision.</td></tr>@endforelse
-</table></div>
+<div class="page-head reveal">
+    <div>
+        <a class="back-link" href="{{ route('exploitations.show', $exploitation) }}">← Retour à l'exploitation</a>
+        <div class="page-kicker">Module</div>
+        <h1>Prévisions de récolte — {{ $exploitation->nom }}</h1>
+        <p class="muted">Planifiez les volumes attendus. Chaque enregistrement crée une nouvelle version (historique immuable).</p>
+    </div>
+</div>
+
+<div class="card reveal delay-1">
+    <div class="card-header"><div><h3>Nouvelle version de prévision</h3><p class="card-sub">Les prévisions ne sont jamais écrasées : une nouvelle version est ajoutée pour la campagne.</p></div></div>
+    <form method="POST" action="{{ route('previsions.store', $exploitation) }}">
+        @csrf
+        <div class="grid">
+            <div class="form-row"><label>Campagne</label><select name="campagne_id" required>@foreach($campagnes as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select></div>
+            <div class="form-row"><label>Quantité prévue</label><input type="number" step="0.001" min="0.001" name="quantite_prevue" required></div>
+            <div class="form-row"><label>Unité</label><select name="unite_id" required>@foreach($unites as $u)<option value="{{ $u->id }}">{{ $u->nom }} ({{ $u->symbole }})</option>@endforeach</select></div>
+            <div class="form-row"><label>Date de récolte prévue</label><input type="date" name="date_recolte_prevue" required></div>
+        </div>
+        <div class="form-actions"><button class="btn" type="submit">Enregistrer la prévision</button></div>
+    </form>
+</div>
+<div class="card flush reveal delay-2">
+    <div class="card-header"><div><h3>Historique des prévisions</h3></div></div>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Campagne</th><th>Version</th><th>Quantité prévue</th><th>Date prévue</th><th>Créée par</th><th>Créée le</th></tr></thead>
+        <tbody>
+        @forelse($previsions as $p)
+            <tr>
+                <td>{{ $p->campagne?->nom }}</td>
+                <td><span class="badge info">v{{ $p->numero_version }}</span></td>
+                <td><strong>{{ rtrim(rtrim(number_format((float)$p->quantite_prevue,3,',',' '),'0'),',') }}</strong> {{ $p->unite?->symbole }}</td>
+                <td>{{ $p->date_recolte_prevue?->format('d/m/Y') }}</td>
+                <td>{{ $p->user?->nom }}</td>
+                <td class="muted">{{ $p->cree_le?->format('d/m/Y H:i') }}</td>
+            </tr>
+        @empty
+            <tr><td colspan="6" class="table-empty">Aucune prévision enregistrée.</td></tr>
+        @endforelse
+        </tbody>
+    </table></div>
+</div>
+
 @endsection

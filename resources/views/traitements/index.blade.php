@@ -1,20 +1,49 @@
 @extends('layouts.app')
 @section('content')
-<div class="card"><h2>Traitements phytosanitaires — {{ $exploitation->nom }}</h2><a class="btn secondary" href="{{ route('exploitations.show',$exploitation) }}">Retour</a></div>
-<div class="card"><h3>Enregistrer un traitement</h3>
-<form method="POST" action="{{ route('traitements.store',$exploitation) }}" enctype="multipart/form-data">@csrf
-  <label>Campagne</label><select name="campagne_id" required>@foreach($campagnes as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select>
-  <label>Intrant phytosanitaire</label><select name="intrant_id" required>@foreach($intrants as $i)<option value="{{ $i->id }}">{{ $i->nom }} (DAR {{ $i->delai_avant_recolte_jours ?? 0 }} j)</option>@endforeach</select>
-  <label>Quantité appliquée</label><input type="number" step="0.001" min="0.001" name="quantite_appliquee" required>
-  <label>Unité</label><select name="unite_id" required>@foreach($unites as $u)<option value="{{ $u->id }}">{{ $u->nom }}</option>@endforeach</select>
-  <label>Date traitement</label><input type="date" name="date_traitement" value="{{ date('Y-m-d') }}" required>
-  <label>Photo preuve (optionnel)</label><input type="file" name="photo_preuve" accept="image/*">
-  <button class="btn">Enregistrer</button>
-</form></div>
-<div class="card"><h3>Historique</h3>
-<table><tr><th>Date</th><th>Campagne</th><th>Produit (snapshot)</th><th>Qté</th><th>DAR (j)</th><th>Récolte autorisée</th><th>Auteur</th></tr>
-@forelse($traitements as $t)
-<tr><td>{{ $t->date_traitement?->format('d/m/Y') }}</td><td>{{ $t->campagne?->nom }}</td><td>{{ $t->produit_snapshot }}</td><td>{{ $t->quantite_appliquee }} {{ $t->unite?->symbole }}</td><td>{{ $t->dar_jours_snapshot }}</td><td><strong>{{ $t->date_recolte_autorisee?->format('d/m/Y') }}</strong></td><td>{{ $t->user?->name }}</td></tr>
-@empty<tr><td colspan="7">Aucun traitement.</td></tr>@endforelse
-</table></div>
+<div class="page-head reveal">
+    <div>
+        <a class="back-link" href="{{ route('exploitations.show', $exploitation) }}">← Retour à l'exploitation</a>
+        <div class="page-kicker">Module</div>
+        <h1>Traitements phytosanitaires — {{ $exploitation->nom }}</h1>
+        <p class="muted">Enregistrez les applications phyto : le DAR est calculé et contrôlé avant récolte.</p>
+    </div>
+</div>
+
+<div class="card reveal delay-1">
+    <div class="card-header"><div><h3>Nouveau traitement</h3><p class="card-sub">Seuls les intrants phytosanitaires avec DAR renseigné sont acceptés. Une consommation de stock est enregistrée.</p></div></div>
+    <form method="POST" action="{{ route('traitements.store', $exploitation) }}" enctype="multipart/form-data">
+        @csrf
+        <div class="grid">
+            <div class="form-row"><label>Campagne</label><select name="campagne_id" required>@foreach($campagnes as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select></div>
+            <div class="form-row"><label>Intrant phytosanitaire</label><select name="intrant_id" required>@foreach($intrants as $i)<option value="{{ $i->id }}">{{ $i->nom }} (DAR: {{ $i->delai_avant_recolte_jours ?? '—' }} j)</option>@endforeach</select></div>
+            <div class="form-row"><label>Quantité appliquée</label><input type="number" step="0.001" min="0.001" name="quantite_appliquee" required></div>
+            <div class="form-row"><label>Unité</label><select name="unite_id" required>@foreach($unites as $u)<option value="{{ $u->id }}">{{ $u->nom }} ({{ $u->symbole }})</option>@endforeach</select></div>
+            <div class="form-row"><label>Date du traitement</label><input type="date" name="date_traitement" value="{{ old('date_traitement', date('Y-m-d')) }}" required></div>
+            <div class="form-row"><label>Photo preuve (optionnel)</label><input type="file" name="photo_preuve" accept="image/*,.pdf"></div>
+        </div>
+        <div class="form-row"><label>Commentaire</label><textarea name="commentaire" placeholder="Conditions d'application, cible, etc.">{{ old('commentaire') }}</textarea></div>
+        <div class="form-actions"><button class="btn" type="submit">Enregistrer le traitement</button></div>
+    </form>
+</div>
+<div class="card flush reveal delay-2">
+    <div class="card-header"><div><h3>Historique des traitements</h3><p class="card-sub">La date de récolte autorisée est calculée (jour du traitement = J0).</p></div></div>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Campagne</th><th>Produit</th><th>Quantité</th><th>DAR</th><th>Récolte autorisée le</th></tr></thead>
+        <tbody>
+        @forelse($traitements as $t)
+            <tr>
+                <td>{{ $t->date_traitement?->format('d/m/Y') }}</td>
+                <td>{{ $t->campagne?->nom }}</td>
+                <td><strong>{{ $t->nom_produit }}</strong>@if($t->substance_active)<div class="muted" style="font-size:.78rem">{{ $t->substance_active }}</div>@endif</td>
+                <td>{{ rtrim(rtrim(number_format((float)$t->quantite_appliquee,3,',',' '),'0'),',') }} {{ $t->unite?->symbole }}</td>
+                <td>{{ $t->delai_avant_recolte_jours }} j</td>
+                <td><span class="badge warn">{{ $t->date_recolte_autorisee?->format('d/m/Y') }}</span></td>
+            </tr>
+        @empty
+            <tr><td colspan="6" class="table-empty">Aucun traitement enregistré.</td></tr>
+        @endforelse
+        </tbody>
+    </table></div>
+</div>
+
 @endsection

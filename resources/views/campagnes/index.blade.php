@@ -1,53 +1,57 @@
 @extends('layouts.app')
 @section('content')
-<h1>Campagnes — {{ $exploitation->nom }}</h1>
-<div class="card">
-    <h3>Nouvelle campagne</h3>
+<div class="page-head reveal">
+    <div>
+        <a class="back-link" href="{{ route('exploitations.show', $exploitation) }}">← Retour à l'exploitation</a>
+        <div class="page-kicker">Module</div>
+        <h1>Campagnes — {{ $exploitation->nom }}</h1>
+        <p class="muted">Planifiez les cycles de culture et suivez leur statut en temps réel.</p>
+    </div>
+</div>
+
+<div class="card reveal delay-1">
+    <div class="card-header"><div><h3>Nouvelle campagne</h3><p class="card-sub">Une seule campagne <strong>en cours</strong> est autorisée par parcelle.</p></div></div>
     <form method="POST" action="{{ route('campagnes.store', $exploitation) }}">
         @csrf
         <div class="grid">
-            <div><label>Nom</label><input name="nom" required></div>
-            <div><label>Parcelle</label>
-                <select name="parcelle_id" required>
-                    <option value="">-- choisir --</option>
-                    @foreach($parcelles as $p)<option value="{{ $p->id }}">{{ $p->nom }} ({{ $p->code }})</option>@endforeach
-                </select>
-            </div>
-            <div><label>Culture</label>
-                <select name="culture_id" required>
-                    <option value="">-- choisir --</option>
-                    @foreach($cultures as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach
-                </select>
-            </div>
-            <div><label>Variété</label><input name="variete"></div>
-            <div><label>Date début prévue</label><input type="date" name="date_debut_prevue" required></div>
-            <div><label>Date fin prévue</label><input type="date" name="date_fin_prevue"></div>
-            <div><label>Superficie cultivée (ha)</label><input type="number" step="0.01" name="superficie_cultivee"></div>
+            <div class="form-row"><label>Parcelle</label><select name="parcelle_id" required>@foreach($parcelles as $p)<option value="{{ $p->id }}" @selected(old('parcelle_id')==$p->id)>{{ $p->nom }} ({{ $p->code }})</option>@endforeach</select></div>
+            <div class="form-row"><label>Culture</label><select name="culture_id" required>@foreach($cultures as $c)<option value="{{ $c->id }}" @selected(old('culture_id')==$c->id)>{{ $c->nom }}</option>@endforeach</select></div>
+            <div class="form-row"><label>Nom de la campagne</label><input name="nom" value="{{ old('nom') }}" required placeholder="Ex. Tomate saison 2026"></div>
+            <div class="form-row"><label>Variété</label><input name="variete" value="{{ old('variete') }}" placeholder="Optionnel"></div>
+            <div class="form-row"><label>Date début prévue</label><input type="date" name="date_debut_prevue" value="{{ old('date_debut_prevue') }}" required></div>
+            <div class="form-row"><label>Date fin prévue</label><input type="date" name="date_fin_prevue" value="{{ old('date_fin_prevue') }}"></div>
         </div>
-        <button class="btn" type="submit">Créer</button>
+        <div class="form-actions"><button class="btn" type="submit">Créer la campagne</button></div>
     </form>
 </div>
-<div class="card">
-    <table>
-        <thead><tr><th>Nom</th><th>Parcelle</th><th>Culture</th><th>Début prévu</th><th>Statut</th><th>Action</th></tr></thead>
+<div class="card flush reveal delay-2">
+    <div class="card-header"><div><h3>Campagnes</h3><p class="card-sub">Démarrez ou terminez une campagne en respectant les règles métier.</p></div></div>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Nom</th><th>Parcelle</th><th>Culture</th><th>Début prévu</th><th>Statut</th><th>Actions</th></tr></thead>
         <tbody>
         @forelse($campagnes as $c)
+            @php $statut = $c->statut?->value ?? $c->statut; @endphp
             <tr>
-                <td>{{ $c->nom }}</td>
+                <td><strong>{{ $c->nom }}</strong>@if($c->variete)<div class="muted" style="font-size:.8rem">{{ $c->variete }}</div>@endif</td>
                 <td>{{ $c->parcelle?->nom }}</td>
                 <td>{{ $c->culture?->nom }}</td>
                 <td>{{ $c->date_debut_prevue?->format('d/m/Y') }}</td>
-                <td>{{ $c->statut?->value ?? $c->statut }}</td>
-                <td>
-                    @if(($c->statut?->value ?? $c->statut) === 'planifiee')
-                        <form method="POST" action="{{ route('campagnes.demarrer', [$exploitation, $c]) }}">@csrf <button class="btn" type="submit">Démarrer</button></form>
+                <td><span class="badge {{ $statut }}">{{ str_replace('_',' ', $statut) }}</span></td>
+                <td class="actions-cell">
+                    @if($statut === 'planifiee')
+                        <form method="POST" action="{{ route('campagnes.demarrer', [$exploitation, $c]) }}" class="inline-form">@csrf <button class="btn sm" type="submit">Démarrer</button></form>
+                    @elseif($statut === 'en_cours')
+                        <form method="POST" action="{{ route('campagnes.terminer', [$exploitation, $c]) }}" class="inline-form">@csrf <button class="btn secondary sm" type="submit">Terminer</button></form>
+                    @else
+                        <span class="muted">—</span>
                     @endif
                 </td>
             </tr>
         @empty
-            <tr><td colspan="6">Aucune campagne.</td></tr>
+            <tr><td colspan="6" class="table-empty">Aucune campagne. Créez une campagne pour une parcelle active.</td></tr>
         @endforelse
         </tbody>
-    </table>
+    </table></div>
 </div>
+
 @endsection

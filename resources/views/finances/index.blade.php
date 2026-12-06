@@ -1,21 +1,55 @@
 @extends('layouts.app')
 @section('content')
-<div class="card"><h2>Finances — {{ $exploitation->nom }}</h2><a class="btn secondary" href="{{ route('exploitations.show',$exploitation) }}">Retour</a></div>
-<div class="card"><div class="grid"><div><strong>Recettes</strong><div>{{ number_format($recettes,2,',',' ') }} Ar</div></div><div><strong>Dépenses</strong><div>{{ number_format($depenses,2,',',' ') }} Ar</div></div><div><strong>Marge</strong><div>{{ number_format($recettes-$depenses,2,',',' ') }} Ar</div></div></div></div>
-<div class="card"><h3>Nouvelle opération (gestionnaire)</h3>
-<form method="POST" action="{{ route('finances.store',$exploitation) }}">@csrf
-  <label>Type</label><select name="type"><option value="recette">Recette</option><option value="depense">Dépense</option></select>
-  <label>Catégorie</label><input name="categorie" placeholder="intrants, vente, main d'oeuvre...">
-  <label>Montant</label><input type="number" step="0.01" min="0.01" name="montant" required>
-  <label>Date</label><input type="date" name="date_operation" value="{{ date('Y-m-d') }}" required>
-  <label>Campagne (optionnel)</label><select name="campagne_id"><option value="">Aucune</option>@foreach($campagnes as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select>
-  <label>Description</label><textarea name="description"></textarea>
-  <button class="btn">Enregistrer</button>
-</form></div>
-<div class="card"><h3>Opérations</h3>
-<table><tr><th>Date</th><th>Type</th><th>Catégorie</th><th>Montant</th><th>Campagne</th><th>Description</th></tr>
-@forelse($operations as $o)
-<tr><td>{{ $o->date_operation?->format('d/m/Y') }}</td><td>{{ $o->type->value ?? $o->type }}</td><td>{{ $o->categorie }}</td><td>{{ number_format($o->montant,2,',',' ') }}</td><td>{{ $o->campagne?->nom }}</td><td>{{ $o->description }}</td></tr>
-@empty<tr><td colspan="6">Aucune opération.</td></tr>@endforelse
-</table></div>
+<div class="page-head reveal">
+    <div>
+        <a class="back-link" href="{{ route('exploitations.show', $exploitation) }}">← Retour à l'exploitation</a>
+        <div class="page-kicker">Module</div>
+        <h1>Finances — {{ $exploitation->nom }}</h1>
+        <p class="muted">Suivez les dépenses et recettes liées aux campagnes. Accès réservé aux gestionnaires.</p>
+    </div>
+</div>
+
+<div class="stats-grid reveal delay-1" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+    <div class="stat-card"><span class="stat-label">Total recettes</span><div class="stat-value">{{ number_format($recettes, 0, ',', ' ') }} <span class="unit">Ar</span></div></div>
+    <div class="stat-card"><span class="stat-label">Total dépenses</span><div class="stat-value">{{ number_format($depenses, 0, ',', ' ') }} <span class="unit">Ar</span></div></div>
+    <div class="stat-card accent"><span class="stat-label">Marge</span><div class="stat-value">{{ number_format($recettes - $depenses, 0, ',', ' ') }} <span class="unit">Ar</span></div></div>
+</div>
+
+<div class="card reveal delay-2">
+    <div class="card-header"><div><h3>Nouvelle opération</h3><p class="card-sub">Recette ou dépense rattachée à une campagne (les consommations de stock sont suivies séparément).</p></div></div>
+    <form method="POST" action="{{ route('finances.store', $exploitation) }}">
+        @csrf
+        <div class="grid">
+            <div class="form-row"><label>Campagne</label><select name="campagne_id" required>@foreach($campagnes as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select></div>
+            <div class="form-row"><label>Type</label><select name="type" required><option value="recette">Recette</option><option value="depense">Dépense</option></select></div>
+            <div class="form-row"><label>Catégorie</label><input name="categorie" value="{{ old('categorie') }}" placeholder="Vente, transport, main d'œuvre..."></div>
+            <div class="form-row"><label>Montant (Ar)</label><input type="number" step="0.01" min="0.01" name="montant" required></div>
+            <div class="form-row"><label>Date</label><input type="date" name="date_operation" value="{{ old('date_operation', date('Y-m-d')) }}" required></div>
+        </div>
+        <div class="form-row"><label>Description</label><input name="description" value="{{ old('description') }}" placeholder="Optionnel"></div>
+        <div class="form-actions"><button class="btn" type="submit">Enregistrer l'opération</button></div>
+    </form>
+</div>
+
+<div class="card flush reveal delay-3">
+    <div class="card-header"><div><h3>Opérations</h3></div></div>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Campagne</th><th>Type</th><th>Catégorie</th><th>Montant</th><th>Description</th></tr></thead>
+        <tbody>
+        @forelse($operations as $o)
+            <tr>
+                <td>{{ $o->date_operation?->format('d/m/Y') }}</td>
+                <td>{{ $o->campagne?->nom }}</td>
+                <td><span class="badge {{ $o->type === 'recette' ? 'ok' : 'warn' }}">{{ $o->type }}</span></td>
+                <td>{{ $o->categorie ?: '—' }}</td>
+                <td><strong>{{ number_format((float)$o->montant, 0, ',', ' ') }} Ar</strong></td>
+                <td class="muted">{{ $o->description ?: '—' }}</td>
+            </tr>
+        @empty
+            <tr><td colspan="6" class="table-empty">Aucune opération financière enregistrée.</td></tr>
+        @endforelse
+        </tbody>
+    </table></div>
+</div>
+
 @endsection
