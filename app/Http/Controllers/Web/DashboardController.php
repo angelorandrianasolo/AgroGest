@@ -24,8 +24,17 @@ class DashboardController extends Controller
             ? Exploitation::query()->pluck('id')
             : $user->exploitations()->pluck('exploitations.id');
 
-        $recettes = (float) OperationFinanciere::whereIn('exploitation_id', $exploitationIds)->where('type', 'recette')->sum('montant');
-        $depenses = (float) OperationFinanciere::whereIn('exploitation_id', $exploitationIds)->where('type', 'depense')->sum('montant');
+        $peutVoirFinances = $user->is_platform_admin;
+        if (! $peutVoirFinances) {
+            $peutVoirFinances = \App\Models\ExploitationUser::whereIn('exploitation_id', $exploitationIds)
+                ->where('user_id', $user->id)
+                ->where('role', 'gestionnaire')
+                ->where('statut', 'actif')
+                ->exists();
+        }
+
+        $recettes = $peutVoirFinances ? (float) OperationFinanciere::whereIn('exploitation_id', $exploitationIds)->where('type', 'recette')->sum('montant') : null;
+        $depenses = $peutVoirFinances ? (float) OperationFinanciere::whereIn('exploitation_id', $exploitationIds)->where('type', 'depense')->sum('montant') : null;
 
         $stats = [
             'exploitations' => $exploitationIds->count(),
@@ -34,7 +43,7 @@ class DashboardController extends Controller
             'recoltes_en_attente' => Recolte::whereIn('exploitation_id', $exploitationIds)->where('statut', StatutRecolte::EnAttente->value)->count(),
             'recettes' => $recettes,
             'depenses' => $depenses,
-            'marge' => $recettes - $depenses,
+            'marge' => $peutVoirFinances ? ($recettes - $depenses) : null,
             'alertes_stock' => Stock::whereIn('exploitation_id', $exploitationIds)
                 ->whereNotNull('seuil_alerte')
                 ->whereColumn('quantite_disponible', '<=', 'seuil_alerte')
@@ -44,6 +53,6 @@ class DashboardController extends Controller
         $activitesRecentes = Activite::whereIn('exploitation_id', $exploitationIds)->with(['campagne','user'])->latest('date_activite')->limit(8)->get();
         $recoltesRecentes = Recolte::whereIn('exploitation_id', $exploitationIds)->with('campagne')->latest('date_recolte')->limit(8)->get();
 
-        return view('dashboard.index', compact('stats', 'activitesRecentes', 'recoltesRecentes'));
+        return view('dashboard.index', compact('stats', 'activitesRecentes', 'recoltesRecentes', 'peutVoirFinances'));
     }
 }

@@ -14,9 +14,17 @@ class RecolteController extends Controller
 {
     public function index(Request $request, Exploitation $exploitation)
     {
-        abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
-        $recoltes = Recolte::where('exploitation_id', $exploitation->id)->with(['campagne','auteur','validateur','unite'])->latest('date_recolte')->get();
-        $campagnes = Campagne::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
+        $user = $request->user();
+        abort_unless($user->is_platform_admin || $user->estMembreActif($exploitation->id), 403);
+        $q = Recolte::where('exploitation_id', $exploitation->id)->with(['campagne','auteur','validateur','unite'])->latest('date_recolte');
+        $campagnesQ = Campagne::where('exploitation_id', $exploitation->id)->orderBy('nom');
+        if ($user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
+            $ids = $user->campagnesAffectees()->wherePivot('actif', true)->pluck('campagnes.id');
+            $q->whereIn('campagne_id', $ids);
+            $campagnesQ->whereIn('id', $ids);
+        }
+        $recoltes = $q->get();
+        $campagnes = $campagnesQ->get();
         $unites = UniteMesure::orderBy('nom')->get();
         return view('recoltes.index', compact('exploitation','recoltes','campagnes','unites'));
     }

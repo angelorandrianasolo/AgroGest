@@ -8,6 +8,7 @@ use App\Models\Exploitation;
 use App\Models\PrevisionRecolte;
 use App\Models\UniteMesure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PrevisionController extends Controller
 {
@@ -30,17 +31,19 @@ class PrevisionController extends Controller
             'date_recolte_prevue' => ['required','date'],
         ]);
         $campagne = Campagne::where('id', $data['campagne_id'])->where('exploitation_id', $exploitation->id)->firstOrFail();
-        $version = (int) PrevisionRecolte::where('campagne_id', $campagne->id)->max('numero_version');
-        PrevisionRecolte::create([
-            'exploitation_id' => $exploitation->id,
-            'campagne_id' => $campagne->id,
-            'unite_id' => $data['unite_id'],
-            'user_id' => $request->user()->id,
-            'quantite_prevue' => $data['quantite_prevue'],
-            'date_recolte_prevue' => $data['date_recolte_prevue'],
-            'numero_version' => $version + 1,
-            'cree_le' => now(),
-        ]);
-        return back()->with('success', 'Prévision enregistrée (nouvelle version).');
+        DB::transaction(function () use ($campagne, $data, $request, $exploitation) {
+            $version = (int) PrevisionRecolte::where('campagne_id', $campagne->id)->lockForUpdate()->max('numero_version');
+            PrevisionRecolte::create([
+                'exploitation_id' => $exploitation->id,
+                'campagne_id' => $campagne->id,
+                'unite_id' => $data['unite_id'],
+                'user_id' => $request->user()->id,
+                'quantite_prevue' => $data['quantite_prevue'],
+                'date_recolte_prevue' => $data['date_recolte_prevue'],
+                'numero_version' => $version + 1,
+                'cree_le' => now(),
+            ]);
+        });
+        return back()->with('success', 'Prévision enregistrée (nouvelle version immuable).');
     }
 }

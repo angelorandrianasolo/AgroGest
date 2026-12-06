@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\StatutCampagne;
 use App\Models\Campagne;
 use App\Models\Parcelle;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -13,9 +14,12 @@ class CampagneService
     public function demarrer(Campagne $campagne): Campagne
     {
         return DB::transaction(function () use ($campagne) {
-            // verrouiller la parcelle pour éviter 2 campagnes en cours en concurrence
             Parcelle::query()->where('id', $campagne->parcelle_id)->lockForUpdate()->firstOrFail();
             $campagne->refresh();
+
+            if ($campagne->statut !== StatutCampagne::Planifiee) {
+                throw ValidationException::withMessages(['statut' => 'Seule une campagne planifiée peut être démarrée.']);
+            }
 
             $enCours = Campagne::query()
                 ->where('parcelle_id', $campagne->parcelle_id)
@@ -40,11 +44,20 @@ class CampagneService
 
     public function terminer(Campagne $campagne): Campagne
     {
-        $campagne->update([
-            'statut' => StatutCampagne::Terminee->value,
-            'date_fin_reelle' => $campagne->date_fin_reelle ?? now()->toDateString(),
-        ]);
-
-        return $campagne->refresh();
+        return DB::transaction(function () use ($campagne) {
+            $campagne->refresh();
+            if ($campagne->statut !== StatutCampagne::EnCours) {
+                throw ValidationException::withMessages(['statut' => 'Seule une campagne en cours peut être terminée.']);
+            }
+            $fin = $campagne->date_fin_reelle ?? now()->toDateString();
+            if ($campagne->date_debut_reelle && Carbon::parse($fin)->lt(Carbon::parse($campagne->date_debut_reelle))) {
+                throw ValidationException::withMessages(['date_fin_reelle' => 'La date de fin ne peut pas précéder la date de début.']);
+            }
+            $campagne->update([
+                'statut' => StatutCampagne::Terminee->value,
+                'date_fin_reelle' => $fin,
+            ]);
+            return $campagne->refresh();
+        });
     }
 }
