@@ -75,6 +75,24 @@ class RecolteController extends Controller
         return back()->with('success', 'Récolte corrigée et resoumise.');
     }
 
+    public function update(Request $request, Exploitation $exploitation, Recolte $recolte, RecolteService $service)
+    {
+        $user = $request->user();
+        abort_unless($user->estMembreActif($exploitation->id), 403);
+        abort_unless($recolte->exploitation_id === $exploitation->id, 403);
+        $data = $request->validate([
+            'quantite' => ['required','numeric','gt:0'],
+            'date_recolte' => ['required','date'],
+            'unite_id' => ['required','integer','exists:unites_mesure,id'],
+            'motif' => ['nullable','string','max:255'],
+        ]);
+        if ($user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
+            abort_unless($user->peutSurCampagne($recolte->campagne_id, 'peut_declarer_recoltes'), 403);
+        }
+        $service->modifierEnAttente($recolte, $user, $data);
+        return back()->with('success', 'Récolte en attente modifiée.');
+    }
+
     public function annuler(Request $request, Exploitation $exploitation, Recolte $recolte, RecolteService $service)
     {
         $user = $request->user();

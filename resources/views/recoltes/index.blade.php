@@ -32,6 +32,14 @@
                     @if($statut === 'en_attente')
                         <form method="POST" action="{{ route('recoltes.valider', [$exploitation,$r]) }}" style="display:inline">@csrf <button class="btn" type="submit">Valider</button></form>
                         <form method="POST" action="{{ route('recoltes.rejeter', [$exploitation,$r]) }}" style="display:inline">@csrf <input name="motif_rejet" placeholder="Motif rejet" required><button class="btn danger" type="submit">Rejeter</button></form>
+                        <details><summary>Modifier (auteur/gestionnaire)</summary>
+                        <form method="POST" action="{{ route('recoltes.update', [$exploitation,$r]) }}">@csrf
+                            <input type="number" step="0.001" name="quantite" value="{{ $r->quantite }}" required>
+                            <input type="date" name="date_recolte" value="{{ $r->date_recolte?->format('Y-m-d') }}" required>
+                            <select name="unite_id">@foreach($unites as $u)<option value="{{ $u->id }}" @selected($u->id==$r->unite_id)>{{ $u->symbole }}</option>@endforeach</select>
+                            <input name="motif" placeholder="Motif modification">
+                            <button class="btn secondary" type="submit">Enregistrer</button>
+                        </form></details>
                     @endif
                     @if($statut === 'rejetee')
                         <details><summary>Corriger / resoumettre</summary>

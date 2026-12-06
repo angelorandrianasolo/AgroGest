@@ -39,10 +39,11 @@ class StockController extends Controller
         ]);
         $data['exploitation_id'] = $exploitation->id;
         $data['is_phytosanitaire'] = (bool)($data['is_phytosanitaire'] ?? false);
-        if ($data['is_phytosanitaire'] && !array_key_exists('delai_avant_recolte_jours', $data)) {
-            return back()->withErrors(['delai_avant_recolte_jours' => 'Le DAR est obligatoire pour un intrant phytosanitaire.'])->withInput();
-        }
-        if (! $data['is_phytosanitaire']) {
+        if ($data['is_phytosanitaire']) {
+            if (!isset($data['delai_avant_recolte_jours']) || $data['delai_avant_recolte_jours'] === '' || $data['delai_avant_recolte_jours'] === null) {
+                return back()->withErrors(['delai_avant_recolte_jours' => 'Le DAR (jours) est obligatoire pour un intrant phytosanitaire.'])->withInput();
+            }
+        } else {
             $data['delai_avant_recolte_jours'] = null;
             $data['substance_active'] = $data['substance_active'] ?? null;
         }

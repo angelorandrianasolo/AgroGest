@@ -46,6 +46,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'store'])->name('recoltes.store');
     Route::post('/exploitations/{exploitation}/recoltes/{recolte}/valider', [RecolteController::class, 'valider'])->name('recoltes.valider');
     Route::post('/exploitations/{exploitation}/recoltes/{recolte}/rejeter', [RecolteController::class, 'rejeter'])->name('recoltes.rejeter');
+    Route::post('/exploitations/{exploitation}/recoltes/{recolte}/modifier', [RecolteController::class, 'update'])->name('recoltes.update');
     Route::post('/exploitations/{exploitation}/recoltes/{recolte}/resoumettre', [RecolteController::class, 'resoumettre'])->name('recoltes.resoumettre');
     Route::post('/exploitations/{exploitation}/recoltes/{recolte}/annuler', [RecolteController::class, 'annuler'])->name('recoltes.annuler');
     Route::post('/exploitations/{exploitation}/recoltes/{recolte}/corriger', [RecolteController::class, 'corriger'])->name('recoltes.corriger');

@@ -35,8 +35,15 @@ return new class extends Migration
         });
 
         // Colonne générée pour garantir 1 seule campagne en cours par parcelle (MySQL 8)
-        DB::statement("ALTER TABLE campagnes ADD parcelle_active_id BIGINT UNSIGNED GENERATED ALWAYS AS (CASE WHEN statut = 'en_cours' THEN parcelle_id ELSE NULL END) STORED NULL");
-        DB::statement("CREATE UNIQUE INDEX campagnes_parcelle_active_unique ON campagnes (parcelle_active_id)");
+        if (Schema::getConnection()->getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE campagnes ADD parcelle_active_id BIGINT UNSIGNED GENERATED ALWAYS AS (CASE WHEN statut = 'en_cours' THEN parcelle_id ELSE NULL END) STORED NULL");
+            DB::statement("CREATE UNIQUE INDEX campagnes_parcelle_active_unique ON campagnes (parcelle_active_id)");
+        } else {
+            // SQLite/tests: la règle est aussi appliquée transactionnellement dans CampagneService.
+            Schema::table('campagnes', function (Blueprint $table) {
+                $table->unsignedBigInteger('parcelle_active_id')->nullable();
+            });
+        }
     }
 
     public function down(): void
