@@ -10,6 +10,7 @@ use App\Models\Traitement;
 use App\Models\UniteMesure;
 use App\Services\TraitementService;
 use Illuminate\Http\Request;
+use App\Services\AuditService;
 
 class TraitementController extends Controller
 {
@@ -24,7 +25,8 @@ class TraitementController extends Controller
             $tq->whereIn('campagne_id', $ids);
             $campagnesQ->whereIn('id', $ids);
         }
-        $traitements = $tq->get();
+        if ($request->filled('q')) { $term=$request->string('q'); $tq->where(function($qq) use ($term){ $qq->where('produit_snapshot','like',"%$term%")->orWhere('substance_active_snapshot','like',"%$term%"); }); }
+        $traitements = $tq->paginate(15)->withQueryString();
         $campagnes = $campagnesQ->get();
         $intrants = Intrant::where('exploitation_id', $exploitation->id)->where('is_phytosanitaire', true)->where('actif', true)->orderBy('nom')->get();
         $unites = UniteMesure::orderBy('nom')->get();
@@ -51,7 +53,8 @@ class TraitementController extends Controller
         if ($request->hasFile('photo_preuve')) {
             $data['photo_preuve_path'] = $request->file('photo_preuve')->store('traitements', 'public');
         }
-        $service->enregistrer($data, $user);
+        $traitement = $service->enregistrer($data, $user);
+        AuditService::log('traitement.creation', $traitement, null, $traitement->toArray(), $exploitation->id);
         return back()->with('success', 'Traitement phytosanitaire enregistré (DAR calculé).');
     }
 }

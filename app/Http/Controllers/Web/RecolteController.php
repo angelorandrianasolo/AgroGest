@@ -23,7 +23,11 @@ class RecolteController extends Controller
             $q->whereIn('campagne_id', $ids);
             $campagnesQ->whereIn('id', $ids);
         }
-        $recoltes = $q->get();
+        if ($request->filled('statut')) $q->where('statut', $request->string('statut'));
+        if ($request->filled('campagne_id')) $q->where('campagne_id', $request->integer('campagne_id'));
+        if ($request->filled('du')) $q->whereDate('date_recolte', '>=', $request->date('du'));
+        if ($request->filled('au')) $q->whereDate('date_recolte', '<=', $request->date('au'));
+        $recoltes = $q->paginate(15)->withQueryString();
         $campagnes = $campagnesQ->get();
         $unites = UniteMesure::orderBy('nom')->get();
         return view('recoltes.index', compact('exploitation','recoltes','campagnes','unites'));

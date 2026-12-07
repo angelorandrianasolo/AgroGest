@@ -12,7 +12,7 @@
 <div class="grid-2 reveal delay-1">
     <div class="card">
         <div class="card-header"><div><h3>Nouvel intrant</h3><p class="card-sub">Référence produit / intrant de l'exploitation.</p></div></div>
-        <form method="POST" action="{{ route('stocks.storeIntrant', $exploitation) }}">
+        <form method="POST" action="{{ route('stocks.storeIntrant', $exploitation) }}" enctype="multipart/form-data">
             @csrf
             <div class="form-row"><label>Nom</label><input name="nom" value="{{ old('nom') }}" required placeholder="Ex. Fongicide cuivre"></div>
             <div class="grid">
@@ -24,7 +24,10 @@
                 <div class="form-row"><label>Substance active</label><input name="substance_active" value="{{ old('substance_active') }}" placeholder="Si phytosanitaire"></div>
                 <div class="form-row"><label>DAR (jours)</label><input type="number" min="0" name="delai_avant_recolte_jours" value="{{ old('delai_avant_recolte_jours') }}" placeholder="Obligatoire si phyto"></div>
             </div>
-            <div class="form-row"><label>Seuil d'alerte</label><input type="number" step="0.001" min="0" name="seuil_alerte" value="{{ old('seuil_alerte') }}" placeholder="Quantité minimale"></div>
+            <div class="grid">
+                <div class="form-row"><label>Seuil d'alerte</label><input type="number" step="0.001" min="0" name="seuil_alerte" value="{{ old('seuil_alerte') }}" placeholder="Quantité minimale"></div>
+                <div class="form-row"><label>Photo étiquette (optionnel)</label><input type="file" name="photo_etiquette" accept="image/*"></div>
+            </div>
             <div class="form-actions"><button class="btn" type="submit">Créer l'intrant</button></div>
         </form>
     </div>
@@ -65,7 +68,14 @@
         @forelse($stocks as $s)
             @php $critique = $s->seuil_alerte !== null && (float)$s->quantite_disponible <= (float)$s->seuil_alerte; @endphp
             <tr>
-                <td><strong>{{ $s->intrant?->nom }}</strong></td>
+                <td>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        @if($s->intrant?->photo_etiquette_path)
+                            <img class="thumb" src="{{ asset('storage/'.$s->intrant->photo_etiquette_path) }}" alt="Étiquette {{ $s->intrant->nom }}" loading="lazy">
+                        @endif
+                        <strong>{{ $s->intrant?->nom }}</strong>
+                    </div>
+                </td>
                 <td>{{ $s->intrant?->categorie ?: '—' }}</td>
                 <td>{{ $s->intrant?->is_phytosanitaire ? 'Oui' : 'Non' }}</td>
                 <td>{{ $s->intrant?->delai_avant_recolte_jours !== null ? $s->intrant->delai_avant_recolte_jours.' j' : '—' }}</td>
@@ -75,6 +85,37 @@
             </tr>
         @empty
             <tr><td colspan="7" class="table-empty">Aucun stock. Créez d'abord un intrant.</td></tr>
+        @endforelse
+        </tbody>
+    </table></div>
+</div>
+
+<div class="card flush reveal delay-3">
+    <div class="card-header"><div><h3>Mouvements récents</h3><p class="card-sub">Historique traçable. Un gestionnaire peut créer un contre-mouvement d'annulation.</p></div></div>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Intrant</th><th>Type</th><th>Quantité</th><th>Utilisateur</th><th>Motif</th><th>Action</th></tr></thead>
+        <tbody>
+        @forelse($mouvements as $m)
+            <tr>
+                <td>{{ $m->date_mouvement?->format('d/m/Y H:i') }}</td>
+                <td>{{ $m->stock?->intrant?->nom }}</td>
+                <td><span class="badge">{{ str_replace('_',' ', $m->type_mouvement?->value ?? $m->type_mouvement) }}</span></td>
+                <td>{{ rtrim(rtrim(number_format((float)$m->quantite,3,',',' '),'0'),',') }}</td>
+                <td>{{ $m->user?->nom }}</td>
+                <td class="muted">{{ $m->motif ?: '—' }} @if($m->mouvement_origine_id)<span class="badge info">contre-mvt #{{ $m->mouvement_origine_id }}</span>@endif</td>
+                <td>
+                    @if(auth()->user()->estGestionnaire($exploitation->id) || auth()->user()->is_platform_admin)
+                    <form method="POST" action="{{ route('stocks.mouvements.annuler', [$exploitation, $m]) }}" class="inline-form" data-confirm="Créer un contre-mouvement pour annuler ce mouvement ?">@csrf
+                        <input type="hidden" name="motif" value="Annulation mouvement #{{ $m->id }}">
+                        <button class="btn secondary sm" type="submit">Contre-mouvement</button>
+                    </form>
+                    @else
+                        <span class="muted">—</span>
+                    @endif
+                </td>
+            </tr>
+        @empty
+            <tr><td colspan="7" class="table-empty">Aucun mouvement enregistré.</td></tr>
         @endforelse
         </tbody>
     </table></div>

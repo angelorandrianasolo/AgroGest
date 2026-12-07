@@ -10,13 +10,16 @@ use App\Models\User;
 use App\Services\ExploitationService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Services\AuditService;
 
 class MembreController extends Controller
 {
     public function index(Request $request, Exploitation $exploitation)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id) || $request->user()->is_platform_admin, 403);
-        $membres = $exploitation->membres()->withPivot(['role','statut','date_adhesion'])->orderBy('nom')->get();
+        $mq = $exploitation->membres()->withPivot(['role','statut','date_adhesion'])->orderBy('nom');
+        if ($request->filled('q')) { $term=$request->string('q'); $mq->where(function($qq) use ($term){ $qq->where('nom','like',"%$term%")->orWhere('email','like',"%$term%"); }); }
+        $membres = $mq->paginate(20)->withQueryString();
         $campagnes = Campagne::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
         return view('membres.index', compact('exploitation','membres','campagnes'));
     }
@@ -40,6 +43,7 @@ class MembreController extends Controller
         }
 
         $service->ajouterMembre($exploitation, $user, $data['role']);
+        AuditService::log('membre.ajout', $user, null, ['user_id'=>$user->id,'role'=>$data['role']], $exploitation->id);
 
         return back()->with('success', "Membre ajouté à l'exploitation.");
     }
@@ -53,7 +57,9 @@ class MembreController extends Controller
         ]);
         // s'assurer que la cible appartient à l'exploitation
         ExploitationUser::where('exploitation_id', $exploitation->id)->where('user_id', $user->id)->firstOrFail();
+        $avant = $exploitation->membres()->where('users.id',$user->id)->first()?->pivot?->toArray();
         $service->changerRole($exploitation, $user, $data['role'], $data['statut']);
+        AuditService::log('membre.mise_a_jour', $user, $avant, ['role'=>$data['role'],'statut'=>$data['statut']], $exploitation->id);
         return back()->with('success', 'Membre mis à jour.');
     }
 
@@ -70,16 +76,16 @@ class MembreController extends Controller
         ExploitationUser::where('exploitation_id', $exploitation->id)->where('user_id', $data['user_id'])->firstOrFail();
         $campagne = Campagne::where('id', $data['campagne_id'])->where('exploitation_id', $exploitation->id)->firstOrFail();
         $membreUser = User::findOrFail($data['user_id']);
-        $membreUser->campagnesAffectees()->syncWithoutDetaching([
-            $campagne->id => [
+        $pivot = [
                 'affecte_par' => $request->user()->id,
                 'affecte_le' => now(),
                 'actif' => true,
                 'peut_enregistrer_activites' => (bool)($data['peut_enregistrer_activites'] ?? false),
                 'peut_enregistrer_traitements' => (bool)($data['peut_enregistrer_traitements'] ?? false),
                 'peut_declarer_recoltes' => (bool)($data['peut_declarer_recoltes'] ?? false),
-            ]
-        ]);
+            ];
+        $membreUser->campagnesAffectees()->syncWithoutDetaching([$campagne->id => $pivot]);
+        AuditService::log('membre.affectation_campagne', $membreUser, null, ['campagne_id'=>$campagne->id] + $pivot, $exploitation->id);
         return back()->with('success', 'Agent affecté à la campagne avec ses permissions.');
     }
 }

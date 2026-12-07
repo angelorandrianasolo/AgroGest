@@ -8,6 +8,7 @@ use App\Models\Parcelle;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Services\AuditService;
 
 class CampagneService
 {
@@ -33,12 +34,15 @@ class CampagneService
                 ]);
             }
 
+            $avant = $campagne->toArray();
             $campagne->update([
                 'statut' => StatutCampagne::EnCours->value,
                 'date_debut_reelle' => $campagne->date_debut_reelle ?? now()->toDateString(),
             ]);
+            $campagne = $campagne->refresh();
+            AuditService::log('campagne.demarrage', $campagne, $avant, $campagne->toArray(), $campagne->exploitation_id);
 
-            return $campagne->refresh();
+            return $campagne;
         });
     }
 
@@ -53,11 +57,14 @@ class CampagneService
             if ($campagne->date_debut_reelle && Carbon::parse($fin)->lt(Carbon::parse($campagne->date_debut_reelle))) {
                 throw ValidationException::withMessages(['date_fin_reelle' => 'La date de fin ne peut pas précéder la date de début.']);
             }
+            $avant = $campagne->toArray();
             $campagne->update([
                 'statut' => StatutCampagne::Terminee->value,
                 'date_fin_reelle' => $fin,
             ]);
-            return $campagne->refresh();
+            $campagne = $campagne->refresh();
+            AuditService::log('campagne.fin', $campagne, $avant, $campagne->toArray(), $campagne->exploitation_id);
+            return $campagne;
         });
     }
 }

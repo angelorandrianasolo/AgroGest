@@ -12,6 +12,7 @@ use App\Models\Campagne;
 use App\Models\UniteMesure;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Services\AuditService;
 
 class StockService
 {
@@ -73,6 +74,14 @@ class StockService
             $stock->quantite_disponible = $nouveauSolde;
             $stock->save();
 
+            AuditService::log('stock.mouvement', $mouvement, null, [
+                'stock_id' => $stock->id,
+                'type_mouvement' => $type,
+                'quantite' => $quantite,
+                'quantite_stock_apres' => $nouveauSolde,
+                'campagne_id' => $mouvement->campagne_id,
+            ], $exploitation->id);
+
             if ($stock->seuil_alerte !== null && (float) $stock->quantite_disponible <= (float) $stock->seuil_alerte) {
                 DB::afterCommit(function () use ($stock) {
                     event(new StockCritical($stock->fresh('intrant')));
@@ -102,6 +111,37 @@ class StockService
         }
         // quantité en unité de référence = quantite * facteurMvt ; puis en unité stock = / facteurStock
         return ($quantite * $facteurMvt) / $facteurStock;
+    }
+
+    public function annulerMouvement(MouvementStock $mouvement, User $user, Exploitation $exploitation, ?string $motif = null): MouvementStock
+    {
+        return DB::transaction(function () use ($mouvement, $user, $exploitation, $motif) {
+            $mouvement = MouvementStock::where('id', $mouvement->id)->where('exploitation_id', $exploitation->id)->lockForUpdate()->firstOrFail();
+            $existeDeja = MouvementStock::where('mouvement_origine_id', $mouvement->id)->exists();
+            if ($existeDeja) {
+                throw ValidationException::withMessages(['mouvement' => 'Ce mouvement a déjà été annulé par un contre-mouvement.']);
+            }
+
+            $inverse = match ($mouvement->type_mouvement->value ?? $mouvement->type_mouvement) {
+                TypeMouvementStock::Entree->value => TypeMouvementStock::AjustementNegatif->value,
+                TypeMouvementStock::Sortie->value => TypeMouvementStock::AjustementPositif->value,
+                TypeMouvementStock::Consommation->value => TypeMouvementStock::AjustementPositif->value,
+                TypeMouvementStock::AjustementPositif->value => TypeMouvementStock::AjustementNegatif->value,
+                TypeMouvementStock::AjustementNegatif->value => TypeMouvementStock::AjustementPositif->value,
+                default => throw ValidationException::withMessages(['type_mouvement' => 'Type de mouvement invalide.']),
+            };
+
+            return $this->enregistrerMouvement([
+                'stock_id' => $mouvement->stock_id,
+                'campagne_id' => $mouvement->campagne_id,
+                'unite_id' => $mouvement->unite_id,
+                'type_mouvement' => $inverse,
+                'quantite' => (float) $mouvement->quantite,
+                'date_mouvement' => now(),
+                'motif' => $motif ?: "Contre-mouvement annulation #{$mouvement->id}",
+                'mouvement_origine_id' => $mouvement->id,
+            ], $user, $exploitation);
+        });
     }
 
     private function delta(string $type, float $quantite): float

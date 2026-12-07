@@ -37,10 +37,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/exploitations/{exploitation}/campagnes', [CampagneController::class, 'index'])->name('campagnes.index');
     Route::post('/exploitations/{exploitation}/campagnes', [CampagneController::class, 'store'])->name('campagnes.store');
     Route::post('/exploitations/{exploitation}/campagnes/{campagne}/demarrer', [CampagneController::class, 'demarrer'])->name('campagnes.demarrer');
+    Route::post('/exploitations/{exploitation}/campagnes/{campagne}/terminer', [CampagneController::class, 'terminer'])->name('campagnes.terminer');
 
     Route::get('/exploitations/{exploitation}/stocks', [StockController::class, 'index'])->name('stocks.index');
     Route::post('/exploitations/{exploitation}/stocks', [StockController::class, 'storeIntrant'])->name('stocks.storeIntrant');
     Route::post('/exploitations/{exploitation}/mouvements-stock', [StockController::class, 'storeMouvement'])->name('stocks.mouvements.store');
+    Route::post('/exploitations/{exploitation}/mouvements-stock/{mouvement}/annuler', [StockController::class, 'annulerMouvement'])->name('stocks.mouvements.annuler');
+
+    Route::get('/exploitations/{exploitation}/audit', [\App\Http\Controllers\Web\AuditLogController::class, 'index'])->name('audit.index');
+    Route::get('/exploitations/{exploitation}/rapports', [\App\Http\Controllers\Web\RapportController::class, 'index'])->name('rapports.index');
+    Route::get('/exploitations/{exploitation}/rapports/export', [\App\Http\Controllers\Web\RapportController::class, 'export'])->name('rapports.export');
 
     Route::get('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'index'])->name('recoltes.index');
     Route::post('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'store'])->name('recoltes.store');

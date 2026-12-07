@@ -9,13 +9,17 @@ use App\Models\Exploitation;
 use App\Models\Parcelle;
 use App\Services\CampagneService;
 use Illuminate\Http\Request;
+use App\Services\AuditService;
 
 class CampagneController extends Controller
 {
     public function index(Request $request, Exploitation $exploitation)
     {
         abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
-        $campagnes = Campagne::where('exploitation_id', $exploitation->id)->with(['parcelle','culture'])->latest()->get();
+        $q = Campagne::where('exploitation_id', $exploitation->id)->with(['parcelle','culture'])->latest();
+        if ($request->filled('statut')) $q->where('statut', $request->string('statut'));
+        if ($request->filled('q')) { $term=$request->string('q'); $q->where('nom','like',"%$term%"); }
+        $campagnes = $q->paginate(15)->withQueryString();
         $parcelles = Parcelle::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
         $cultures = Culture::where('actif', true)->orderBy('nom')->get();
         return view('campagnes.index', compact('exploitation', 'campagnes', 'parcelles', 'cultures'));
@@ -37,7 +41,8 @@ class CampagneController extends Controller
         $parcelle = Parcelle::where('id', $data['parcelle_id'])->where('exploitation_id', $exploitation->id)->firstOrFail();
         $data['exploitation_id'] = $exploitation->id;
         $data['statut'] = 'planifiee';
-        Campagne::create($data);
+        $campagne = Campagne::create($data);
+        AuditService::log('campagne.creation', $campagne, null, $campagne->toArray(), $exploitation->id);
 
         return back()->with('success', 'Campagne créée.');
     }
@@ -48,5 +53,13 @@ class CampagneController extends Controller
         abort_unless($campagne->exploitation_id === $exploitation->id, 403);
         $service->demarrer($campagne);
         return back()->with('success', 'Campagne démarrée.');
+    }
+
+    public function terminer(Request $request, Exploitation $exploitation, Campagne $campagne, CampagneService $service)
+    {
+        abort_unless($request->user()->estGestionnaire($exploitation->id), 403);
+        abort_unless($campagne->exploitation_id === $exploitation->id, 403);
+        $service->terminer($campagne);
+        return back()->with('success', 'Campagne terminée.');
     }
 }

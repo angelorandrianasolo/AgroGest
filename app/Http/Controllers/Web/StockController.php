@@ -11,6 +11,7 @@ use App\Models\Stock;
 use App\Models\UniteMesure;
 use App\Services\StockService;
 use Illuminate\Http\Request;
+use App\Services\AuditService;
 
 class StockController extends Controller
 {
@@ -37,6 +38,7 @@ class StockController extends Controller
             'substance_active' => ['nullable','string','max:150'],
             'delai_avant_recolte_jours' => ['nullable','integer','min:0'],
             'seuil_alerte' => ['nullable','numeric','min:0'],
+            'photo_etiquette' => ['nullable','image','mimes:jpg,jpeg,png,webp','max:2048'],
         ]);
         $data['exploitation_id'] = $exploitation->id;
         $data['is_phytosanitaire'] = (bool)($data['is_phytosanitaire'] ?? false);
@@ -48,6 +50,10 @@ class StockController extends Controller
             $data['delai_avant_recolte_jours'] = null;
             $data['substance_active'] = $data['substance_active'] ?? null;
         }
+        if ($request->hasFile('photo_etiquette')) {
+            $data['photo_etiquette_path'] = $request->file('photo_etiquette')->store('etiquettes', 'public');
+        }
+        unset($data['photo_etiquette']);
         $intrant = Intrant::create($data);
         Stock::create([
             'exploitation_id' => $exploitation->id,
@@ -55,6 +61,7 @@ class StockController extends Controller
             'quantite_disponible' => 0,
             'seuil_alerte' => $data['seuil_alerte'] ?? null,
         ]);
+        AuditService::log('intrant.creation', $intrant, null, ['nom'=>$intrant->nom,'is_phytosanitaire'=>$intrant->is_phytosanitaire], $exploitation->id);
         return back()->with('success', 'Intrant et stock créés.');
     }
 
@@ -81,5 +88,15 @@ class StockController extends Controller
         }
         $service->enregistrerMouvement($data, $user, $exploitation);
         return back()->with('success', 'Mouvement enregistré.');
+    }
+
+    public function annulerMouvement(Request $request, Exploitation $exploitation, MouvementStock $mouvement, StockService $service)
+    {
+        $user = $request->user();
+        abort_unless($user->estGestionnaire($exploitation->id), 403);
+        abort_unless($mouvement->exploitation_id === $exploitation->id, 403);
+        $data = $request->validate(['motif' => ['nullable','string','max:255']]);
+        $service->annulerMouvement($mouvement, $user, $exploitation, $data['motif'] ?? null);
+        return back()->with('success', 'Contre-mouvement créé (annulation).');
     }
 }
