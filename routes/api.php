@@ -9,7 +9,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'exploitation.access'])->group(function () {
     Route::get('/exploitations/{exploitation}/stocks', [StockController::class, 'index']);
     Route::post('/exploitations/{exploitation}/mouvements-stock', [StockController::class, 'storeMouvement']);
 

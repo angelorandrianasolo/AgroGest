@@ -47,6 +47,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/exploitations/{exploitation}/audit', [\App\Http\Controllers\Web\AuditLogController::class, 'index'])->name('audit.index');
     Route::get('/exploitations/{exploitation}/rapports', [\App\Http\Controllers\Web\RapportController::class, 'index'])->name('rapports.index');
     Route::get('/exploitations/{exploitation}/rapports/export', [\App\Http\Controllers\Web\RapportController::class, 'export'])->name('rapports.export');
+    Route::post('/exploitations/{exploitation}/rapports/generer', [\App\Http\Controllers\Web\RapportController::class, 'genererAsync'])->name('rapports.generer');
 
     Route::get('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'index'])->name('recoltes.index');
     Route::post('/exploitations/{exploitation}/recoltes', [RecolteController::class, 'store'])->name('recoltes.store');

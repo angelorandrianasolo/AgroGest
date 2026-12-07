@@ -14,6 +14,7 @@ Application web Laravel de gestion maraîchère (SaaS multi-exploitations) : par
 cp .env.example .env
 docker compose up -d --build
 docker compose exec app php artisan key:generate
+docker compose exec app php artisan storage:link || true
 docker compose exec app php artisan migrate --force
 docker compose exec app php artisan db:seed --force
 ```
@@ -82,12 +83,15 @@ Authentification via Sanctum (token personnel). Endpoints protégés (`auth:sanc
 - `app/Http/Controllers/Web/` : UI web.
 - `app/Http/Controllers/Api/` : API JSON.
 
+## Module personnel
+**Rapport de campagne** (menu exploitation > Rapport campagne) : synthèse des indicateurs d'une campagne (activités, traitements, récoltes validées/en attente, recettes/dépenses, marge, mouvements stock) + export CSV + déclenchement d'un Job de génération asynchrone (queue) journalisé. Objectif : aider le gestionnaire à décider rapidement (clôture, coût, rendement).
+
 ## Limites connues
 - API REST partielle (stocks/récoltes) ; pas de endpoints pour toutes les ressources.
 - Pagination/filtres ajoutés sur les listes principales, mais pas de tri avancé sur tous les écrans.
 - Le rapport de campagne calcule la marge à partir des opérations financières (les mouvements de stock n'ont pas de prix unitaire).
 - Les tests automatisés couvrent les règles critiques principales, pas tous les scénarios de bout en bout.
-- `audit_logs` est branché sur les actions métier principales (pas exhaustif sur chaque lecture).
+- `audit_logs` est branché sur les actions métier principales (pas exhaustif sur chaque lecture/action de consultation).
 
 ## Notes
 - Ne pas versionner `.env` ni secrets.

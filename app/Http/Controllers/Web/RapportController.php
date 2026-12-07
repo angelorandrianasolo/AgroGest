@@ -12,6 +12,8 @@ use App\Models\Recolte;
 use App\Models\Traitement;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Jobs\GenererRapportCampagne;
+use App\Services\AuditService;
 
 class RapportController extends Controller
 {
@@ -44,6 +46,16 @@ class RapportController extends Controller
         }
 
         return view('rapports.index', compact('exploitation','campagnes','selected','stats'));
+    }
+
+    public function genererAsync(Request $request, Exploitation $exploitation)
+    {
+        $user = $request->user();
+        abort_unless($user->is_platform_admin || $user->estGestionnaire($exploitation->id), 403);
+        $campagne = Campagne::where('exploitation_id', $exploitation->id)->findOrFail($request->integer('campagne_id'));
+        GenererRapportCampagne::dispatch($campagne->id);
+        AuditService::log('rapport.async_demande', $campagne, null, ['campagne_id'=>$campagne->id], $exploitation->id);
+        return back()->with('success', 'Génération asynchrone du rapport demandée (queue).');
     }
 
     public function export(Request $request, Exploitation $exploitation): StreamedResponse

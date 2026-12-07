@@ -36,3 +36,14 @@
 - Ajouter pagination/filtres simples sur listes.
 - Compléter README avec limites exactes et commandes.
 - Commit final.
+
+
+## Mise à jour 2026-12-07 (compléments cahier/première conversation)
+- Ajout livrables/docs : `docs/SCHEMA_ER.md`, copie `docs/diagramme-donnees-agrogest.drawio`, `docs/RAPPORT_TECHNIQUE.md` (base rapport 15–25 pages), README complété (worker queue, storage link, comptes, module personnel, limites).
+- Sécurité/traçabilité : middleware `exploitation.access` journalise les accès refusés; API routes sous `auth:sanctum` + `exploitation.access`; audit service branché sur actions sensibles (stocks, récoltes, traitements, campagnes, finances, membres, prévisions, rapport async).
+- Métier : contre-mouvement d'annulation stock (transactionnel, anti double annulation), garde anti-conflit prévision identique, terminaison campagne (UI/service), photo étiquette intrant (upload image).
+- UX : filtres/pagination sur listes principales, bannière photo dashboard/exploitations (Unsplash), interactions (confirmation, auto-hide alert), pagination stylée.
+- Module personnel : Rapport de campagne (KPI + export CSV + déclenchement Job queue).
+- Démo : seeder enrichi (parcelle, campagne, affectation agent, activité, observation, prévision, récolte en attente, finances).
+- Tests exécutés: `docker compose exec -T app php artisan test` => 11 passed, 16 assertions.
+- Contraintes respectées: pas de push, pas de commande destructive DB, pas de secrets commis.
