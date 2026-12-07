@@ -200,6 +200,51 @@
         tbody tr:last-child td{border-bottom:none}
         .table-empty{color:var(--ink-muted); padding:28px 14px; text-align:center}
 
+        /* Photo / hero */
+        .hero-banner{
+            position:relative; border-radius:18px; overflow:hidden; min-height:240px;
+            display:flex; align-items:flex-end; margin-bottom:24px; border:1px solid #cfd8c9;
+            box-shadow:var(--shadow-lg); background:#6a7f5f;
+        }
+        .hero-banner img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(.82) contrast(.96) brightness(.82);}
+        .hero-banner::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(24,35,24,.10) 0%, rgba(24,35,24,.25) 35%, rgba(24,35,24,.72) 100%);}
+        .hero-content{position:relative; z-index:2; padding:28px 28px 24px; color:#f7f6f1; max-width:760px;}
+        .hero-content .page-kicker{color:rgba(247,246,241,.82);} .hero-content .page-kicker::before{background:#f0c35a;}
+        .hero-content h1{color:#fbfaf6; margin-bottom:8px; font-size:clamp(1.9rem,3.6vw,3rem);}
+        .hero-content p{color:rgba(247,246,241,.88); margin:0; max-width:640px;}
+        .hero-meta{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+        .hero-pill{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); color:#fff; padding:7px 12px; border-radius:999px; font-size:.78rem; font-weight:600; backdrop-filter:blur(4px);}
+
+        /* Interactive */
+        .filters-bar{display:flex; gap:12px; align-items:end; flex-wrap:wrap;}
+        .filters-bar .form-row{margin:0; min-width:160px; flex:1;}
+        .filters-bar .form-actions{margin:0;}
+        .js-filter-input{max-width:320px;}
+        .table-tools{display:flex; justify-content:space-between; gap:12px; align-items:center; margin:0 0 12px; flex-wrap:wrap;}
+        .count-pill{font-size:.78rem; color:var(--ink-muted); background:#f3f1eb; padding:7px 10px; border-radius:999px; border:1px solid var(--line-light);}
+        /* Pagination (Laravel default markup) */
+        nav[role="navigation"]{margin-top:8px}
+        nav[role="navigation"] svg{width:16px;height:16px}
+        nav[role="navigation"] > div:first-child{display:none}
+        nav[role="navigation"] .flex{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+        nav[role="navigation"] span, nav[role="navigation"] a{
+            display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:34px;
+            padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:#fffdf9; color:var(--ink); font-size:.82rem; text-decoration:none;
+        }
+        nav[role="navigation"] span[aria-current="page"] span{background:var(--moss); color:#fff; border-color:var(--moss);}
+        nav[role="navigation"] a:hover{background:#f3f1eb; text-decoration:none}
+        nav[role="navigation"] span[aria-disabled="true"] span{color:#9aa39b; background:#f7f6f2;}
+
+        .kbd{font-size:.72rem; color:var(--ink-muted);}
+        .clickable-row{cursor:pointer;}
+        .thumb{width:72px; height:52px; object-fit:cover; border-radius:10px; border:1px solid var(--line); background:#e8ebe4; display:block;}
+        .photo-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px;}
+        .photo-card{position:relative; border-radius:14px; overflow:hidden; min-height:140px; border:1px solid var(--line); box-shadow:var(--shadow);}
+        .photo-card img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .35s ease, filter .35s ease; filter:saturate(.8) brightness(.88);}
+        .photo-card:hover img{transform:scale(1.03); filter:saturate(.9) brightness(.95);}
+        .photo-card span{position:absolute; left:12px; bottom:12px; z-index:2; color:#fff; font-weight:700; font-size:.86rem; text-shadow:0 1px 8px rgba(0,0,0,.35);}
+        .photo-card::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 35%, rgba(20,30,20,.62) 100%);}
+
         /* Alerts */
         .alert{padding:14px 16px; border-radius:12px; margin-bottom:20px; font-size:.92rem; border:1px solid transparent}
         .alert.ok{background:var(--ok-soft); color:#1f5c40; border-color:#cfe3d8}
@@ -288,6 +333,8 @@
             .page-head{flex-direction:column; align-items:flex-start}
             .auth-card{padding:28px 22px}
             th,td{padding:11px 10px}
+            .hero-banner{min-height:200px;} .hero-content{padding:22px 18px;}
+            .photo-strip{grid-template-columns:1fr;}
         }
         @media (max-width: 480px){
             .stats-grid{grid-template-columns:1fr}
@@ -343,5 +390,36 @@
 
     @yield('content')
 </main>
+<script>
+(function(){
+  // Confirmation on destructive actions
+  document.addEventListener('submit', function(e){
+    const f = e.target;
+    if (f.matches('[data-confirm]')) {
+      if (!confirm(f.getAttribute('data-confirm'))) e.preventDefault();
+    }
+  });
+  // Simple client-side table filter
+  document.querySelectorAll('[data-table-filter]').forEach(function(input){
+    const table = document.querySelector(input.getAttribute('data-table-filter'));
+    if(!table) return;
+    const counter = input.getAttribute('data-count-target') ? document.querySelector(input.getAttribute('data-count-target')) : null;
+    input.addEventListener('input', function(){
+      const q = input.value.toLowerCase().trim();
+      let visible = 0;
+      table.querySelectorAll('tbody tr').forEach(function(tr){
+        if (tr.querySelector('.table-empty')) return;
+        const ok = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+        tr.style.display = ok ? '' : 'none';
+        if (ok) visible++;
+      });
+      if (counter) counter.textContent = visible + ' résultat(s)';
+    });
+  });
+  // Auto-hide success alerts
+  const ok = document.querySelector('.alert.ok');
+  if (ok) setTimeout(function(){ ok.style.transition='opacity .4s'; ok.style.opacity='0'; setTimeout(()=>ok.remove(), 400); }, 4500);
+})();
+</script>
 </body>
 </html>

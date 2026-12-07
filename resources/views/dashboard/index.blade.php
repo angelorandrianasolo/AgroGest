@@ -1,13 +1,16 @@
 @extends('layouts.app')
 @section('content')
-<div class="page-head reveal">
-    <div>
+<div class="hero-banner reveal">
+    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80" alt="Serre maraîchère avec plants verts" loading="eager">
+    <div class="hero-content">
         <div class="page-kicker">Vue d'ensemble</div>
-        <h1>Tableau de bord</h1>
-        <p class="muted">L'état de vos exploitations, campagnes et opérations au même endroit.</p>
-    </div>
-    <div>
-        <a class="btn" href="{{ route('exploitations.index') }}">Voir les exploitations</a>
+        <h1>Tableau de bord AgroGest</h1>
+        <p>Suivez vos parcelles, campagnes, stocks et récoltes dans un espace clair, conçu pour la décision terrain.</p>
+        <div class="hero-meta">
+            <span class="hero-pill">Traçabilité DAR</span>
+            <span class="hero-pill">Stocks & mouvements</span>
+            <span class="hero-pill">Validation des récoltes</span>
+        </div>
     </div>
 </div>
 
