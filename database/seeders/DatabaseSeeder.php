@@ -118,6 +118,54 @@ class DatabaseSeeder extends Seeder
                 ['exploitation_id'=>$exploitation->id,'campagne_id'=>$campagne->id,'type'=>'recette','categorie'=>'vente','montant'=>120000,'date_operation'=>now()->subDays(1)->toDateString()],
                 ['description'=>'Vente récolte démo','user_id'=>$gestionnaire->id]
             );
+
+            // Affectation agent (démo)
+            $agentUser = User::where('email','agent@agrogest.test')->first();
+            if ($agentUser) {
+                \Illuminate\Support\Facades\DB::table('campagne_user')->updateOrInsert([
+                    'campagne_id' => $campagne->id,
+                    'user_id' => $agentUser->id,
+                ], [
+                    'affecte_par' => $gestionnaire->id,
+                    'affecte_le' => now(),
+                    'actif' => true,
+                    'peut_enregistrer_activites' => true,
+                    'peut_enregistrer_traitements' => true,
+                    'peut_declarer_recoltes' => true,
+                    'updated_at' => now(),
+                    'created_at' => now(),
+                ]);
+            }
+
+            // Activité démo
+            \App\Models\Activite::firstOrCreate([
+                'exploitation_id'=>$exploitation->id,'campagne_id'=>$campagne->id,'type'=>'arrosage','date_activite'=>now()->subDays(3)->toDateString()
+            ],[
+                'user_id'=>$gestionnaire->id,'description'=>'Arrosage matinal du bloc A','cout'=>0
+            ]);
+
+            // Observation démo
+            \App\Models\ObservationCampagne::firstOrCreate([
+                'exploitation_id'=>$exploitation->id,'campagne_id'=>$campagne->id,'date_observation'=>now()->subDays(2)->toDateString(),'description'=>'Floraison. Plants vigoureux, pas de symptôme majeur.'
+            ],[
+                'user_id'=>$agentUser?->id ?? $gestionnaire->id,'gravite'=>'faible'
+            ]);
+
+            // Prévision versionnée démo
+            $existingPrev = \App\Models\PrevisionRecolte::where('campagne_id',$campagne->id)->first();
+            if (!$existingPrev) {
+                \App\Models\PrevisionRecolte::create([
+                    'exploitation_id'=>$exploitation->id,'campagne_id'=>$campagne->id,'unite_id'=>$kg->id,'user_id'=>$gestionnaire->id,
+                    'numero_version'=>1,'quantite_prevue'=>300,'date_recolte_prevue'=>now()->addDays(50)->toDateString(),'cree_le'=>now(),
+                ]);
+            }
+
+            // Récolte en attente démo (pas de traitement actif bloquant)
+            \App\Models\Recolte::firstOrCreate([
+                'exploitation_id'=>$exploitation->id,'campagne_id'=>$campagne->id,'date_recolte'=>now()->subDays(1)->toDateString(),'quantite'=>25,'unite_id'=>$kg->id
+            ],[
+                'user_id'=>$agentUser?->id ?? $gestionnaire->id,'statut'=>'en_attente'
+            ]);
         }
     }
 }
