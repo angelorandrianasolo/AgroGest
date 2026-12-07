@@ -1,6 +1,6 @@
 # AgroGest
 
-Application web Laravel de gestion maraîchère (SaaS multi-exploitations) : parcelles, campagnes, activités/observations, traitements phytosanitaires (DAR), récoltes (déclaration/validation/rejet), stocks/intrants, prévisions versionnées, finances et tableau de bord.
+Application web Laravel de gestion maraîchère (SaaS multi-exploitations) : parcelles, campagnes, activités/observations, traitements phytosanitaires (DAR), récoltes (déclaration/validation/rejet), stocks/intrants, prévisions versionnées, finances, rapport de campagne et tableau de bord.
 
 ## Stack
 - PHP 8.4 / Laravel 12
@@ -20,13 +20,24 @@ docker compose exec app php artisan db:seed --force
 
 Application : http://localhost:8080
 
+> Si `key:generate` ne peut pas écrire dans `.env` (montage), renseigner `APP_KEY` manuellement dans `.env` puis relancer `docker compose exec app php artisan config:clear`.
+
+### Worker queue (jobs/notifications asynchrones)
+
+Le service `queue` est défini dans `compose.yaml` et démarre avec `docker compose up -d`.
+Lancement manuel si besoin :
+
+```bash
+docker compose exec app php artisan queue:work --verbose --tries=3 --timeout=90
+```
+
 ## Comptes de démonstration (seed)
 
 Mot de passe commun : `password`
 
 - `admin@agrogest.test` (admin plateforme)
-- `gestionnaire@agrogest.test` (gestionnaire Ferme Andry)
-- `agent@agrogest.test` (agent Ferme Andry)
+- `gestionnaire@agrogest.test` (gestionnaire — Ferme Maraichere Andoharanofotsy)
+- `agent@agrogest.test` (agent — Ferme Maraichere Andoharanofotsy)
 
 ## Tests
 
@@ -34,20 +45,24 @@ Mot de passe commun : `password`
 docker compose exec app php artisan test
 ```
 
-Les tests couvrent notamment :
-- contrôle du délai avant récolte (DAR) bloquant/autorisé (`tests/Feature/RecolteDarTest.php`)
-- mouvements de stock transactionnels et blocage si stock insuffisant (`tests/Feature/StockServiceTest.php`)
-- autorisation API/isolation tenant (`tests/Feature/ApiAuthorizationTest.php`)
+Tests présents (exemples) :
+- contrôle DAR bloquant/autorisé (`tests/Feature/RecolteDarTest.php`)
+- mouvements de stock transactionnels + stock insuffisant (`tests/Feature/StockServiceTest.php`)
+- autorisation/isolation API tenant (`tests/Feature/ApiAuthorizationTest.php`)
+- règles membres/permissions/DAR manquant (`tests/Feature/AuthorizationRulesTest.php`)
 
-## Règles métier implémentées (noyau)
-- Multi-exploitations : isolation par `exploitation_id` + contrôle d’appartenance (middleware/policies/contrôleurs).
-- Rôles : admin plateforme, gestionnaire, agent (table pivot `exploitation_user`).
-- Une seule campagne `en_cours` par parcelle (contrainte DB + verrouillage transactionnel).
-- Stocks : mouvements transactionnels avec `lockForUpdate()`, historisation, blocage si stock insuffisant, alerte stock critique (Event/Listener/Notification).
-- Traitements phytosanitaires : snapshot produit/substance/DAR, calcul `date_recolte_autorisee`.
-- Récoltes : contrôle DAR avant déclaration/validation, statuts `en_attente/validee/rejetee/corrigee`, historique des changements.
-- Prévisions : versionnées par campagne.
-- Finances : recettes/dépenses par exploitation/campagne, marge affichée.
+## Règles métier implémentées
+- Multi-exploitations : isolation par `exploitation_id` + contrôles d’appartenance (middleware/policies/contrôleurs/services).
+- Rôles : admin plateforme, gestionnaire, agent (`exploitation_user`).
+- Ajout membre : utilisateur existant uniquement, pas de doublon, protection du dernier gestionnaire actif.
+- Une seule campagne `en_cours` par parcelle (contrainte DB MySQL + garde transactionnelle).
+- Stocks : mouvements transactionnels avec `lockForUpdate()`, historisation, blocage stock insuffisant, conversion d’unités compatible, contre-mouvement d’annulation, alerte stock critique (Event/Listener/Notification).
+- Traitements phytosanitaires : snapshot produit/substance/DAR, calcul `date_recolte_autorisee` (J0 = jour traitement), refus si DAR manquant.
+- Récoltes : contrôle DAR (déclaration/modification/resoumission/validation/correction), workflow `en_attente/validee/rejetee/annulee`, historique des changements.
+- Prévisions : versionnées par campagne (immuables), création de nouvelle version avec garde anti-doublon/conflit simple.
+- Finances : recettes/dépenses séparées des mouvements de stock ; accès gestionnaire/admin.
+- Audit : journalisation des actions sensibles (`audit_logs`).
+- Module personnel : **Rapport de campagne** (synthèse indicateurs + export CSV).
 
 ## API (Sanctum)
 
@@ -58,11 +73,22 @@ Authentification via Sanctum (token personnel). Endpoints protégés (`auth:sanc
 - `POST /api/exploitations/{exploitation}/recoltes`
 
 ## Structure utile
-- `docs/phase-2/` : audit, dictionnaire de données, MLD, schéma Eloquent, règles métier, plan d’implémentation.
-- `app/Services/` : logique métier (Stock, Récolte, Traitement, Campagne, Exploitation).
+- `docs/phase-2/` : audit, dictionnaire de données, relations, autorisations, services, tests.
+- `docs/diagramme-donnees-agrogest.drawio` : diagramme de données (source).
+- `docs/SCHEMA_ER.md` : résumé ER.
+- `docs/RAPPORT_TECHNIQUE.md` : rapport technique (base de rédaction/export PDF).
+- `docs/AVANCEMENT_AUTONOME.md` : journal d'avancement.
+- `app/Services/` : logique métier (Stock, Récolte, Traitement, Campagne, Exploitation, Audit).
 - `app/Http/Controllers/Web/` : UI web.
 - `app/Http/Controllers/Api/` : API JSON.
 
+## Limites connues
+- API REST partielle (stocks/récoltes) ; pas de endpoints pour toutes les ressources.
+- Pagination/filtres ajoutés sur les listes principales, mais pas de tri avancé sur tous les écrans.
+- Le rapport de campagne calcule la marge à partir des opérations financières (les mouvements de stock n'ont pas de prix unitaire).
+- Les tests automatisés couvrent les règles critiques principales, pas tous les scénarios de bout en bout.
+- `audit_logs` est branché sur les actions métier principales (pas exhaustif sur chaque lecture).
+
 ## Notes
 - Ne pas versionner `.env` ni secrets.
-- Les conteneurs Docker utilisent MySQL (pas PostgreSQL).
+- Ne pas utiliser de commandes destructives sur la base (`migrate:fresh`, `db:wipe`) sur un environnement contenant des données.

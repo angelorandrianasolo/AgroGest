@@ -1,0 +1,1409 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-06T08:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="uc" name="01 - Vue fonctionnelle et cas d’utilisation">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="admin" value="Administrateur plateforme" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="50" y="160" width="130" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="manager" value="Responsable exploitation" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="50" y="430" width="150" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" value="Agent / technicien" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="50" y="760" width="130" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="sys" value="&lt;b&gt;AgroGest — plateforme SaaS maraîchère&lt;/b&gt;&lt;br&gt;&lt;br&gt;Comptes et paramètres&lt;br&gt;Exploitations et membres&lt;br&gt;Parcelles, cultures et campagnes&lt;br&gt;Activités et observations&lt;br&gt;Intrants, stocks et traitements&lt;br&gt;Récoltes et validation&lt;br&gt;Prévisions versionnées&lt;br&gt;Dépenses, recettes et tableau de bord&lt;br&gt;API REST" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="350" y="80" width="1080" height="850" as="geometry" />
+        </mxCell>
+        <mxCell id="adminuse" value="Gérer comptes et paramètres&lt;br&gt;Superviser le fonctionnement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="130" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="farmuse" value="Créer et gérer exploitation&lt;br&gt;Gérer membres et rôles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="260" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="campaign" value="Gérer parcelles, cultures&lt;br&gt;et campagnes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="260" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ops" value="Affecter agents&lt;br&gt;Enregistrer activités / observations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="400" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="stock" value="Gérer intrants et stocks&lt;br&gt;Enregistrer consommations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="400" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="treat" value="Enregistrer traitements&lt;br&gt;Contrôler le DAR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="550" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="harvest" value="Déclarer, rejeter, valider&lt;br&gt;et corriger les récoltes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="550" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="forecast" value="Créer et consulter&lt;br&gt;prévisions de récolte versionnées" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="700" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="finance" value="Saisir dépenses / recettes&lt;br&gt;Consulter indicateurs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="700" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="admin" target="adminuse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="farmuse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="campaign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="ops">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="treat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="harvest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="forecast">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="finance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="agent" target="ops">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="agent" target="stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="agent" target="treat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="agent" target="harvest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="agent" target="forecast">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="roles" name="02 - Matrice des rôles et permissions">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Règles d’autorisation AgroGest&lt;/b&gt;&lt;br&gt;Rôle global plateforme ≠ rôle dans une exploitation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="30" width="700" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="&lt;b&gt;Administrateur plateforme&lt;/b&gt;&lt;br&gt;Comptes, paramètres, supervision&lt;br&gt;Pas d’accès métier automatique aux fermes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="70" y="180" width="420" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="manager" value="&lt;b&gt;Responsable d’exploitation&lt;/b&gt;&lt;br&gt;Gestion complète de sa ferme&lt;br&gt;Membres, parcelles, campagnes, stocks entrants&lt;br&gt;Validation/correction récoltes&lt;br&gt;Finances, prévisions, tableaux de bord" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="650" y="180" width="450" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" value="&lt;b&gt;Agent / technicien&lt;/b&gt;&lt;br&gt;Seulement campagnes affectées et permissions actives&lt;br&gt;Activités, traitements, observations, consommation autorisée&lt;br&gt;Déclaration / correction de ses récoltes en attente ou rejetées&lt;br&gt;Pas de validation, entrée stock, membres ou finances" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="180" width="470" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="checks" value="&lt;b&gt;Contrôles obligatoires côté serveur&lt;/b&gt;&lt;br&gt;Authentification + membership actif&lt;br&gt;Policy / Gate + périmètre exploitation&lt;br&gt;Affectation campagne + permission spécifique&lt;br&gt;Validation de cohérence des clés étrangères&lt;br&gt;Réponse 403 si interdit ; aucun contrôle Blade seul" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="450" y="550" width="800" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="checks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="agent" target="checks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="admin" target="checks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="mcd" name="03 - Ancien MCD (remplacé par page 21)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="users" value="&lt;b&gt;ANCIEN MCD — NE PAS UTILISER&lt;/b&gt;&lt;br&gt;Voir page 21" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="farms" value="&lt;b&gt;EXPLOITATIONS&lt;/b&gt;&lt;br&gt;Ferme SaaS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="100" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="membership" value="&lt;b&gt;EXPLOITATION_USER&lt;/b&gt;&lt;br&gt;Rôle + statut membre" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="250" y="270" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="plots" value="&lt;b&gt;PARCELLES&lt;/b&gt;&lt;br&gt;Unités de production" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="100" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="crops" value="&lt;b&gt;CULTURES&lt;/b&gt;&lt;br&gt;Référentiel maraîcher" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="100" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="campaigns" value="&lt;b&gt;CAMPAGNES&lt;/b&gt;&lt;br&gt;Cycle culture / parcelle" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="940" y="300" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="assign" value="&lt;b&gt;CAMPAGNE_USER&lt;/b&gt;&lt;br&gt;Affectation + permissions agent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="300" width="300" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="activities" value="&lt;b&gt;ACTIVITES&lt;/b&gt;&lt;br&gt;Inclut les observations (type)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="570" y="520" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="inputs" value="&lt;b&gt;INTRANTS&lt;/b&gt;&lt;br&gt;Stock disponible + seuil" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="520" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="units" value="&lt;b&gt;UNITES_MESURE&lt;/b&gt;&lt;br&gt;Conversions compatibles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="760" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="moves" value="&lt;b&gt;MOUVEMENTS_STOCK&lt;/b&gt;&lt;br&gt;Entrées / sorties / consommation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="380" y="760" width="280" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="treatments" value="&lt;b&gt;TRAITEMENTS&lt;/b&gt;&lt;br&gt;Snapshot produit + DAR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="920" y="540" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="harvests" value="&lt;b&gt;RECOLTES&lt;/b&gt;&lt;br&gt;Déclaration et validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="540" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="forecasts" value="&lt;b&gt;PREVISIONS_RECOLTE&lt;/b&gt;&lt;br&gt;Versions immuables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="760" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="finance" value="&lt;b&gt;OPERATIONS_FINANCIERES&lt;/b&gt;&lt;br&gt;Dépenses et recettes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="800" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="&lt;b&gt;AUDIT_LOGS (technique)&lt;/b&gt;&lt;br&gt;Historique avant/après JSON" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="980" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="users" target="membership">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="farms" target="membership">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="farms" target="plots">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="plots" target="campaigns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="crops" target="campaigns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="campaigns" target="assign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="users" target="assign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="campaigns" target="activities">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="farms" target="inputs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="units" target="inputs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="inputs" target="moves">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="units" target="moves">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="0,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="campaigns" target="moves">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="campaigns" target="treatments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="0,1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="activities" target="treatments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="inputs" target="treatments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="units" target="treatments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="campaigns" target="harvests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="units" target="harvests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="campaigns" target="forecasts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="units" target="forecasts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="farms" target="finance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="0,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="campaigns" target="finance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="1,N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="users" target="audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="mld" name="04 - MLD corrigé (15 tables métier + tables support)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" value="&lt;b&gt;1. exploitations&lt;/b&gt;&lt;br&gt;id PK, nom, localisation, type, superficie, statut, created_by FK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="390" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="&lt;b&gt;2. parcelles&lt;/b&gt;&lt;br&gt;id PK, exploitation_id FK, code, nom, superficie, localisation, statut&lt;br&gt;UQ(exploitation_id,code) ; UQ(id,exploitation_id)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="470" y="40" width="390" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="&lt;b&gt;3. cultures&lt;/b&gt;&lt;br&gt;id PK, nom, description, actif" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="900" y="40" width="420" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="&lt;b&gt;4. campagnes&lt;/b&gt;&lt;br&gt;id PK, exploitation_id FK, parcelle_id FK, culture_id FK, nom, variete&lt;br&gt;date_debut_prevue, date_fin_prevue, date_debut_reelle NULL, date_fin_reelle NULL&lt;br&gt;superficie_cultivee, statut, parcelle_active_id GENERATED NULLABLE&lt;br&gt;UQ(id,exploitation_id) ; UQ(parcelle_active_id)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="390" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="&lt;b&gt;5. activites&lt;/b&gt;&lt;br&gt;id PK, campagne_id FK, user_id FK, type, description, date_activite, cout NULL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="470" y="190" width="390" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" value="&lt;b&gt;6. observations_campagne&lt;/b&gt;&lt;br&gt;id PK, campagne_id FK, user_id FK, description, gravite, date_observation&lt;br&gt;Table distincte des activités" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="900" y="190" width="520" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" value="&lt;b&gt;7. intrants&lt;/b&gt;&lt;br&gt;id PK, exploitation_id FK, unite_id FK, nom, categorie, actif&lt;br&gt;is_phytosanitaire, substance_active, delai_avant_recolte_jours NULL&lt;br&gt;UQ(exploitation_id,nom)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="370" width="520" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t8" value="&lt;b&gt;8. unites_mesure&lt;/b&gt;&lt;br&gt;id PK, nom, symbole UQ, categorie (MASSE/VOLUME/NOMBRE)&lt;br&gt;unite_reference_id FK NULL, facteur_conversion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="610" y="370" width="440" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="t9" value="&lt;b&gt;9. stocks&lt;/b&gt;&lt;br&gt;id PK, exploitation_id FK, intrant_id FK, quantite_disponible, seuil_alerte&lt;br&gt;UQ(exploitation_id,intrant_id) ; quantite_disponible &gt;= 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="390" width="440" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="t10" value="&lt;b&gt;10. mouvements_stock&lt;/b&gt;&lt;br&gt;id PK, exploitation_id FK, stock_id FK, campagne_id FK NULL, unite_id FK, user_id FK&lt;br&gt;type_mouvement, quantite positive, date_mouvement, motif, mouvement_origine_id FK NULL&lt;br&gt;Jamais de suppression ; contre-mouvement pour corriger" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="430" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="t11" value="&lt;b&gt;11. traitements&lt;/b&gt;&lt;br&gt;id PK, campagne_id FK, activite_id FK UQ, intrant_id FK, user_id FK&lt;br&gt;produit_snapshot, substance_active_snapshot, quantite_appliquee, unite_id FK&lt;br&gt;date_traitement, dar_jours_snapshot, date_recolte_autorisee, mouvement_stock_id FK NULL UQ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="530" y="570" width="510" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t12" value="&lt;b&gt;12. recoltes&lt;/b&gt;&lt;br&gt;id PK, campagne_id FK, user_id FK, unite_id FK, quantite, date_recolte&lt;br&gt;statut (EN_ATTENTE/VALIDEE/REJETEE/ANNULEE), validee_par FK NULL, validee_le NULL, motif_rejet NULL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="570" width="580" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="t13" value="&lt;b&gt;13. historique_recoltes&lt;/b&gt;&lt;br&gt;id PK, recolte_id FK, user_id FK, action, anciennes_valeurs JSON NULL&lt;br&gt;nouvelles_valeurs JSON NULL, motif NULL, date_action&lt;br&gt;Historique métier dédié : déclaration, édition, rejet, resoumission, validation, correction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="800" width="480" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="t14" value="&lt;b&gt;14. previsions_recolte&lt;/b&gt;&lt;br&gt;id PK, campagne_id FK, unite_id FK, user_id FK, numero_version&lt;br&gt;quantite_prevue, date_recolte_prevue, cree_le&lt;br&gt;UQ(campagne_id,numero_version) ; versions immuables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="590" y="800" width="470" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="t15" value="&lt;b&gt;15. operations_financieres&lt;/b&gt;&lt;br&gt;id PK, exploitation_id FK, campagne_id FK NULL, user_id FK&lt;br&gt;type (DEPENSE/RECETTE), categorie, montant, date_operation, description&lt;br&gt;Ne pas enregistrer la consommation comme une seconde dépense" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="800" width="520" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="auditnote" value="&lt;b&gt;TABLES SUPPORT / SÉCURITÉ (hors 15 tables métier)&lt;/b&gt;&lt;br&gt;&lt;b&gt;users&lt;/b&gt; : id, nom, email UQ, password, is_platform_admin, statut, timestamps.&lt;br&gt;&lt;b&gt;exploitation_user&lt;/b&gt; : user_id FK, exploitation_id FK, role, statut, date_adhesion ; UQ(user_id,exploitation_id).&lt;br&gt;&lt;b&gt;campagne_user&lt;/b&gt; : campagne_id FK, user_id FK, affecte_par FK, affecte_le, actif, peut_enregistrer_activites, peut_enregistrer_traitements, peut_declarer_recoltes ; UQ(campagne_id,user_id).&lt;br&gt;&lt;b&gt;audit_logs&lt;/b&gt; (technique) : user_id, exploitation_id NULL, entite_type, entite_id, action, created_at. La table historique_recoltes conserve les changements métier détaillés.&lt;br&gt;&lt;b&gt;Tables Laravel selon le driver choisi&lt;/b&gt; : notifications, jobs, failed_jobs, sessions, cache, cache_locks, etc." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="990" width="1080" height="130" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="createfarm" name="05 - Scénario : créer une exploitation">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="Début : utilisateur authentifié" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="form" value="Saisir exploitation&lt;br&gt;nom, localisation, type, superficie" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="100" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" value="Valider les champs&lt;br&gt;FormRequest" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="100" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" value="Données valides ?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="100" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="error" value="Retour erreurs de validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="80" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tx" value="Transaction DB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="300" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="farm" value="Créer exploitation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="300" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="member" value="Créer exploitation_user&lt;br&gt;role=RESPONSABLE, statut=actif" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="300" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="commit" value="Commit transaction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="310" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="Exploitation créée&lt;br&gt;créateur = premier responsable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="520" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="start" target="form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="form" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="validate" target="valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Non" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="valid" target="error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Oui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="valid" target="tx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="tx" target="farm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="farm" target="member">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="member" target="commit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="commit" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="campaignlife" name="06 - Scénario : créer et démarrer une campagne">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="Responsable ouvre une parcelle" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="create" value="Créer campagne&lt;br&gt;date début prévue obligatoire&lt;br&gt;date réelle NULL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="100" width="300" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" value="Statut = PLANIFIEE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="780" y="100" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="startreq" value="Demander démarrage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="100" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lock" value="Transaction + verrouiller ligne parcelle&lt;br&gt;SELECT ... FOR UPDATE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="300" width="330" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="Existe déjà une campagne EN_COURS ?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="300" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="no" value="Refuser démarrage&lt;br&gt;garder PLANIFIEE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="350" y="300" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="yes" value="Définir date_debut_reelle&lt;br&gt;statut = EN_COURS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="520" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="unique" value="Contrainte unique sur parcelle_active_id&lt;br&gt;GENERATED IF statut=EN_COURS THEN parcelle_id ELSE NULL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="540" width="440" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="finish" value="Fin campagne : date_fin_reelle&lt;br&gt;statut = TERMINEE ou ANNULEE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="540" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="start" target="create">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="create" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="plan" target="startreq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="startreq" target="lock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="lock" target="check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Oui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="check" target="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Non" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="check" target="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="yes" target="unique">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="transition ultérieure" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="finish" target="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="assign" name="07 - Scénario : affecter un agent à une campagne">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="Responsable choisit campagne + utilisateur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="member" value="Vérifier membre actif&lt;br&gt;de la même exploitation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="450" y="100" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="memberok" value="Membre actif ?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="100" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="deny" value="Refuser affectation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="80" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="perms" value="Définir permissions de campagne&lt;br&gt;activités / traitements / récoltes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="300" width="350" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="save" value="Créer ou actualiser campagne_user&lt;br&gt;UQ(campagne_id,user_id)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="300" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="done" value="Agent affecté&lt;br&gt;Policy vérifie actif + permission à chaque action" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="520" width="350" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="start" target="member">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="member" target="memberok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Non" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="memberok" target="deny">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Oui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="memberok" target="perms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="perms" target="save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="save" target="done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="activity" name="08 - Scénario : enregistrer activité ou observation">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="agent" value="Agent affecté à la campagne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="Choisir activité technique OU observation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="100" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="Vérifier adhésion active + affectation + permission correspondante" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="800" y="100" width="340" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" value="Autorisé ?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="100" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="deny" value="403 Forbidden" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="80" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="save" value="Créer activites OU observations_campagne dans sa table dédiée" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="800" y="330" width="400" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="event" value="Event métier si nécessaire&lt;br&gt;Listener / Notification / Job" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="350" y="340" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="Enregistrement tracé avec auteur et date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="540" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="agent" target="request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="request" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="auth" target="ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Non" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="ok" target="deny">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Oui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="ok" target="save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="save" target="event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="event" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="stock" name="09 - Scénario : mouvement de stock et concurrence">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="actor" value="&lt;b&gt;Responsable : entrée / ajustement positif ou négatif&lt;/b&gt;&lt;br&gt;&lt;b&gt;Agent autorisé : consommation uniquement&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="50" y="90" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="Policy + appartenance exploitation&lt;br&gt;+ permission campagne si consommation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="90" width="360" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tx" value="DB::transaction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="920" y="90" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lock" value="SELECT stocks ... FOR UPDATE ; relire le solde après verrou" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="90" width="350" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="calc" value="Calculer quantité convertie&lt;br&gt;conversion même catégorie seulement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="300" width="350" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="enough" value="Quantité disponible suffisante ?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="300" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="reject" value="Rollback + refus&lt;br&gt;stock inchangé" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="300" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="movement" value="Créer mouvement_stock&lt;br&gt;quantité toujours positive&lt;br&gt;type détermine le sens" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="520" width="330" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="update" value="Mettre à jour stocks.quantite_disponible après création du mouvement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="520" width="350" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="commit" value="Commit puis Event StockUpdated / StockCritical, Notification et Job éventuel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="740" width="500" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="actor" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="auth" target="tx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="tx" target="lock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="lock" target="calc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="calc" target="enough">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Non" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="enough" target="reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Oui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="enough" target="movement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="movement" target="update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="update" target="commit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="treatment" name="10 - Scénario : enregistrer un traitement phytosanitaire">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="agent" value="Agent affecté + permission traitements" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="50" y="100" width="310" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="Policy : membership + affectation + permission" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="100" width="360" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="form" value="Saisir traitement&lt;br&gt;produit, dose, unité, date, DAR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="890" y="100" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="unit" value="Vérifier unité compatible&lt;br&gt;et intrant de la ferme" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="100" width="350" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="activity" value="Transaction : créer activité type TRAITEMENT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="310" width="350" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="snapshot" value="Créer traitement avec snapshot&lt;br&gt;produit / substance active / DAR&lt;br&gt;date_recolte_autorisee = date_traitement + DAR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="300" width="380" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="stock" value="Si issu du stock : mouvement consommation&lt;br&gt;dans la même transaction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="310" width="350" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="Commit : DAR conservé même si fiche intrant modifiée&lt;br&gt;et traitement rattaché à la campagne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="550" width="600" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="agent" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="auth" target="form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="form" target="unit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="unit" target="activity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="activity" target="snapshot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="snapshot" target="stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="stock" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="harvestdar" name="11 - Scénario : déclaration récolte et contrôle DAR">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="Agent déclare récolte" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="50" y="100" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="Vérifier agent affecté&lt;br&gt;+ peut_declarer_recoltes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="370" y="100" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="dar" value="Calculer les traitements applicables&lt;br&gt;à la campagne / culture" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="100" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="Tous les DAR expirés&lt;br&gt;à la date de récolte ?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="100" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="block" value="Bloquer la récolte&lt;br&gt;afficher la date la plus tardive autorisée" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="80" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="save" value="Créer recoltes&lt;br&gt;statut = EN_ATTENTE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="900" y="330" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="historique_recoltes : action, avant/après, auteur, motif et date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="480" y="330" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="notify" value="Event HarvestRecorded&lt;br&gt;Listener + notification responsable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="50" y="330" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="Attente de validation responsable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="480" y="560" width="360" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="start" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="auth" target="dar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="dar" target="check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Non" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="check" target="block">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Oui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="check" target="save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="save" target="audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="audit" target="notify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="notify" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="harvestlife" name="12 - Scénario : cycle de vie et correction des récoltes">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1850" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pending" value="EN_ATTENTE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="author" value="Auteur modifie&lt;br&gt;tant que EN_ATTENTE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="60" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="manager" value="Responsable examine&lt;br&gt;récolte + DAR recontrôlé" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="100" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="Décision ?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="100" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="reject" value="REJETEE&lt;br&gt;motif obligatoire" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1550" y="60" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" value="VALIDEE&lt;br&gt;statistiques officielles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="320" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="resubmit" value="Auteur corrige + resoumet&lt;br&gt;REJETEE → EN_ATTENTE&lt;br&gt;historique conservé dans audit_logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="330" width="350" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="correct" value="Responsable corrige une validée&lt;br&gt;motif + avant/après JSON&lt;br&gt;statut reste VALIDEE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="540" width="380" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cancel" value="Annulation contrôlée&lt;br&gt;si autorisée, audit obligatoire" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="340" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="pending" target="author">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="pending" target="manager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Rejeter" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="decision" target="reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Valider" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="decision" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="reject" target="resubmit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="resubmit" target="pending">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Correction ultérieure" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="validate" target="correct">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="Annuler" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="pending" target="cancel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="forecast" name="13 - Scénario : prévisions de récolte versionnées">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="Responsable ouvre campagne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="current" value="Lire MAX(numero_version)&lt;br&gt;pour cette campagne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="100" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="calc" value="Saisir quantité et date prévues&lt;br&gt;calculer nouvelle estimation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="830" y="100" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="next" value="numero_version = max + 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="100" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="save" value="INSERT nouvelle ligne&lt;br&gt;UQ(campagne_id,numero_version)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="320" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="history" value="Ne jamais écraser les versions antérieures&lt;br&gt;dernière version = numéro le plus élevé" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="800" y="320" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="view" value="Consulter toutes les versions&lt;br&gt;et comparer au réel validé" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="320" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="start" target="current">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="current" target="calc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="calc" target="next">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="next" target="save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="save" target="history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="history" target="view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="finance" name="14 - Scénario : finances et tableau de bord">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="manager" value="Responsable" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="50" y="100" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="expense" value="Enregistrer DEPENSE&lt;br&gt;ou RECETTE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="350" y="80" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" value="Vérifier exploitation&lt;br&gt;+ montant positif + catégorie" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="80" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="save" value="Créer operations_financieres&lt;br&gt;campagne facultative" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="80" width="340" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" value="Invalider cache dashboard&lt;br&gt;clé incluant exploitation + filtres" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="300" width="340" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="calc" value="Calculer recettes, dépenses&lt;br&gt;marge = recettes - dépenses" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="300" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dash" value="Tableau de bord&lt;br&gt;campagnes actives, parcelles, stocks, alertes,&lt;br&gt;activités récentes, dépenses, recettes&lt;br&gt;+ 2 indicateurs personnalisés" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="300" width="350" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Règle anti-double comptage : achat intrant enregistré en dépense à l’achat ; consommation de stock ne crée pas une seconde dépense financière." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="540" width="850" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="manager" target="expense">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="expense" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="validate" target="save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="save" target="cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="cache" target="calc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="calc" target="dash">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="dash" target="note">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="api" name="15 - Scénario : API REST et isolation SaaS">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" value="Client web / mobile / intégration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="route" value="Route API REST&lt;br&gt;auth:sanctum / middleware" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="120" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="FormRequest&lt;br&gt;validation JSON" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="120" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" value="Policy / Service&lt;br&gt;membership actif + tenant scope&lt;br&gt;+ permissions campagne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="120" width="380" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="deny" value="403 JSON" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="360" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="service" value="Service métier&lt;br&gt;transaction / règles DAR / stock" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="800" y="360" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="Base MySQL&lt;br&gt;requêtes toujours scoppées exploitation&lt;br&gt;contraintes + FKs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="380" y="360" width="340" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="resource" value="API Resource&lt;br&gt;réponse JSON structurée" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="380" y="580" width="340" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="status" value="HTTP 200 / 201 / 204&lt;br&gt;422 validation / 401 non authentifié&lt;br&gt;403 interdit / 404 ressource absente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="800" y="580" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="client" target="route">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="route" target="request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="request" target="policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Non autorisé" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="policy" target="deny">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Autorisé" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="policy" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="service" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="db" target="resource">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="resource" target="status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="architecture" name="16 - Architecture Laravel cible">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="web" value="&lt;b&gt;HTTP / API&lt;/b&gt;&lt;br&gt;Routes Web et API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="middleware" value="Middleware&lt;br&gt;auth, tenant, rôles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="100" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="controller" value="Controllers&lt;br&gt;orchestration seulement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="740" y="100" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="Form Requests&lt;br&gt;validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="100" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" value="Policies / Gates&lt;br&gt;autorisation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="100" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="service" value="Services métier&lt;br&gt;CampaignService, StockService,&lt;br&gt;HarvestService, FinanceService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="740" y="320" width="390" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="models" value="Models Eloquent&lt;br&gt;relations, scopes, casts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="320" width="350" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="MySQL&lt;br&gt;15 tables métier + audit_logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="540" width="350" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="events" value="Events / Listeners&lt;br&gt;StockUpdated, HarvestRecorded&lt;br&gt;StockCritical" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="320" width="330" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="notify" value="Notifications&lt;br&gt;alerte responsable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="540" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="jobs" value="Jobs / Queues&lt;br&gt;rapports, notifications, agrégats" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="540" width="350" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" value="Cache&lt;br&gt;dashboard / indicateurs&lt;br&gt;invalidation après écriture" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="540" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="tests" value="Tests&lt;br&gt;métier, authorization, API,&lt;br&gt;règle DAR, concurrence, tenant" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="760" width="420" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="resources" value="API Resources&lt;br&gt;JSON stable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="900" y="760" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="web" target="middleware">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="middleware" target="controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="controller" target="request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="request" target="policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="policy" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="service" target="models">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="models" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="service" target="events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="events" target="notify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="events" target="jobs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="service" target="cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="service" target="tests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="service" target="resources">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tests" name="17 - Plan de tests et sécurité">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="test1" value="&lt;b&gt;Tests métier&lt;/b&gt;&lt;br&gt;CRUD parcelle / campagne&lt;br&gt;mouvement stock transactionnel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="360" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="test2" value="&lt;b&gt;Tests d’autorisation&lt;/b&gt;&lt;br&gt;agent sans permission = 403&lt;br&gt;agent ne valide pas sa récolte" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="480" y="100" width="360" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="test3" value="&lt;b&gt;Tests API&lt;/b&gt;&lt;br&gt;401 / 403 / 422 / 201&lt;br&gt;JSON structuré" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="900" y="100" width="360" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="test4" value="&lt;b&gt;Tests règle critique DAR&lt;/b&gt;&lt;br&gt;récolte avant date autorisée bloquée&lt;br&gt;après expiration autorisée" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="100" width="380" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="test5" value="&lt;b&gt;Tests isolation SaaS&lt;/b&gt;&lt;br&gt;ferme A ne lit/modifie jamais ferme B&lt;br&gt;même si ID connu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="260" y="350" width="400" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="test6" value="&lt;b&gt;Tests concurrence&lt;/b&gt;&lt;br&gt;deux consommations simultanées&lt;br&gt;stock ne devient jamais négatif" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="350" width="400" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="test7" value="&lt;b&gt;Tests traçabilité&lt;/b&gt;&lt;br&gt;correction récolte conserve avant/après&lt;br&gt;prévisions anciennes conservées" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="350" width="420" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="security" value="&lt;b&gt;Sécurité transversale&lt;/b&gt;&lt;br&gt;CSRF, XSS, mass assignment, validation serveur, upload sécurisé si utilisé&lt;br&gt;logs accès refusés et opérations sensibles ; aucun secret dans les logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="620" width="900" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="test1" target="security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="test2" target="security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="test3" target="security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="test4" target="security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="test5" target="security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="test6" target="security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="test7" target="security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="deliverables" name="18 - Livrables et préparation soutenance">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="factory" value="Factories + Seeders&lt;br&gt;données maraîchères originales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="readme" value="README&lt;br&gt;installation, .env, MySQL,&lt;br&gt;migrations, seeders, queue worker,&lt;br&gt;comptes de démonstration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="500" y="100" width="360" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="report" value="Rapport 15–25 pages&lt;br&gt;besoin, règles, MCD/MLD,&lt;br&gt;architecture, sécurité, transaction,&lt;br&gt;concurrence, API, tests, limites" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="960" y="100" width="400" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="git" value="Git&lt;br&gt;commits progressifs et réels" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="100" width="280" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="demo" value="Démonstration individuelle&lt;br&gt;expliquer migrations, relations,&lt;br&gt;Policy, Service, transaction, tests" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="500" y="400" width="500" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="La conception et les diagrammes ne suffisent pas à eux seuls à garantir la note : l’application doit être implémentée, testée, documentée et maîtrisée personnellement." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="350" y="680" width="1000" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="factory" target="readme">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="readme" target="report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="report" target="git">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="git" target="demo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="demo" target="note">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="rules" name="19 - Registre des règles métier">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="r1" value="&lt;b&gt;Cycle campagne&lt;/b&gt;&lt;br&gt;Une seule campagne EN_COURS par parcelle.&lt;br&gt;Plusieurs campagnes PLANIFIEE possibles.&lt;br&gt;Début réel renseigné au démarrage." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="390" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;Stock&lt;/b&gt;&lt;br&gt;Entrées réservées au responsable.&lt;br&gt;Consommation agent si autorisée.&lt;br&gt;Quantité positive, mouvement non supprimé ; correction par contre-mouvement." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="500" y="80" width="430" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="&lt;b&gt;DAR&lt;/b&gt;&lt;br&gt;J0 = date traitement.&lt;br&gt;Date autorisée = date traitement + DAR en jours calendaires.&lt;br&gt;Contrôle à la déclaration, resoumission et validation." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="80" width="470" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="&lt;b&gt;Récoltes&lt;/b&gt;&lt;br&gt;Statuts : EN_ATTENTE, VALIDEE, REJETEE, ANNULEE.&lt;br&gt;Seules VALIDEE comptent dans production officielle.&lt;br&gt;Correction validée par responsable avec audit ; statut reste VALIDEE." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="50" y="330" width="450" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="&lt;b&gt;Prévisions&lt;/b&gt;&lt;br&gt;Chaque nouvelle prévision ajoute une version.&lt;br&gt;UQ(campagne_id, numero_version).&lt;br&gt;Anciennes versions jamais écrasées." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="580" y="330" width="390" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="&lt;b&gt;Finances&lt;/b&gt;&lt;br&gt;Une table DEPENSE/RECETTE.&lt;br&gt;Marge = recettes - dépenses.&lt;br&gt;Ne pas compter la consommation stock comme seconde dépense." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="330" width="430" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" value="&lt;b&gt;Unités&lt;/b&gt;&lt;br&gt;Conversions uniquement dans la même catégorie : masse, volume, nombre.&lt;br&gt;Jamais masse ↔ volume." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="330" y="610" width="420" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="r8" value="&lt;b&gt;Isolation&lt;/b&gt;&lt;br&gt;Toutes les requêtes métier doivent être limitées à l’exploitation autorisée ; contrôler aussi les relations croisées côté serveur et, lorsque possible, par contraintes DB." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="610" width="520" height="140" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="search" name="20 - Scénario : recherche filtres tri pagination">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" value="Responsable / agent autorisé" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="page" value="Ouvrir liste des activités" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="100" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="filters" value="Saisir recherche + filtres&lt;br&gt;campagne, parcelle, période,&lt;br&gt;type, utilisateur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="80" width="340" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="Appliquer périmètre exploitation&lt;br&gt;et droits de consultation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="90" width="340" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="sort" value="Trier sur colonnes autorisées&lt;br&gt;liste blanche des champs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="320" width="340" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="paginate" value="Pagination côté serveur&lt;br&gt;page / taille bornée" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="320" width="340" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="result" value="Afficher résultats + total&lt;br&gt;état vide si aucun résultat" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="320" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Le filtrage, le tri et la pagination sont exécutés côté serveur. Ne jamais accepter un nom de colonne arbitraire fourni par le client. Les requêtes restent limitées au tenant autorisé." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="540" width="900" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="user" target="page">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="page" target="filters">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="filters" target="scope">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="scope" target="sort">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="sort" target="paginate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="paginate" target="result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=12;" edge="1" parent="1" source="result" target="note">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="mcd2" name="21 - MCD corrigé canonique">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_title" value="&lt;b&gt;MCD CORRIGÉ — MODÈLE CANONIQUE AGROGEST&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1500" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="b0" value="&lt;b&gt;EXPLOITATIONS&lt;/b&gt;&lt;br&gt;1 par créateur ; plusieurs utilisateurs membres" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="100" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="&lt;b&gt;PARCELLES&lt;/b&gt;&lt;br&gt;N parcelles par exploitation ; code unique par exploitation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="100" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="&lt;b&gt;CULTURES&lt;/b&gt;&lt;br&gt;Référentiel des cultures maraîchères" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="100" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="&lt;b&gt;CAMPAGNES&lt;/b&gt;&lt;br&gt;1 campagne → 1 parcelle et 1 culture ; dates prévues et réelles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="100" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="&lt;b&gt;ACTIVITES&lt;/b&gt;&lt;br&gt;Opérations techniques rattachées à une campagne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="265" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="&lt;b&gt;OBSERVATIONS_CAMPAGNE&lt;/b&gt;&lt;br&gt;Observations distinctes des activités ; gravité facultative" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="265" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" value="&lt;b&gt;INTRANTS&lt;/b&gt;&lt;br&gt;Catalogue propre à une exploitation ; unité et paramètres phytosanitaires" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="265" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b7" value="&lt;b&gt;UNITES_MESURE&lt;/b&gt;&lt;br&gt;Référentiel contrôlé ; conversion seulement dans une catégorie" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="265" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b8" value="&lt;b&gt;STOCKS&lt;/b&gt;&lt;br&gt;1 ligne par intrant/exploitation ; solde et seuil d’alerte" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="430" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b9" value="&lt;b&gt;MOUVEMENTS_STOCK&lt;/b&gt;&lt;br&gt;Historique immuable des entrées, sorties, consommations et corrections" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="430" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b10" value="&lt;b&gt;TRAITEMENTS&lt;/b&gt;&lt;br&gt;Traitement lié à une campagne ; snapshot du produit et du DAR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="430" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b11" value="&lt;b&gt;RECOLTES&lt;/b&gt;&lt;br&gt;Déclaration, statut, validation par responsable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="430" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b12" value="&lt;b&gt;HISTORIQUE_RECOLTES&lt;/b&gt;&lt;br&gt;Avant/après, auteur, action, motif, date ; corrections traçables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="595" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b13" value="&lt;b&gt;PREVISIONS_RECOLTE&lt;/b&gt;&lt;br&gt;Une ligne par version ; anciennes versions conservées" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="595" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b14" value="&lt;b&gt;OPERATIONS_FINANCIERES&lt;/b&gt;&lt;br&gt;Dépenses et recettes ; marge = recettes − dépenses" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="595" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b15" value="&lt;b&gt;SUPPORT : USERS&lt;/b&gt;&lt;br&gt;Compte global ; is_platform_admin réservé à la plateforme" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="595" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b16" value="&lt;b&gt;SUPPORT : EXPLOITATION_USER&lt;/b&gt;&lt;br&gt;Rôle et statut par exploitation ; plusieurs responsables possibles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="760" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b17" value="&lt;b&gt;SUPPORT : CAMPAGNE_USER&lt;/b&gt;&lt;br&gt;Affectation agent + permissions par campagne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="760" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b18" value="&lt;b&gt;TECHNIQUE : AUDIT_LOGS&lt;/b&gt;&lt;br&gt;Journal des événements techniques et refus d’accès" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="760" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b0" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b1" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" value="1:0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b6" target="b8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b8" target="b9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel7" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel8" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel9" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b11" target="b12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel10" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel11" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b0" target="b14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel12" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b15" target="b16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel13" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b15" target="b17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="&lt;b&gt;Relations essentielles :&lt;/b&gt; exploitation 1—N parcelles ; parcelle 1—N campagnes successives ; culture 1—N campagnes ; campagne 1—N activités, observations, traitements, récoltes et prévisions ; exploitation 1—N intrants et opérations financières ; intrant 1—0/1 stock par exploitation ; stock 1—N mouvements ; récolte 1—N historiques.&lt;br&gt;&lt;b&gt;Règle SaaS :&lt;/b&gt; chaque référence enfant doit appartenir à la même exploitation que son parent. Les contraintes composites et les Policies/Services doivent empêcher les références croisées. L’administrateur plateforme ne reçoit aucun accès métier automatique." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="30" y="935" width="1500" height="150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="constraints" name="22 - Contraintes, invariants et décisions">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_title" value="&lt;b&gt;CONTRAINTES A VERROUILLER AVANT LES MIGRATIONS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1500" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="b0" value="&lt;b&gt;TENANT / INTEGRITE&lt;/b&gt;&lt;br&gt;exploitation_id déterminé côté serveur ; jamais cru depuis le navigateur ; clés étrangères composites lorsque possible" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="100" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="&lt;b&gt;CAMPAGNES&lt;/b&gt;&lt;br&gt;date_debut_prevue obligatoire ; date_debut_reelle NULL tant que PLANIFIEE ; une seule EN_COURS par parcelle" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="100" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="&lt;b&gt;STOCK&lt;/b&gt;&lt;br&gt;entrée et ajustement positif réservés au responsable ; consommation agent seulement si permission ; quantité jamais négative" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="100" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="&lt;b&gt;CONCURRENCE&lt;/b&gt;&lt;br&gt;transaction + SELECT stocks FOR UPDATE ; relire solde après verrou ; mouvement et solde modifiés ensemble" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="100" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="&lt;b&gt;DAR&lt;/b&gt;&lt;br&gt;DAR snapshot en jours calendaires ; J0 = date du traitement ; date autorisée = date_traitement + DAR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="265" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="&lt;b&gt;RECOLTES&lt;/b&gt;&lt;br&gt;contrôle DAR à la déclaration, resoumission et validation ; seules VALIDEE alimentent les statistiques" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="265" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" value="&lt;b&gt;HISTORIQUE&lt;/b&gt;&lt;br&gt;rejet : auteur corrige et resoumet ; validée : responsable corrige avec motif ; conserver avant/après" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="265" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b7" value="&lt;b&gt;PREVISIONS&lt;/b&gt;&lt;br&gt;chaque modification/création demandée produit une nouvelle version ; aucune suppression/écrasement des anciennes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="265" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b8" value="&lt;b&gt;UNITES&lt;/b&gt;&lt;br&gt;conversion masse↔masse, volume↔volume, nombre↔nombre ; aucune conversion inter-catégorie" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="430" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b9" value="&lt;b&gt;FINANCES&lt;/b&gt;&lt;br&gt;un seul modèle DEPENSE/RECETTE ; achat enregistré en dépense, consommation ne crée pas une deuxième dépense" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="430" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b10" value="&lt;b&gt;EVENEMENTS&lt;/b&gt;&lt;br&gt;Events après commit ; Listener notification StockCritical ; Job différé rapport/statistiques" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="430" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="b11" value="&lt;b&gt;CACHE&lt;/b&gt;&lt;br&gt;clés préfixées par exploitation + filtres ; invalidation après toute écriture affectant les indicateurs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="430" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b0" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b1" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" value="1:0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b6" target="b8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b8" target="b9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel7" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel8" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel9" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b11" target="b12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel10" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel11" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b0" target="b14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel12" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b15" target="b16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel13" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b15" target="b17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="&lt;b&gt;Décisions utilisateur à respecter :&lt;/b&gt; plusieurs responsables par exploitation ; seuls les utilisateurs déjà inscrits peuvent être ajoutés ; créateur devient premier responsable ; agent doit être affecté à la campagne et autorisé par permission ; campagnes PLANIFIEE multiples permises mais une seule EN_COURS par parcelle ; correction de récolte validée par responsable, statut conservé ; toutes les versions de prévisions sont conservées.&lt;br&gt;&lt;b&gt;Attention :&lt;/b&gt; les 15 tables du noyau métier sont distinctes des tables support d’identité/association et des tables techniques Laravel. Le cahier des charges donne 8–15 comme indication, pas comme plafond absolu ; justifier les tables support dans le rapport." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="30" y="605" width="1500" height="150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
