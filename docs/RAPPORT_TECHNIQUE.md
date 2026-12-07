@@ -88,19 +88,24 @@ Exemple récolte : route web → middleware `auth` + `exploitation.access` → c
 
 ## 7. Fonctionnalités réalisées
 - Authentification web session ; API Sanctum.
+- Profil utilisateur (modification infos + mot de passe).
 - Gestion exploitations (création, détail, module navigation).
 - Gestion membres (ajout utilisateur existant, rôle, statut, affectation campagne + permissions).
-- Parcelles CRUD de base + recherche/pagination.
-- Campagnes : création, démarrage, terminaison, règle "une en cours par parcelle".
-- Activités et observations : création + filtrage/pagination.
-- Intrants/stocks : création intrant (photo étiquette optionnelle), mouvements stock, contre-mouvement d'annulation, alerte seuil.
-- Traitements phytosanitaires : enregistrement, calcul DAR, blocage DAR manquant.
-- Récoltes : déclaration, validation, rejet motivé, resoumission, annulation, correction gestionnaire, historique.
-- Prévisions : versions immuables, filtre, anti-doublon.
-- Finances : recettes/dépenses, synthèse, filtre.
+- Référentiels : cultures et unités de mesure (consultation/création/filtre).
+- Parcelles CRUD de base + recherche/tri/pagination.
+- Campagnes : création, démarrage, terminaison, règle "une en cours par parcelle" + recherche/tri/pagination.
+- Activités et observations : création + filtrage/tri/pagination.
+- Intrants/stocks : création intrant (photo étiquette optionnelle), mouvements stock, contre-mouvement d'annulation, alerte seuil, filtre/tri/pagination.
+- Traitements phytosanitaires : enregistrement, calcul DAR, blocage DAR manquant + filtre/tri/pagination.
+- Récoltes : déclaration, validation, rejet motivé, resoumission, annulation, correction gestionnaire, historique + filtres/tri/pagination.
+- Prévisions : versions immuables, filtre/tri, anti-doublon.
+- Finances : recettes/dépenses, synthèse, filtre/tri/pagination.
+- Recherche globale (exploitations/parcelles/campagnes/intrants/récoltes).
+- Notifications (liste, marquer lue/tout lire).
+- Administration utilisateurs (admin plateforme).
 - Dashboard : indicateurs globaux.
 - Journal d'audit : consultation filtrée.
-- Module personnel : **Rapport de campagne** (synthèse KPI + export CSV).
+- Module personnel : **Rapport de campagne** (synthèse KPI + export CSV + génération async via Job queue).
 
 ## 8. Sécurité
 - Auth Laravel (session web) + Sanctum (API).
@@ -150,24 +155,24 @@ Limite : pas de test de concurrence multi-process réel, ni couverture bout-en-b
 - Gestion stock atomique (concurrence, unité, stock négatif).
 - Environnement Docker/permissions (écriture `.env`/storage link).
 
-## 13. Solutions apportées
-- `exploitation_id` généralisé + contrôles middleware/services/policies.
+## 14. Solutions apportées
+- `exploitation_id` généralisé + contrôles middleware/services/policies (web + API).
 - Service DAR/traitement avec refus explicite si DAR manquant.
 - Service récolte transactionnel + table `historique_recoltes`.
 - Service stock transactionnel + `lockForUpdate()` + contre-mouvement.
 - Index unique conditionnel MySQL pour campagne en cours.
-- UI redesignée (Blade/CSS) pour améliorer ergonomie et lisibilité.
+- UI redesignée (Blade/CSS) + filtres/tri/pagination/recherche globale.
 
-## 14. Limites
-- API partielle (stocks/récoltes uniquement).
-- Tests automatisés non exhaustifs (pas de concurrence réelle, pas tous les flux UI/API).
-- Audit log branché sur actions principales, pas sur chaque événement.
+## 15. Limites
+- API encore partielle (stocks/récoltes/parcelles/campagnes) ; autres modules surtout via UI web.
+- Tests automatisés couvrent les règles critiques mais pas toute la matrice (concurrence multi-process réelle, UI navigateur, tous workflows).
+- Audit log branché sur actions principales (pas chaque lecture/export).
 - Rapport de campagne basé sur opérations financières (pas de coût unitaire sur mouvements stock).
 - Module météo/IoT non implémenté (hors périmètre).
 
-## 15. Perspectives
-- Compléter API REST (campagnes, traitements, finances, etc.).
-- Ajouter tests de concurrence (process parallèles) et tests navigateur.
+## 16. Perspectives
+- Compléter l'API REST (traitements, finances, prévisions, membres, etc.) avec politiques dédiées.
+- Ajouter tests de concurrence (process parallèles) et tests navigateur E2E.
 - Ajouter exports PDF/Excel avancés et tableaux de bord par période.
 - Ajouter coûts unitaires intrants et calcul de marge analytique.
 - Renforcer audit (lecture sensible, exports, changements de rôles détaillés).

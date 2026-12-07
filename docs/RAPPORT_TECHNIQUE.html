@@ -1,0 +1,241 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rapport technique AgroGest</title>
+<style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:900px;margin:40px auto;padding:0 24px;line-height:1.6;color:#1f2b22;background:#fff;}
+h1{font-size:2rem;border-bottom:2px solid #1f4d36;padding-bottom:10px;margin-top:0}
+h2{margin-top:28px;color:#1f4d36;border-bottom:1px solid #d9d6cc;padding-bottom:6px;page-break-after:avoid}
+h3{margin-top:20px;color:#2f6a4a;page-break-after:avoid}
+p,li{font-size:11.5pt} code{background:#f4f1ea;padding:1px 4px;border-radius:4px;font-size:10pt}
+ul,ol{margin:8px 0 14px 24px} .cover{padding:40px 0 30px;border-bottom:3px solid #1f4d36;margin-bottom:30px} .muted{color:#5f6a61}
+.note{background:#f4f1ea;border:1px solid #d9d6cc;padding:12px 14px;border-radius:8px;margin:16px 0}
+@media print{body{margin:0;max-width:none;padding:0 10mm} .pagebreak{page-break-before:always}}
+</style></head><body>
+<div class="cover"><p class="muted"><strong>Projet Laravel — SaaS de gestion agricole</strong></p>
+<h1>AgroGest — Rapport technique</h1>
+<p><strong>Auteur :</strong> À personnaliser (étudiant) &nbsp;|&nbsp; <strong>Date :</strong> 2026 &nbsp;|&nbsp; <strong>Stack :</strong> Laravel 12 / PHP 8.4 / MySQL 8.4 / Docker Compose</p>
+<p class="muted">Version exportable (imprimer en PDF depuis le navigateur : Ctrl+P → Enregistrer en PDF). Ajouter vos captures d’écran avant export final.</p></div>
+<div class="note"><strong>Note de personnalisation (obligatoire cahier) :</strong> remplacez les noms, données de démonstration, captures et choix personnels (module/contraintes) par vos propres éléments avant le rendu.</div>
+<h1>Rapport technique — AgroGest</h1>
+<p>
+&gt; Base de rédaction pour le livrable académique (à exporter en PDF, 15–25 pages hors annexes).
+<br>
+&gt; Projet : AgroGest — Application web de gestion et de suivi des activités agricoles (maraîchage).
+</p>
+<h2>1. Contexte du projet</h2>
+<p>
+AgroGest répond au besoin de digitaliser la gestion d&#x27;exploitations maraîchères. Les petites exploitations suivent souvent les campagnes, intrants, traitements, récoltes et dépenses sur papier ou tableur, ce qui entraîne des pertes d&#x27;information, des erreurs (stock, DAR phytosanitaire) et une faible traçabilité. Le projet vise une application web centralisée, multi-utilisateurs et multi-exploitations.
+</p>
+<h2>2. Analyse du besoin</h2>
+<h3>Besoin fonctionnel</h3>
+<ul>
+<li>Gérer plusieurs exploitations (SaaS) avec isolation stricte des données.</li>
+<li>Gérer parcelles, cultures, campagnes (cycle de production).</li>
+<li>Suivre activités, observations, traitements phytosanitaires, récoltes.</li>
+<li>Gérer intrants/stocks avec mouvements traçables.</li>
+<li>Suivre les opérations financières (recettes/dépenses).</li>
+<li>Fournir un tableau de bord et un rapport de synthèse par campagne.</li>
+</ul>
+<h3>Besoin non fonctionnel</h3>
+<ul>
+<li>Sécurité (authentification, autorisations serveur, CSRF, validation, isolation tenant).</li>
+<li>Fiabilité métier (transactions, verrouillage, règles DAR/stock/statuts).</li>
+<li>Maintenabilité (architecture Laravel en couches, services, policies, tests).</li>
+<li>Déploiement reproductible (Docker Compose).</li>
+</ul>
+<h2>3. Acteurs du système</h2>
+<p>
+| Acteur | Rôle |
+<br>
+|---|---|
+<br>
+| Admin plateforme | Supervise la plateforme, accès global. |
+<br>
+| Gestionnaire | Gère une exploitation : membres, parcelles, campagnes, stocks, finances, validation récoltes, prévisions. |
+<br>
+| Agent | Exécute les opérations terrain sur les campagnes qui lui sont affectées, selon permissions. |
+</p>
+<h2>4. Règles de gestion implémentées</h2>
+<ul>
+<li>RG1 — Isolation : toute donnée métier est rattachée à <code>exploitation_id</code> ; un utilisateur ne voit que ses exploitations.</li>
+<li>RG2 — Rôles : <code>admin plateforme</code>, <code>gestionnaire</code>, <code>agent</code> (pivot <code>exploitation_user</code>).</li>
+<li>RG3 — Membres : ajout d&#x27;un utilisateur existant uniquement, pas de doublon, protection du dernier gestionnaire actif.</li>
+<li>RG4 — Campagne : une seule campagne <code>en_cours</code> par parcelle (garde transactionnelle + index unique MySQL).</li>
+<li>RG5 — DAR : le délai avant récolte est obligatoire pour un intrant phytosanitaire ; en cas de DAR manquant, le traitement est refusé.</li>
+<li>RG6 — Traitement : <code>date_recolte_autorisee = date_traitement + DAR</code> (jour du traitement = J0), snapshot du produit/substance/DAR.</li>
+<li>RG7 — Récolte : déclaration/modification/validation refusées si un traitement actif impose un DAR non respecté.</li>
+<li>RG8 — Workflow récolte : <code>en_attente</code> → <code>validee</code>/<code>rejetee</code> ; rejet avec motif ; resoumission possible ; correction d&#x27;une récolte validée par gestionnaire avec historique.</li>
+<li>RG9 — Stock : mouvements en transaction avec <code>lockForUpdate()</code>, stock négatif interdit, conversion d&#x27;unités dans la même catégorie, contre-mouvement d&#x27;annulation.</li>
+<li>RG10 — Prévisions : versionnées et immuables (nouvelle version), garde anti-conflit simple.</li>
+<li>RG11 — Finances : opérations recette/dépense séparées des mouvements de stock.</li>
+<li>RG12 — Traçabilité : <code>historique_recoltes</code> et <code>audit_logs</code> pour actions sensibles.</li>
+</ul>
+<h2>5. Modélisation des données</h2>
+<h3>5.1 Démarche</h3>
+<p>
+La modélisation part des entités du domaine maraîcher (exploitation, parcelle, campagne, intrant, stock, traitement, récolte, finance). Le modèle est adapté au SaaS par l&#x27;ajout systématique de <code>exploitation_id</code> et de pivots d&#x27;autorisation.
+</p>
+<h3>5.2 Entités principales</h3>
+<ul>
+<li>users, exploitations, exploitation_user</li>
+<li>parcelles, cultures, campagnes, campagne_user</li>
+<li>unites_mesure, intrants, stocks, mouvements_stock</li>
+<li>activites, observations_campagne, traitements</li>
+<li>recoltes, historique_recoltes, previsions_recolte</li>
+<li>operations_financieres, audit_logs</li>
+</ul>
+<h3>5.3 Diagramme</h3>
+<p>
+Voir <code>docs/diagramme-donnees-agrogest.drawio</code> (source) et <code>docs/SCHEMA_ER.md</code> (résumé). Le dictionnaire détaillé est dans <code>docs/phase-2/01-dictionnaire-de-donnees.md</code>.
+</p>
+<h3>5.4 Choix de modélisation</h3>
+<ul>
+<li>Clés composites <code>(id, exploitation_id)</code> pour sécuriser les liens inter-tables dans un contexte multi-tenant.</li>
+<li>Snapshot des données réglementaires de traitement (produit, substance, DAR, date autorisée) pour conserver la vérité historique.</li>
+<li>Historique immuable des mouvements de stock et des récoltes.</li>
+<li>Statuts en <code>snake_case</code> (cohérence PHP/DB/API).</li>
+</ul>
+<h2>6. Architecture de l&#x27;application</h2>
+<h3>6.1 Stack</h3>
+<ul>
+<li>PHP 8.4 / Laravel 12</li>
+<li>MySQL 8.4</li>
+<li>Nginx + PHP-FPM</li>
+<li>Docker Compose (services <code>app</code>, <code>web</code>, <code>db</code>, <code>queue</code>)</li>
+</ul>
+<h3>6.2 Organisation</h3>
+<ul>
+<li><code>app/Models</code> : modèles Eloquent et relations.</li>
+<li><code>app/Http/Controllers/Web</code> : contrôleurs UI (Blade).</li>
+<li><code>app/Http/Controllers/Api</code> : contrôleurs API JSON.</li>
+<li><code>app/Http/Requests</code> : validation.</li>
+<li><code>app/Services</code> : logique métier (StockService, RecolteService, TraitementService, CampagneService, ExploitationService, AuditService).</li>
+<li><code>app/Policies</code> : autorisations ressource.</li>
+<li><code>app/Events/Listeners/Notifications</code> : alerte stock critique.</li>
+<li><code>app/Jobs</code> : job de rapport (queue).</li>
+<li><code>database/migrations|seeders|factories</code> : schéma et données.</li>
+<li><code>resources/views</code> : interface Blade.</li>
+<li><code>tests/Feature</code> : tests métier/autorisation/API.</li>
+</ul>
+<h3>6.3 Flux type (requête → réponse)</h3>
+<p>
+Exemple récolte : route web → middleware <code>auth</code> + <code>exploitation.access</code> → contrôleur → validation Request/service → <code>RecolteService</code> (transaction + contrôle DAR + historisation + audit) → modèle Eloquent → DB MySQL → redirection vue Blade.
+</p>
+<h2>7. Fonctionnalités réalisées</h2>
+<ul>
+<li>Authentification web session ; API Sanctum.</li>
+<li>Profil utilisateur (modification infos + mot de passe).</li>
+<li>Gestion exploitations (création, détail, module navigation).</li>
+<li>Gestion membres (ajout utilisateur existant, rôle, statut, affectation campagne + permissions).</li>
+<li>Référentiels : cultures et unités de mesure (consultation/création/filtre).</li>
+<li>Parcelles CRUD de base + recherche/tri/pagination.</li>
+<li>Campagnes : création, démarrage, terminaison, règle &quot;une en cours par parcelle&quot; + recherche/tri/pagination.</li>
+<li>Activités et observations : création + filtrage/tri/pagination.</li>
+<li>Intrants/stocks : création intrant (photo étiquette optionnelle), mouvements stock, contre-mouvement d&#x27;annulation, alerte seuil, filtre/tri/pagination.</li>
+<li>Traitements phytosanitaires : enregistrement, calcul DAR, blocage DAR manquant + filtre/tri/pagination.</li>
+<li>Récoltes : déclaration, validation, rejet motivé, resoumission, annulation, correction gestionnaire, historique + filtres/tri/pagination.</li>
+<li>Prévisions : versions immuables, filtre/tri, anti-doublon.</li>
+<li>Finances : recettes/dépenses, synthèse, filtre/tri/pagination.</li>
+<li>Recherche globale (exploitations/parcelles/campagnes/intrants/récoltes).</li>
+<li>Notifications (liste, marquer lue/tout lire).</li>
+<li>Administration utilisateurs (admin plateforme).</li>
+<li>Dashboard : indicateurs globaux.</li>
+<li>Journal d&#x27;audit : consultation filtrée.</li>
+<li>Module personnel : <strong>Rapport de campagne</strong> (synthèse KPI + export CSV + génération async via Job queue).</li>
+</ul>
+<h2>8. Sécurité</h2>
+<ul>
+<li>Auth Laravel (session web) + Sanctum (API).</li>
+<li>Middleware <code>exploitation.access</code> + contrôles d&#x27;appartenance dans contrôleurs/services.</li>
+<li>Policies enregistrées pour les ressources principales.</li>
+<li>Validation serveur via Form Requests / règles <code>validate()</code>.</li>
+<li>CSRF sur formulaires web.</li>
+<li>Requêtes Eloquent/Query Builder (paramétrage SQL).</li>
+<li>Échappement Blade par défaut (protection XSS).</li>
+<li>Upload image étiquette limité (<code>image</code>, mimes, 2 Mo), stockage disque <code>public</code>.</li>
+<li>Mots de passe hashés ; secrets hors Git (<code>.env</code> ignoré).</li>
+</ul>
+<h2>9. Transactions et gestion de la concurrence</h2>
+<ul>
+<li><code>StockService::enregistrerMouvement()</code> : transaction + <code>lockForUpdate()</code> sur le stock.</li>
+<li><code>StockService::annulerMouvement()</code> : transaction + contre-mouvement (traçabilité).</li>
+<li><code>RecolteService</code> : transactions pour déclarer/valider/rejeter/resoumettre/annuler/corriger.</li>
+<li><code>CampagneService::demarrer()</code> : verrouillage parcelle + vérification unicité campagne en cours.</li>
+<li><code>PrevisionController</code> : transaction + verrouillage des versions campagne.</li>
+<li>Contrainte DB : index unique partiel MySQL pour une seule campagne en cours par parcelle.</li>
+</ul>
+<h2>10. API</h2>
+<p>
+API REST JSON sous <code>/api</code> (Sanctum) :
+</p>
+<ul>
+<li><code>GET /api/exploitations/{exploitation}/stocks</code></li>
+<li><code>POST /api/exploitations/{exploitation}/mouvements-stock</code></li>
+<li><code>GET /api/exploitations/{exploitation}/recoltes</code></li>
+<li><code>POST /api/exploitations/{exploitation}/recoltes</code></li>
+<li><code>GET /api/user</code></li>
+</ul>
+<p>
+Les endpoints vérifient l&#x27;authentification et l&#x27;appartenance à l&#x27;exploitation (isolation tenant).
+</p>
+<h2>11. Tests réalisés</h2>
+<p>
+Exécution : <code>docker compose exec app php artisan test</code> (11 tests, 16 assertions au moment du rapport).
+</p>
+<p>
+| Test | Objectif |
+<br>
+|---|---|
+<br>
+| <code>RecolteDarTest</code> | Bloque une récolte avant DAR ; autorise après DAR. |
+<br>
+| <code>StockServiceTest</code> | Décrémente le stock, historise, bloque stock insuffisant. |
+<br>
+| <code>ApiAuthorizationTest</code> | Refuse accès API inter-exploitation (403). |
+<br>
+| <code>AuthorizationRulesTest</code> | Ajout membre existant, refus doublon, refus retrait dernier gestionnaire, permissions agent par campagne, refus traitement DAR manquant. |
+</p>
+<p>
+Limite : pas de test de concurrence multi-process réel, ni couverture bout-en-bout complète de tous les écrans.
+</p>
+<h2>12. Difficultés rencontrées</h2>
+<ul>
+<li>Cohérence multi-tenant sur toutes les relations (risque d&#x27;IDOR inter-exploitation).</li>
+<li>Règle DAR : éviter les valeurs par défaut dangereuses (0) et conserver les snapshots.</li>
+<li>Workflow récolte avec historique sans supprimer les données.</li>
+<li>Gestion stock atomique (concurrence, unité, stock négatif).</li>
+<li>Environnement Docker/permissions (écriture <code>.env</code>/storage link).</li>
+</ul>
+<h2>14. Solutions apportées</h2>
+<ul>
+<li><code>exploitation_id</code> généralisé + contrôles middleware/services/policies (web + API).</li>
+<li>Service DAR/traitement avec refus explicite si DAR manquant.</li>
+<li>Service récolte transactionnel + table <code>historique_recoltes</code>.</li>
+<li>Service stock transactionnel + <code>lockForUpdate()</code> + contre-mouvement.</li>
+<li>Index unique conditionnel MySQL pour campagne en cours.</li>
+<li>UI redesignée (Blade/CSS) + filtres/tri/pagination/recherche globale.</li>
+</ul>
+<h2>15. Limites</h2>
+<ul>
+<li>API encore partielle (stocks/récoltes/parcelles/campagnes) ; autres modules surtout via UI web.</li>
+<li>Tests automatisés couvrent les règles critiques mais pas toute la matrice (concurrence multi-process réelle, UI navigateur, tous workflows).</li>
+<li>Audit log branché sur actions principales (pas chaque lecture/export).</li>
+<li>Rapport de campagne basé sur opérations financières (pas de coût unitaire sur mouvements stock).</li>
+<li>Module météo/IoT non implémenté (hors périmètre).</li>
+</ul>
+<h2>16. Perspectives</h2>
+<ul>
+<li>Compléter l&#x27;API REST (traitements, finances, prévisions, membres, etc.) avec politiques dédiées.</li>
+<li>Ajouter tests de concurrence (process parallèles) et tests navigateur E2E.</li>
+<li>Ajouter exports PDF/Excel avancés et tableaux de bord par période.</li>
+<li>Ajouter coûts unitaires intrants et calcul de marge analytique.</li>
+<li>Renforcer audit (lecture sensible, exports, changements de rôles détaillés).</li>
+<li>Déploiement CI/CD et monitoring.</li>
+</ul>
+<h2>Annexes (à inclure à l&#x27;export)</h2>
+<ul>
+<li>Diagramme de données (<code>docs/diagramme-donnees-agrogest.drawio</code>).</li>
+<li>Dictionnaire de données (<code>docs/phase-2/01-dictionnaire-de-donnees.md</code>).</li>
+<li>Captures d&#x27;écran (dashboard, stocks, traitement DAR, récolte, rapport campagne).</li>
+<li>Extraits de code clés (services Stock/Recolte/Traitement).</li>
+</ul>
+<hr><p class="muted">Généré à partir de <code>docs/RAPPORT_TECHNIQUE.md</code> — AgroGest.</p></body></html>

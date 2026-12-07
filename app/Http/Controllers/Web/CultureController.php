@@ -16,7 +16,9 @@ class CultureController extends Controller
             $q->where(fn($qq) => $qq->where('nom','like',"%$term%")->orWhere('description','like',"%$term%"));
         }
         if ($request->filled('actif')) $q->where('actif', $request->string('actif') === '1');
-        $cultures = $q->paginate(15)->withQueryString();
+        $sort = in_array($request->string('sort')->toString(), ['nom','actif','created_at']) ? $request->string('sort')->toString() : 'nom';
+        $dir = $request->string('dir')->toString() === 'desc' ? 'desc' : 'asc';
+        $cultures = $q->orderBy($sort,$dir)->paginate(15)->withQueryString();
         return view('cultures.index', compact('cultures'));
     }
 

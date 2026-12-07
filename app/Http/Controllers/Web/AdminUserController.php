@@ -18,7 +18,9 @@ class AdminUserController extends Controller
             $term = $request->string('q');
             $q->where(fn($qq) => $qq->where('nom','like',"%$term%")->orWhere('email','like',"%$term%"));
         }
-        $users = $q->paginate(20)->withQueryString();
+        $sort = in_array($request->string('sort')->toString(), ['nom','email','statut','created_at']) ? $request->string('sort')->toString() : 'nom';
+        $dir = $request->string('dir')->toString() === 'desc' ? 'desc' : 'asc';
+        $users = $q->orderBy($sort,$dir)->paginate(20)->withQueryString();
         return view('admin.users.index', compact('users'));
     }
 

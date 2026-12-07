@@ -26,6 +26,8 @@
         <div class="card-header"><div><h3>Recherche</h3></div></div>
         <form method="GET" class="grid" style="align-items:end;">
             <div class="form-row"><label>Nom ou email</label><input name="q" value="{{ request('q') }}"></div>
+            <div class="form-row"><label>Tri</label><select name="sort"><option value="nom" @selected(request('sort','nom')==='nom')>Nom</option><option value="email" @selected(request('sort')==='email')>Email</option><option value="statut" @selected(request('sort')==='statut')>Statut</option><option value="created_at" @selected(request('sort')==='created_at')>Récent</option></select></div>
+            <div class="form-row"><label>Ordre</label><select name="dir"><option value="asc" @selected(request('dir','asc')==='asc')>Asc</option><option value="desc" @selected(request('dir')==='desc')>Desc</option></select></div>
             <div class="form-actions"><button class="btn secondary" type="submit">Filtrer</button><a class="btn secondary" href="{{ route('admin.users.index') }}">Réinitialiser</a></div>
         </form>
     </div>

@@ -18,7 +18,7 @@ class TraitementController extends Controller
     {
         $user = $request->user();
         abort_unless($user->is_platform_admin || $user->estMembreActif($exploitation->id), 403);
-        $tq = Traitement::where('exploitation_id', $exploitation->id)->with(['campagne','intrant','user','unite'])->latest('date_traitement');
+        $tq = Traitement::where('exploitation_id', $exploitation->id)->with(['campagne','intrant','user','unite']);
         $campagnesQ = Campagne::where('exploitation_id', $exploitation->id)->orderBy('nom');
         if ($user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
             $ids = $user->campagnesAffectees()->wherePivot('actif', true)->pluck('campagnes.id');
@@ -26,7 +26,9 @@ class TraitementController extends Controller
             $campagnesQ->whereIn('id', $ids);
         }
         if ($request->filled('q')) { $term=$request->string('q'); $tq->where(function($qq) use ($term){ $qq->where('produit_snapshot','like',"%$term%")->orWhere('substance_active_snapshot','like',"%$term%"); }); }
-        $traitements = $tq->paginate(15)->withQueryString();
+        $sort = in_array($request->string('sort')->toString(), ['date_traitement','date_recolte_autorisee','created_at']) ? $request->string('sort')->toString() : 'date_traitement';
+        $dir = $request->string('dir')->toString() === 'asc' ? 'asc' : 'desc';
+        $traitements = $tq->orderBy($sort,$dir)->paginate(15)->withQueryString();
         $campagnes = $campagnesQ->get();
         $intrants = Intrant::where('exploitation_id', $exploitation->id)->where('is_phytosanitaire', true)->where('actif', true)->orderBy('nom')->get();
         $unites = UniteMesure::orderBy('nom')->get();

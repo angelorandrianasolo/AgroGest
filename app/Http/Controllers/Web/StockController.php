@@ -22,7 +22,12 @@ class StockController extends Controller
         $intrants = Intrant::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
         $unites = UniteMesure::orderBy('nom')->get();
         $campagnes = \App\Models\Campagne::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
-        $mouvements = MouvementStock::where('exploitation_id', $exploitation->id)->with(['stock.intrant','user'])->latest('date_mouvement')->limit(20)->get();
+        $mq = MouvementStock::where('exploitation_id', $exploitation->id)->with(['stock.intrant','user']);
+        if ($request->filled('type_mouvement')) $mq->where('type_mouvement', $request->string('type_mouvement'));
+        if ($request->filled('stock_id')) $mq->where('stock_id', $request->integer('stock_id'));
+        $sort = in_array($request->string('sort')->toString(), ['date_mouvement','type_mouvement','quantite','created_at']) ? $request->string('sort')->toString() : 'date_mouvement';
+        $dir = $request->string('dir')->toString() === 'asc' ? 'asc' : 'desc';
+        $mouvements = $mq->orderBy($sort,$dir)->paginate(20)->withQueryString();
         $types = array_column(TypeMouvementStock::cases(), 'value');
         return view('stocks.index', compact('exploitation','stocks','intrants','unites','campagnes','mouvements','types'));
     }

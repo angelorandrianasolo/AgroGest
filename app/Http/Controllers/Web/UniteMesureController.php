@@ -15,7 +15,9 @@ class UniteMesureController extends Controller
             $term = $request->string('q');
             $q->where(fn($qq) => $qq->where('nom','like',"%$term%")->orWhere('symbole','like',"%$term%")->orWhere('categorie','like',"%$term%"));
         }
-        $unites = $q->paginate(20)->withQueryString();
+        $sort = in_array($request->string('sort')->toString(), ['nom','categorie','symbole','created_at']) ? $request->string('sort')->toString() : 'categorie';
+        $dir = $request->string('dir')->toString() === 'desc' ? 'desc' : 'asc';
+        $unites = $q->orderBy($sort,$dir)->paginate(20)->withQueryString();
         $references = UniteMesure::orderBy('nom')->get();
         return view('unites.index', compact('unites','references'));
     }

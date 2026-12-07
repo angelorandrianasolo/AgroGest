@@ -16,10 +16,12 @@ class CampagneController extends Controller
     public function index(Request $request, Exploitation $exploitation)
     {
         abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
-        $q = Campagne::where('exploitation_id', $exploitation->id)->with(['parcelle','culture'])->latest();
+        $q = Campagne::where('exploitation_id', $exploitation->id)->with(['parcelle','culture']);
         if ($request->filled('statut')) $q->where('statut', $request->string('statut'));
         if ($request->filled('q')) { $term=$request->string('q'); $q->where('nom','like',"%$term%"); }
-        $campagnes = $q->paginate(15)->withQueryString();
+        $sort = in_array($request->string('sort')->toString(), ['nom','date_debut_prevue','statut','created_at']) ? $request->string('sort')->toString() : 'created_at';
+        $dir = $request->string('dir')->toString() === 'asc' ? 'asc' : 'desc';
+        $campagnes = $q->orderBy($sort, $dir)->paginate(15)->withQueryString();
         $parcelles = Parcelle::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
         $cultures = Culture::where('actif', true)->orderBy('nom')->get();
         return view('campagnes.index', compact('exploitation', 'campagnes', 'parcelles', 'cultures'));

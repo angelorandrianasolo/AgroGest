@@ -30,6 +30,8 @@
         <div class="form-row"><label>Campagne</label><select name="campagne_id"><option value="">Toutes</option>@foreach($campagnes as $c)<option value="{{ $c->id }}" @selected((string)request('campagne_id')===(string)$c->id)>{{ $c->nom }}</option>@endforeach</select></div>
         <div class="form-row"><label>Du</label><input type="date" name="du" value="{{ request('du') }}"></div>
         <div class="form-row"><label>Au</label><input type="date" name="au" value="{{ request('au') }}"></div>
+        <div class="form-row"><label>Tri</label><select name="sort"><option value="date_recolte" @selected(request('sort','date_recolte')==='date_recolte')>Date</option><option value="quantite" @selected(request('sort')==='quantite')>Quantité</option><option value="statut" @selected(request('sort')==='statut')>Statut</option></select></div>
+        <div class="form-row"><label>Ordre</label><select name="dir"><option value="desc" @selected(request('dir','desc')==='desc')>Desc</option><option value="asc" @selected(request('dir')==='asc')>Asc</option></select></div>
         <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('recoltes.index', $exploitation) }}">Réinitialiser</a></div>
     </form>
     <div class="table-wrap"><table>

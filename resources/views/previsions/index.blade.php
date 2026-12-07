@@ -26,6 +26,8 @@
     <div class="card-header"><div><h3>Historique des prévisions</h3></div></div>
     <form method="GET" class="filters-bar" style="padding:0 0 14px;">
         <div class="form-row"><label>Campagne</label><select name="campagne_id"><option value="">Toutes</option>@foreach($campagnes as $c)<option value="{{ $c->id }}" @selected((string)request('campagne_id')===(string)$c->id)>{{ $c->nom }}</option>@endforeach</select></div>
+        <div class="form-row"><label>Tri</label><select name="sort"><option value="cree_le" @selected(request('sort','cree_le')==='cree_le')>Date création</option><option value="date_recolte_prevue" @selected(request('sort')==='date_recolte_prevue')>Date prévue</option><option value="quantite_prevue" @selected(request('sort')==='quantite_prevue')>Quantité</option></select></div>
+        <div class="form-row"><label>Ordre</label><select name="dir"><option value="desc" @selected(request('dir','desc')==='desc')>Desc</option><option value="asc" @selected(request('dir')==='asc')>Asc</option></select></div>
         <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('previsions.index',$exploitation) }}">Réinitialiser</a></div>
     </form>
     <div class="table-wrap"><table>

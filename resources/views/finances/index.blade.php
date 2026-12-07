@@ -36,6 +36,8 @@
     <form method="GET" class="filters-bar" style="padding:0 0 14px;">
         <div class="form-row"><label>Recherche</label><input name="q" value="{{ request('q') }}" placeholder="Catégorie, description..."></div>
         <div class="form-row"><label>Type</label><select name="type"><option value="">Tous</option><option value="recette" @selected(request('type')==='recette')>Recette</option><option value="depense" @selected(request('type')==='depense')>Dépense</option></select></div>
+        <div class="form-row"><label>Tri</label><select name="sort"><option value="date_operation" @selected(request('sort','date_operation')==='date_operation')>Date</option><option value="montant" @selected(request('sort')==='montant')>Montant</option><option value="type" @selected(request('sort')==='type')>Type</option></select></div>
+        <div class="form-row"><label>Ordre</label><select name="dir"><option value="desc" @selected(request('dir','desc')==='desc')>Desc</option><option value="asc" @selected(request('dir')==='asc')>Asc</option></select></div>
         <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('finances.index',$exploitation) }}">Réinitialiser</a></div>
     </form>
     <div class="table-wrap"><table>

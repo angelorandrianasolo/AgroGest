@@ -26,6 +26,8 @@
     <div class="card-header"><div><h3>Parcelles enregistrées</h3><p class="card-sub">Vue d'ensemble des surfaces disponibles.</p></div></div>
     <form method="GET" class="filters-bar" style="padding:0 0 14px;">
         <div class="form-row"><label>Recherche</label><input name="q" value="{{ request('q') }}" placeholder="Code, nom, localisation..."></div>
+        <div class="form-row"><label>Tri</label><select name="sort"><option value="created_at" @selected(request('sort')==='created_at')>Récent</option><option value="nom" @selected(request('sort')==='nom')>Nom</option><option value="code" @selected(request('sort')==='code')>Code</option><option value="superficie" @selected(request('sort')==='superficie')>Superficie</option><option value="statut" @selected(request('sort')==='statut')>Statut</option></select></div>
+        <div class="form-row"><label>Ordre</label><select name="dir"><option value="desc" @selected(request('dir','desc')==='desc')>Desc</option><option value="asc" @selected(request('dir')==='asc')>Asc</option></select></div>
         <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('parcelles.index',$exploitation) }}">Réinitialiser</a></div>
     </form>
     <div class="table-wrap"><table>

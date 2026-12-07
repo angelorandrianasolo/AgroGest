@@ -92,6 +92,13 @@
 
 <div class="card flush reveal delay-3">
     <div class="card-header"><div><h3>Mouvements récents</h3><p class="card-sub">Historique traçable. Un gestionnaire peut créer un contre-mouvement d'annulation.</p></div></div>
+    <form method="GET" class="filters-bar" style="padding:0 20px 10px;">
+        <div class="form-row"><label>Type</label><select name="type_mouvement"><option value="">Tous</option>@foreach($types as $t)<option value="{{ $t }}" @selected(request('type_mouvement')===$t)>{{ str_replace('_',' ',$t) }}</option>@endforeach</select></div>
+        <div class="form-row"><label>Intrant/stock</label><select name="stock_id"><option value="">Tous</option>@foreach($stocks as $s)<option value="{{ $s->id }}" @selected((string)request('stock_id')===(string)$s->id)>{{ $s->intrant?->nom }}</option>@endforeach</select></div>
+        <div class="form-row"><label>Tri</label><select name="sort"><option value="date_mouvement" @selected(request('sort','date_mouvement')==='date_mouvement')>Date</option><option value="type_mouvement" @selected(request('sort')==='type_mouvement')>Type</option><option value="quantite" @selected(request('sort')==='quantite')>Quantité</option></select></div>
+        <div class="form-row"><label>Ordre</label><select name="dir"><option value="desc" @selected(request('dir','desc')==='desc')>Desc</option><option value="asc" @selected(request('dir')==='asc')>Asc</option></select></div>
+        <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('stocks.index',$exploitation) }}">Réinitialiser</a></div>
+    </form>
     <div class="table-wrap"><table>
         <thead><tr><th>Date</th><th>Intrant</th><th>Type</th><th>Quantité</th><th>Utilisateur</th><th>Motif</th><th>Action</th></tr></thead>
         <tbody>
@@ -119,6 +126,7 @@
         @endforelse
         </tbody>
     </table></div>
+    <div style="padding:12px 20px;">{{ $mouvements->links() }}</div>
 </div>
 
 @endsection

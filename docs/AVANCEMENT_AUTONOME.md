@@ -47,3 +47,15 @@
 - Démo : seeder enrichi (parcelle, campagne, affectation agent, activité, observation, prévision, récolte en attente, finances).
 - Tests exécutés: `docker compose exec -T app php artisan test` => 11 passed, 16 assertions.
 - Contraintes respectées: pas de push, pas de commande destructive DB, pas de secrets commis.
+
+## Itération 2026-12-07 (menus manquants + compléments finaux)
+- Menus ajoutés : Recherche globale, Cultures, Unités de mesure, Notifications, Profil utilisateur, Administration utilisateurs (admin plateforme).
+- Tri/ordre ajoutés aux listes : parcelles, campagnes, activités, observations, traitements, récoltes, finances, prévisions, membres, mouvements stock.
+- API complétée : parcelles/campagnes (GET/POST) avec Sanctum + `exploitation.access` + ressources JSON.
+- Rapport : `docs/RAPPORT_TECHNIQUE.md` mis à jour + `docs/RAPPORT_TECHNIQUE.html` exportable (impression navigateur en PDF).
+- Tests : `docker compose exec -T app php artisan test` => 14 passed (26 assertions).
+
+## Restant côté étudiant (cahier)
+- Personnaliser les données de démo (noms/exploitations/scénarios/quantités) — exigence explicite du cahier.
+- Ouvrir `docs/RAPPORT_TECHNIQUE.html`, ajouter captures et exporter en PDF 15–25 pages.
+- Optionnel selon attentes jury : étendre encore l’API et ajouter tests E2E/concurrence multi-process.

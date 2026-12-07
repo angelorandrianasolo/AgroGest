@@ -47,7 +47,9 @@
 
 <div class="card flush reveal delay-2">
     <div class="card-header"><div><h3>Membres de l'exploitation</h3><p class="card-sub">Modifiez le rôle ou le statut. Le dernier gestionnaire actif ne peut pas être retiré.</p></div></div>
-    <form method="GET" class="filters-bar" style="padding:0 0 14px;"><div class="form-row"><label>Recherche</label><input name="q" value="{{ request('q') }}" placeholder="Nom ou email..."></div><div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('membres.index',$exploitation) }}">Réinitialiser</a></div></form>
+    <form method="GET" class="filters-bar" style="padding:0 0 14px;"><div class="form-row"><label>Recherche</label><input name="q" value="{{ request('q') }}" placeholder="Nom ou email..."></div><div class="form-row"><label>Tri</label><select name="sort"><option value="nom" @selected(request('sort','nom')==='nom')>Nom</option><option value="email" @selected(request('sort')==='email')>Email</option><option value="created_at" @selected(request('sort')==='created_at')>Récent</option></select></div>
+        <div class="form-row"><label>Ordre</label><select name="dir"><option value="asc" @selected(request('dir','asc')==='asc')>Asc</option><option value="desc" @selected(request('dir')==='desc')>Desc</option></select></div>
+        <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('membres.index',$exploitation) }}">Réinitialiser</a></div></form>
     <div class="table-wrap"><table>
         <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Gestion</th></tr></thead>
         <tbody>

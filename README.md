@@ -67,11 +67,15 @@ Tests présents (exemples) :
 
 ## API (Sanctum)
 
-Authentification via Sanctum (token personnel). Endpoints protégés (`auth:sanctum`) :
+Authentification via Sanctum (token personnel). Endpoints protégés (`auth:sanctum` + `exploitation.access`) :
 - `GET /api/exploitations/{exploitation}/stocks`
 - `POST /api/exploitations/{exploitation}/mouvements-stock`
 - `GET /api/exploitations/{exploitation}/recoltes`
 - `POST /api/exploitations/{exploitation}/recoltes`
+- `GET /api/exploitations/{exploitation}/parcelles`
+- `POST /api/exploitations/{exploitation}/parcelles`
+- `GET /api/exploitations/{exploitation}/campagnes`
+- `POST /api/exploitations/{exploitation}/campagnes`
 
 ## Menus / modules disponibles
 - Authentification (login/logout), profil utilisateur (infos + mot de passe).
