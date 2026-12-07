@@ -13,6 +13,12 @@ use App\Http\Controllers\Web\TraitementController;
 use App\Http\Controllers\Web\FinanceController;
 use App\Http\Controllers\Web\PrevisionController;
 use App\Http\Controllers\Web\MembreController;
+use App\Http\Controllers\Web\CultureController;
+use App\Http\Controllers\Web\UniteMesureController;
+use App\Http\Controllers\Web\NotificationController;
+use App\Http\Controllers\Web\ProfilController;
+use App\Http\Controllers\Web\AdminUserController;
+use App\Http\Controllers\Web\RechercheController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
@@ -23,6 +29,25 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/recherche', [RechercheController::class, 'index'])->name('recherche.index');
+    Route::get('/cultures', [CultureController::class, 'index'])->name('cultures.index');
+    Route::post('/cultures', [CultureController::class, 'store'])->name('cultures.store');
+    Route::post('/cultures/{culture}', [CultureController::class, 'update'])->name('cultures.update');
+    Route::get('/unites', [UniteMesureController::class, 'index'])->name('unites.index');
+    Route::post('/unites', [UniteMesureController::class, 'store'])->name('unites.store');
+
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/lire-tout', [NotificationController::class, 'markAllRead'])->name('notifications.readAll');
+    Route::post('/notifications/{notification}/lire', [NotificationController::class, 'markRead'])->name('notifications.read');
+
+    Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::post('/profil', [ProfilController::class, 'update'])->name('profil.update');
+    Route::post('/profil/mot-de-passe', [ProfilController::class, 'updatePassword'])->name('profil.password');
+
+    Route::get('/admin/utilisateurs', [AdminUserController::class, 'index'])->name('admin.users.index');
+    Route::post('/admin/utilisateurs', [AdminUserController::class, 'store'])->name('admin.users.store');
+    Route::post('/admin/utilisateurs/{user}', [AdminUserController::class, 'update'])->name('admin.users.update');
 
     Route::get('/exploitations', [ExploitationController::class, 'index'])->name('exploitations.index');
     Route::get('/exploitations/create', [ExploitationController::class, 'create'])->name('exploitations.create');

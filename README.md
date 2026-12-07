@@ -73,6 +73,16 @@ Authentification via Sanctum (token personnel). Endpoints protégés (`auth:sanc
 - `GET /api/exploitations/{exploitation}/recoltes`
 - `POST /api/exploitations/{exploitation}/recoltes`
 
+## Menus / modules disponibles
+- Authentification (login/logout), profil utilisateur (infos + mot de passe).
+- Tableau de bord, recherche globale.
+- Exploitations (contexte multi-tenant).
+- Parcelles, campagnes, activités, observations, traitements phytosanitaires (DAR), récoltes (workflow complet), stocks/intrants/mouvements, prévisions versionnées, finances, membres.
+- Référentiels : cultures, unités de mesure.
+- Notifications (stock critique / système), journal d'audit.
+- Module personnel : rapport de campagne (KPI + export CSV + job queue).
+- Administration : gestion des utilisateurs (admin plateforme).
+
 ## Structure utile
 - `docs/phase-2/` : audit, dictionnaire de données, relations, autorisations, services, tests.
 - `docs/diagramme-donnees-agrogest.drawio` : diagramme de données (source).

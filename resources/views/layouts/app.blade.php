@@ -363,8 +363,16 @@
             @auth
                 <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Tableau de bord</a>
                 <a class="nav-link {{ request()->routeIs('exploitations.*') ? 'active' : '' }}" href="{{ route('exploitations.index') }}">Exploitations</a>
+                <a class="nav-link {{ request()->routeIs('recherche.*') ? 'active' : '' }}" href="{{ route('recherche.index') }}">Recherche</a>
+                <a class="nav-link {{ request()->routeIs('cultures.*') ? 'active' : '' }}" href="{{ route('cultures.index') }}">Cultures</a>
+                <a class="nav-link {{ request()->routeIs('unites.*') ? 'active' : '' }}" href="{{ route('unites.index') }}">Unités</a>
+                @php $unread = auth()->user()->unreadNotifications()->count(); @endphp
+                <a class="nav-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}" href="{{ route('notifications.index') }}">Notifications @if($unread>0)<span class="badge warn" style="margin-left:4px;">{{ $unread }}</span>@endif</a>
+                @if(auth()->user()->is_platform_admin)
+                    <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">Utilisateurs</a>
+                @endif
                 <div class="nav-user">
-                    <span class="user-chip">Connecté : <strong>{{ auth()->user()->nom }}</strong></span>
+                    <a class="user-chip" href="{{ route('profil.edit') }}" style="text-decoration:none;">Connecté : <strong>{{ auth()->user()->nom }}</strong></a>
                     <form method="POST" action="{{ route('logout') }}" class="inline-form">
                         @csrf
                         <button class="btn btn-ghost sm" type="submit">Déconnexion</button>
