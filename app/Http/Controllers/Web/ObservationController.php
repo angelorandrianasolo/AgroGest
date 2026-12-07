@@ -21,7 +21,8 @@ class ObservationController extends Controller
             $q->whereIn('campagne_id', $ids);
             $campagnesQ->whereIn('id', $ids);
         }
-        $observations = $q->get();
+        if ($request->filled('q')) { $term=$request->string('q'); $q->where(function($qq) use ($term){ $qq->where('note','like',"%$term%")->orWhere('etat_sanitaire','like',"%$term%")->orWhere('stade_croissance','like',"%$term%"); }); }
+        $observations = $q->paginate(15)->withQueryString();
         $campagnes = $campagnesQ->get();
         return view('observations.index', compact('exploitation', 'observations', 'campagnes'));
     }

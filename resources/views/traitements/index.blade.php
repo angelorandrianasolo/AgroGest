@@ -27,6 +27,10 @@
 </div>
 <div class="card flush reveal delay-2">
     <div class="card-header"><div><h3>Historique des traitements</h3><p class="card-sub">La date de récolte autorisée est calculée (jour du traitement = J0).</p></div></div>
+    <form method="GET" class="filters-bar" style="padding:0 0 14px;">
+        <div class="form-row"><label>Recherche</label><input name="q" value="{{ request('q') }}" placeholder="Produit, substance..."></div>
+        <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('traitements.index',$exploitation) }}">Réinitialiser</a></div>
+    </form>
     <div class="table-wrap"><table>
         <thead><tr><th>Date</th><th>Campagne</th><th>Produit</th><th>Quantité</th><th>DAR</th><th>Récolte autorisée le</th></tr></thead>
         <tbody>

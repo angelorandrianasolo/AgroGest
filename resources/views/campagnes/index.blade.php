@@ -26,6 +26,11 @@
 </div>
 <div class="card flush reveal delay-2">
     <div class="card-header"><div><h3>Campagnes</h3><p class="card-sub">Démarrez ou terminez une campagne en respectant les règles métier.</p></div></div>
+    <form method="GET" class="filters-bar" style="padding:0 0 14px;">
+        <div class="form-row"><label>Recherche</label><input name="q" value="{{ request('q') }}" placeholder="Nom campagne..."></div>
+        <div class="form-row"><label>Statut</label><select name="statut"><option value="">Tous</option>@foreach(['planifiee','en_cours','terminee','archivee'] as $st)<option value="{{ $st }}" @selected(request('statut')===$st)>{{ str_replace('_',' ',$st) }}</option>@endforeach</select></div>
+        <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('campagnes.index',$exploitation) }}">Réinitialiser</a></div>
+    </form>
     <div class="table-wrap"><table>
         <thead><tr><th>Nom</th><th>Parcelle</th><th>Culture</th><th>Début prévu</th><th>Statut</th><th>Actions</th></tr></thead>
         <tbody>

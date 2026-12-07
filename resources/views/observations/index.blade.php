@@ -25,6 +25,10 @@
 </div>
 <div class="card flush reveal delay-2">
     <div class="card-header"><div><h3>Observations récentes</h3></div></div>
+    <form method="GET" class="filters-bar" style="padding:0 0 14px;">
+        <div class="form-row"><label>Recherche</label><input name="q" value="{{ request('q') }}" placeholder="Stade, état sanitaire, note..."></div>
+        <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('observations.index',$exploitation) }}">Réinitialiser</a></div>
+    </form>
     <div class="table-wrap"><table>
         <thead><tr><th>Date</th><th>Campagne</th><th>Stade</th><th>État sanitaire</th><th>Auteur</th></tr></thead>
         <tbody>

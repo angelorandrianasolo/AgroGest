@@ -12,7 +12,12 @@ class ParcelleController extends Controller
     public function index(Request $request, Exploitation $exploitation)
     {
         abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
-        $parcelles = Parcelle::where('exploitation_id', $exploitation->id)->latest()->get();
+        $q = Parcelle::where('exploitation_id', $exploitation->id)->latest();
+        if ($request->filled('q')) {
+            $term = $request->string('q');
+            $q->where(function($qq) use ($term){ $qq->where('nom','like',"%$term%")->orWhere('code','like',"%$term%")->orWhere('localisation','like',"%$term%"); });
+        }
+        $parcelles = $q->paginate(15)->withQueryString();
         return view('parcelles.index', compact('exploitation', 'parcelles'));
     }
 

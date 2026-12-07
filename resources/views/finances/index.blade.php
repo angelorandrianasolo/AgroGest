@@ -33,6 +33,11 @@
 
 <div class="card flush reveal delay-3">
     <div class="card-header"><div><h3>Opérations</h3></div></div>
+    <form method="GET" class="filters-bar" style="padding:0 0 14px;">
+        <div class="form-row"><label>Recherche</label><input name="q" value="{{ request('q') }}" placeholder="Catégorie, description..."></div>
+        <div class="form-row"><label>Type</label><select name="type"><option value="">Tous</option><option value="recette" @selected(request('type')==='recette')>Recette</option><option value="depense" @selected(request('type')==='depense')>Dépense</option></select></div>
+        <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('finances.index',$exploitation) }}">Réinitialiser</a></div>
+    </form>
     <div class="table-wrap"><table>
         <thead><tr><th>Date</th><th>Campagne</th><th>Type</th><th>Catégorie</th><th>Montant</th><th>Description</th></tr></thead>
         <tbody>

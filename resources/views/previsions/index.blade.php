@@ -24,6 +24,10 @@
 </div>
 <div class="card flush reveal delay-2">
     <div class="card-header"><div><h3>Historique des prévisions</h3></div></div>
+    <form method="GET" class="filters-bar" style="padding:0 0 14px;">
+        <div class="form-row"><label>Campagne</label><select name="campagne_id"><option value="">Toutes</option>@foreach($campagnes as $c)<option value="{{ $c->id }}" @selected((string)request('campagne_id')===(string)$c->id)>{{ $c->nom }}</option>@endforeach</select></div>
+        <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('previsions.index',$exploitation) }}">Réinitialiser</a></div>
+    </form>
     <div class="table-wrap"><table>
         <thead><tr><th>Campagne</th><th>Version</th><th>Quantité prévue</th><th>Date prévue</th><th>Créée par</th><th>Créée le</th></tr></thead>
         <tbody>

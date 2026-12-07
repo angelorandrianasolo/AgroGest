@@ -21,7 +21,8 @@ class ActiviteController extends Controller
             $q->whereIn('campagne_id', $ids);
             $campagnesQ->whereIn('id', $ids);
         }
-        $activites = $q->get();
+        if ($request->filled('q')) { $term=$request->string('q'); $q->where(function($qq) use ($term){ $qq->where('type','like',"%$term%")->orWhere('commentaire','like',"%$term%"); }); }
+        $activites = $q->paginate(15)->withQueryString();
         $campagnes = $campagnesQ->get();
         return view('activites.index', compact('exploitation', 'activites', 'campagnes'));
     }

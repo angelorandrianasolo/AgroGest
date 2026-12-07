@@ -47,6 +47,7 @@
 
 <div class="card flush reveal delay-2">
     <div class="card-header"><div><h3>Membres de l'exploitation</h3><p class="card-sub">Modifiez le rôle ou le statut. Le dernier gestionnaire actif ne peut pas être retiré.</p></div></div>
+    <form method="GET" class="filters-bar" style="padding:0 0 14px;"><div class="form-row"><label>Recherche</label><input name="q" value="{{ request('q') }}" placeholder="Nom ou email..."></div><div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('membres.index',$exploitation) }}">Réinitialiser</a></div></form>
     <div class="table-wrap"><table>
         <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Gestion</th></tr></thead>
         <tbody>
@@ -75,5 +76,6 @@
         @endforelse
         </tbody>
     </table></div>
+    <div style="padding:12px 20px;">{{ $membres->links() }}</div>
 </div>
 @endsection

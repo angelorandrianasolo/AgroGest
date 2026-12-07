@@ -23,8 +23,15 @@
     </form>
 </div>
 
-<div class="card flush reveal delay-2">
+<div class="card reveal delay-2">
     <div class="card-header"><div><h3>Suivi des récoltes</h3><p class="card-sub">Validation, rejet motivé, correction et historique traçable.</p></div></div>
+    <form method="GET" class="grid" style="align-items:end; margin-bottom:10px;">
+        <div class="form-row"><label>Statut</label><select name="statut"><option value="">Tous</option>@foreach(['en_attente','validee','rejetee','annulee'] as $st)<option value="{{ $st }}" @selected(request('statut')===$st)>{{ str_replace('_',' ',$st) }}</option>@endforeach</select></div>
+        <div class="form-row"><label>Campagne</label><select name="campagne_id"><option value="">Toutes</option>@foreach($campagnes as $c)<option value="{{ $c->id }}" @selected((string)request('campagne_id')===(string)$c->id)>{{ $c->nom }}</option>@endforeach</select></div>
+        <div class="form-row"><label>Du</label><input type="date" name="du" value="{{ request('du') }}"></div>
+        <div class="form-row"><label>Au</label><input type="date" name="au" value="{{ request('au') }}"></div>
+        <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('recoltes.index', $exploitation) }}">Réinitialiser</a></div>
+    </form>
     <div class="table-wrap"><table>
         <thead><tr><th>Date</th><th>Campagne</th><th>Quantité</th><th>Statut</th><th>Auteur</th><th>Actions</th></tr></thead>
         <tbody>
