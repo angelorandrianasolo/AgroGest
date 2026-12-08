@@ -44,5 +44,18 @@ class ApiResourcesTest extends TestCase
         $this->actingAs($gestionnaire)
             ->getJson('/api/exploitations/'.$exploitationB->id.'/campagnes')
             ->assertStatus(403);
+
+        $this->actingAs($gestionnaire)
+            ->putJson('/api/exploitations/'.$exploitation->id.'/parcelles/'.$parcelle->id, [
+                'code' => 'P1B', 'nom' => 'Nord B', 'type_unite' => 'parcelle', 'superficie' => 1.2, 'localisation' => 'Zone', 'statut' => 'active',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.code', 'P1B');
+
+        $this->actingAs($autre)
+            ->putJson('/api/exploitations/'.$exploitation->id.'/parcelles/'.$parcelle->id, [
+                'code' => 'X', 'nom' => 'Hack', 'superficie' => 1, 'localisation' => 'X', 'statut' => 'active',
+            ])
+            ->assertStatus(403);
     }
 }
