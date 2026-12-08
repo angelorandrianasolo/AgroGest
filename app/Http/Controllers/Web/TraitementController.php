@@ -59,4 +59,12 @@ class TraitementController extends Controller
         AuditService::log('traitement.creation', $traitement, null, $traitement->toArray(), $exploitation->id);
         return back()->with('success', 'Traitement phytosanitaire enregistré (DAR calculé).');
     }
+
+    public function update(Request $request, Exploitation $exploitation, \App\Models\Traitement $traitement)
+    {
+        abort_unless($traitement->exploitation_id === $exploitation->id, 404);
+        $user = $request->user();
+        abort_unless($user->is_platform_admin || $user->estGestionnaire($exploitation->id), 403);
+        return back()->with('error', 'Un traitement phytosanitaire est un enregistrement de traçabilité (DAR/snapshot) : il ne peut pas être modifié. Créez un nouveau traitement si nécessaire.');
+    }
 }

@@ -59,3 +59,16 @@
 - Personnaliser les données de démo (noms/exploitations/scénarios/quantités) — exigence explicite du cahier.
 - Ouvrir `docs/RAPPORT_TECHNIQUE.html`, ajouter captures et exporter en PDF 15–25 pages.
 - Optionnel selon attentes jury : étendre encore l’API et ajouter tests E2E/concurrence multi-process.
+
+## Finalisation 2026-12-08 (MVP modules existants)
+- CRUD/édition web finalisés pour modules existants : exploitation (édition), parcelles, campagnes, activités, observations, finances, intrants/stocks (seuil/actif/DAR), cultures, unités. Traitements phytosanitaires conservés en **non modifiables** (traçabilité DAR/snapshot) avec message explicite.
+- Dashboard complété selon cahier : campagnes actives, unités de production/parcelles, état des stocks + alertes, dépenses/recettes/marge (gestionnaire), activités récentes + 2 indicateurs calculés (quantité récoltée validée, taux de validation récoltes). Cache dashboard versionné (TTL 60s) + invalidation sur mutations clés.
+- API tenant/Sanctum complétée : ajout PUT parcelles/campagnes (auth + exploitation.access + contrôle gestionnaire + audit).
+- Permissions/traçabilité : contrôle observation agent aligné sur permission campagne `peut_enregistrer_activites`; audit ajouté sur créations/modifications des modules finalisés.
+- Robustesse : `docker/php/entrypoint.sh` génère `APP_KEY` si absent (bootstrap plus sûr).
+- Tests exécutés : `docker compose exec -T app php artisan test` => 17 passed (37 assertions).
+
+## Limites restantes (à finaliser côté étudiant / soutenance)
+- Personnaliser les données de démo (noms, quantités, scénarios) — exigence du cahier.
+- Ajouter captures + exporter le rapport `docs/RAPPORT_TECHNIQUE.html` en PDF 15–25 pages.
+- Optionnel jury : étendre API à d’autres ressources métier et ajouter tests E2E/concurrence multi-process réels.

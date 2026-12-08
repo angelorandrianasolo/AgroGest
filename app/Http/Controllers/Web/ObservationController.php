@@ -7,6 +7,8 @@ use App\Models\Campagne;
 use App\Models\Exploitation;
 use App\Models\ObservationCampagne;
 use Illuminate\Http\Request;
+use App\Services\AuditService;
+use App\Services\CacheService;
 
 class ObservationController extends Controller
 {
@@ -43,7 +45,7 @@ class ObservationController extends Controller
         if ($user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
             abort_unless($user->peutSurCampagne($campagne->id, 'peut_enregistrer_activites'), 403, 'Affectation ou permission manquante sur cette campagne.');
         }
-        ObservationCampagne::create([
+        $observation = ObservationCampagne::create([
             'exploitation_id' => $exploitation->id,
             'campagne_id' => $campagne->id,
             'user_id' => $user->id,
@@ -51,6 +53,27 @@ class ObservationController extends Controller
             'gravite' => $data['gravite'] ?? null,
             'description' => $data['description'],
         ]);
+        AuditService::log('observation.creation', $observation, null, $observation->toArray(), $exploitation->id);
+        CacheService::forgetDashboard();
         return back()->with('success', 'Observation enregistrée.');
+    }
+
+    public function update(Request $request, Exploitation $exploitation, \App\Models\ObservationCampagne $observation)
+    {
+        abort_unless($observation->exploitation_id === $exploitation->id, 404);
+        $user = $request->user();
+        if (!($user->is_platform_admin || $user->estGestionnaire($exploitation->id))) {
+            abort_unless($observation->user_id === $user->id && $user->peutSurCampagne($observation->campagne_id, 'peut_enregistrer_activites'), 403);
+        }
+        $data = $request->validate([
+            'gravite' => ['nullable','string','max:20'],
+            'description' => ['required','string'],
+            'date_observation' => ['required','date'],
+        ]);
+        $before = $observation->toArray();
+        $observation->update($data);
+        AuditService::log('observation.modification', $observation, $before, $observation->toArray(), $exploitation->id);
+        CacheService::forgetDashboard();
+        return back()->with('success', 'Observation mise à jour.');
     }
 }

@@ -63,7 +63,7 @@
 <div class="card flush reveal delay-2">
     <div class="card-header"><div><h3>État des stocks</h3><p class="card-sub">Surveillez les niveaux et les seuils d'alerte.</p></div></div>
     <div class="table-wrap"><table>
-        <thead><tr><th>Intrant</th><th>Catégorie</th><th>Phyto</th><th>DAR</th><th>Disponible</th><th>Seuil</th><th>État</th></tr></thead>
+        <thead><tr><th>Intrant</th><th>Catégorie</th><th>Phyto</th><th>DAR</th><th>Disponible</th><th>Seuil</th><th>État</th><th>Action</th></tr></thead>
         <tbody>
         @forelse($stocks as $s)
             @php $critique = $s->seuil_alerte !== null && (float)$s->quantite_disponible <= (float)$s->seuil_alerte; @endphp
@@ -82,9 +82,21 @@
                 <td>{{ rtrim(rtrim(number_format((float)$s->quantite_disponible, 3, ',', ' '), '0'), ',') }} {{ $s->intrant?->unite?->symbole }}</td>
                 <td>{{ $s->seuil_alerte !== null ? rtrim(rtrim(number_format((float)$s->seuil_alerte, 3, ',', ' '), '0'), ',') : '—' }}</td>
                 <td>@if($critique)<span class="badge danger">Alerte</span>@else<span class="badge ok">Normal</span>@endif</td>
+                <td>@if(auth()->user()->estGestionnaire($exploitation->id) || auth()->user()->is_platform_admin)
+                <details><summary>Modifier</summary><form method="POST" action="{{ route('stocks.updateIntrant',[$exploitation,$s->intrant]) }}">@csrf
+                    <div class="form-row"><label>Nom</label><input name="nom" value="{{ $s->intrant?->nom }}" required></div>
+                    <div class="form-row"><label>Catégorie</label><input name="categorie" value="{{ $s->intrant?->categorie }}"></div>
+                    <div class="form-row"><label>Unité</label><select name="unite_id" required>@foreach($unites as $u)<option value="{{ $u->id }}" @selected($s->intrant?->unite_id==$u->id)>{{ $u->nom }} ({{ $u->symbole }})</option>@endforeach</select></div>
+                    <label class="field-check"><input type="checkbox" name="is_phytosanitaire" value="1" @checked($s->intrant?->is_phytosanitaire)> <span>Phytosanitaire</span></label>
+                    <label class="field-check"><input type="checkbox" name="actif" value="1" @checked($s->intrant?->actif)> <span>Intrant actif</span></label>
+                    <div class="form-row"><label>Substance active</label><input name="substance_active" value="{{ $s->intrant?->substance_active }}"></div>
+                    <div class="form-row"><label>DAR (jours)</label><input type="number" min="0" name="delai_avant_recolte_jours" value="{{ $s->intrant?->delai_avant_recolte_jours }}"></div>
+                    <div class="form-row"><label>Seuil d'alerte</label><input type="number" step="0.001" min="0" name="seuil_alerte" value="{{ $s->seuil_alerte }}"></div>
+                    <div class="form-actions"><button class="btn sm secondary" type="submit">Enregistrer</button></div>
+                </form></details>@else <span class="muted">—</span>@endif</td>
             </tr>
         @empty
-            <tr><td colspan="7" class="table-empty">Aucun stock. Créez d'abord un intrant.</td></tr>
+            <tr><td colspan="8" class="table-empty">Aucun stock. Créez d'abord un intrant.</td></tr>
         @endforelse
         </tbody>
     </table></div>

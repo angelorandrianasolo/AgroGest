@@ -9,7 +9,12 @@ fi
 
 if [ ! -f ".env" ] && [ -f ".env.example" ]; then
   cp .env.example .env
-  php artisan key:generate --force
+fi
+
+if [ -f ".env" ]; then
+  if ! grep -q "^APP_KEY=base64:" .env; then
+    php artisan key:generate --force --no-interaction || true
+  fi
 fi
 
 exec "$@"

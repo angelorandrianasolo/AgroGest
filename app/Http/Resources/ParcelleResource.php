@@ -14,6 +14,7 @@ class ParcelleResource extends JsonResource
             'exploitation_id' => $this->exploitation_id,
             'code' => $this->code,
             'nom' => $this->nom,
+            'type_unite' => $this->type_unite,
             'superficie' => $this->superficie,
             'localisation' => $this->localisation,
             'statut' => $this->statut,

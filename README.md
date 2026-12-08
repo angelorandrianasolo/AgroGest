@@ -74,8 +74,10 @@ Authentification via Sanctum (token personnel). Endpoints protégés (`auth:sanc
 - `POST /api/exploitations/{exploitation}/recoltes`
 - `GET /api/exploitations/{exploitation}/parcelles`
 - `POST /api/exploitations/{exploitation}/parcelles`
+- `PUT /api/exploitations/{exploitation}/parcelles/{parcelle}`
 - `GET /api/exploitations/{exploitation}/campagnes`
 - `POST /api/exploitations/{exploitation}/campagnes`
+- `PUT /api/exploitations/{exploitation}/campagnes/{campagne}`
 
 ## Menus / modules disponibles
 - Authentification (login/logout), profil utilisateur (infos + mot de passe).
@@ -101,11 +103,15 @@ Authentification via Sanctum (token personnel). Endpoints protégés (`auth:sanc
 **Rapport de campagne** (menu exploitation > Rapport campagne) : synthèse des indicateurs d'une campagne (activités, traitements, récoltes validées/en attente, recettes/dépenses, marge, mouvements stock) + export CSV + déclenchement d'un Job de génération asynchrone (queue) journalisé. Objectif : aider le gestionnaire à décider rapidement (clôture, coût, rendement).
 
 ## Limites connues
-- API REST partielle (stocks/récoltes) ; pas de endpoints pour toutes les ressources.
-- Pagination/filtres ajoutés sur les listes principales, mais pas de tri avancé sur tous les écrans.
+- API REST volontairement ciblée (stocks/mouvements, récoltes, parcelles, campagnes) avec auth Sanctum + contrôle tenant + validation JSON ; pas d'endpoints pour toutes les ressources.
+- Pagination/filtres/tri ajoutés sur les listes principales ; pas de recherche/tri avancé uniforme sur chaque écran secondaire.
+- Les traitements phytosanitaires sont volontairement **non modifiables** après création (traçabilité DAR/snapshot).
 - Le rapport de campagne calcule la marge à partir des opérations financières (les mouvements de stock n'ont pas de prix unitaire).
-- Les tests automatisés couvrent les règles critiques principales, pas tous les scénarios de bout en bout.
-- `audit_logs` est branché sur les actions métier principales (pas exhaustif sur chaque lecture/action de consultation).
+- Cache dashboard léger (TTL 60s, invalidation versionnée sur mutations clés), pas de cache fin par agrégat.
+- Les tests automatisés couvrent les règles critiques principales (pas tous les scénarios E2E navigateur ni concurrence multi-process réelle).
+- `audit_logs` est branché sur les actions métier sensibles (pas exhaustif sur chaque lecture/consultation).
+- Les captures du rapport doivent être ajoutées par l’étudiant avant export PDF final.
+- Données de démo à personnaliser (exigence du cahier : données propres à chaque étudiant).
 
 ## Notes
 - Ne pas versionner `.env` ni secrets.

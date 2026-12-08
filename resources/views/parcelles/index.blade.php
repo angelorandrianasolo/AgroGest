@@ -16,6 +16,7 @@
         <div class="grid">
             <div class="form-row"><label>Code</label><input name="code" value="{{ old('code') }}" required placeholder="Ex. P-01"></div>
             <div class="form-row"><label>Nom</label><input name="nom" value="{{ old('nom') }}" required placeholder="Nom de la parcelle"></div>
+            <div class="form-row"><label>Type d'unité</label><select name="type_unite"><option value="parcelle">Parcelle</option><option value="bassin">Bassin</option><option value="etang">Étang</option><option value="batiment">Bâtiment</option><option value="poulailler">Poulailler</option><option value="porcherie">Porcherie</option><option value="unite_elevage">Unité d'élevage</option></select></div>
             <div class="form-row"><label>Superficie (ha)</label><input type="number" step="0.01" min="0.01" name="superficie" value="{{ old('superficie') }}" required></div>
             <div class="form-row"><label>Localisation</label><input name="localisation" value="{{ old('localisation') }}" placeholder="Zone / repère"></div>
         </div>
@@ -31,18 +32,34 @@
         <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('parcelles.index',$exploitation) }}">Réinitialiser</a></div>
     </form>
     <div class="table-wrap"><table>
-        <thead><tr><th>Code</th><th>Nom</th><th>Superficie</th><th>Localisation</th><th>Statut</th></tr></thead>
+        <thead><tr><th>Code</th><th>Nom</th><th>Type</th><th>Superficie</th><th>Localisation</th><th>Statut</th><th>Action</th></tr></thead>
         <tbody>
         @forelse($parcelles as $p)
             <tr>
                 <td><strong>{{ $p->code }}</strong></td>
                 <td>{{ $p->nom }}</td>
+                <td>{{ str_replace('_',' ', $p->type_unite ?: 'parcelle') }}</td>
                 <td>{{ rtrim(rtrim(number_format((float)$p->superficie, 2, ',', ' '), '0'), ',') }} ha</td>
                 <td>{{ $p->localisation ?: '—' }}</td>
                 <td><span class="badge {{ $p->statut }}">{{ $p->statut }}</span></td>
+                <td>@if(auth()->user()->estGestionnaire($exploitation->id) || auth()->user()->is_platform_admin)
+                    <details><summary>Modifier</summary>
+                        <form method="POST" action="{{ route('parcelles.update', [$exploitation, $p]) }}">@csrf
+                            <div class="grid">
+                                <div class="form-row"><label>Code</label><input name="code" value="{{ $p->code }}" required></div>
+                                <div class="form-row"><label>Nom</label><input name="nom" value="{{ $p->nom }}" required></div>
+                                <div class="form-row"><label>Type d'unité</label><select name="type_unite">@foreach(['parcelle','bassin','etang','batiment','poulailler','porcherie','unite_elevage'] as $tu)<option value="{{ $tu }}" @selected(($p->type_unite ?? 'parcelle')===$tu)>{{ str_replace('_',' ',$tu) }}</option>@endforeach</select></div>
+                                <div class="form-row"><label>Superficie (ha)</label><input type="number" step="0.01" min="0.01" name="superficie" value="{{ $p->superficie }}" required></div>
+                                <div class="form-row"><label>Localisation</label><input name="localisation" value="{{ $p->localisation }}"></div>
+                                <div class="form-row"><label>Statut</label><select name="statut">@foreach(['active','inactive','archive'] as $st)<option value="{{ $st }}" @selected($p->statut===$st)>{{ $st }}</option>@endforeach</select></div>
+                            </div>
+                            <div class="form-actions"><button class="btn sm" type="submit">Enregistrer</button></div>
+                        </form>
+                    </details>@else <span class="muted">—</span> @endif
+                </td>
             </tr>
         @empty
-            <tr><td colspan="5" class="table-empty">Aucune parcelle. Ajoutez la première parcelle pour créer des campagnes.</td></tr>
+            <tr><td colspan="7" class="table-empty">Aucune parcelle. Ajoutez la première parcelle pour créer des campagnes.</td></tr>
         @endforelse
         </tbody>
     </table></div>

@@ -41,7 +41,7 @@
         <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('finances.index',$exploitation) }}">Réinitialiser</a></div>
     </form>
     <div class="table-wrap"><table>
-        <thead><tr><th>Date</th><th>Campagne</th><th>Type</th><th>Catégorie</th><th>Montant</th><th>Description</th></tr></thead>
+        <thead><tr><th>Date</th><th>Campagne</th><th>Type</th><th>Catégorie</th><th>Montant</th><th>Description</th><th>Action</th></tr></thead>
         <tbody>
         @forelse($operations as $o)
             <tr>
@@ -51,9 +51,26 @@
                 <td>{{ $o->categorie ?: '—' }}</td>
                 <td><strong>{{ number_format((float)$o->montant, 0, ',', ' ') }} Ar</strong></td>
                 <td class="muted">{{ $o->description ?: '—' }}</td>
+                <td>
+                    @if(auth()->user()->estGestionnaire($exploitation->id) || auth()->user()->is_platform_admin)
+                    <details><summary>Modifier</summary>
+                        <form method="POST" action="{{ route('finances.update', [$exploitation,$o]) }}">@csrf
+                            <div class="grid">
+                                <div class="form-row"><label>Type</label><select name="type"><option value="recette" @selected(($o->type?->value ?? $o->type)==='recette')>Recette</option><option value="depense" @selected(($o->type?->value ?? $o->type)==='depense')>Dépense</option></select></div>
+                                <div class="form-row"><label>Montant (Ar)</label><input type="number" step="0.01" min="0.01" name="montant" value="{{ $o->montant }}" required></div>
+                                <div class="form-row"><label>Date</label><input type="date" name="date_operation" value="{{ optional($o->date_operation)->format('Y-m-d') }}" required></div>
+                                <div class="form-row"><label>Catégorie</label><input name="categorie" value="{{ $o->categorie }}"></div>
+                                <div class="form-row"><label>Campagne</label><select name="campagne_id"><option value="">—</option>@foreach($campagnes as $c)<option value="{{ $c->id }}" @selected($o->campagne_id==$c->id)>{{ $c->nom }}</option>@endforeach</select></div>
+                            </div>
+                            <div class="form-row"><label>Description</label><input name="description" value="{{ $o->description }}"></div>
+                            <div class="form-actions"><button class="btn sm secondary" type="submit">Enregistrer</button></div>
+                        </form>
+                    </details>
+                    @else <span class="muted">—</span> @endif
+                </td>
             </tr>
         @empty
-            <tr><td colspan="6" class="table-empty">Aucune opération financière enregistrée.</td></tr>
+            <tr><td colspan="7" class="table-empty">Aucune opération financière enregistrée.</td></tr>
         @endforelse
         </tbody>
     </table></div>

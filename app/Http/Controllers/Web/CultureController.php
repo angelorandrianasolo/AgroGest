@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\Culture;
 use Illuminate\Http\Request;
+use App\Services\AuditService;
 
 class CultureController extends Controller
 {
@@ -31,7 +32,8 @@ class CultureController extends Controller
             'actif' => ['nullable','boolean'],
         ]);
         $data['actif'] = (bool)($data['actif'] ?? true);
-        Culture::create($data);
+        $culture = Culture::create($data);
+        AuditService::log('culture.creation', $culture, null, $culture->toArray(), null);
         return back()->with('success', 'Culture créée.');
     }
 
@@ -44,7 +46,9 @@ class CultureController extends Controller
             'actif' => ['nullable','boolean'],
         ]);
         $data['actif'] = (bool)($data['actif'] ?? false);
+        $before = $culture->toArray();
         $culture->update($data);
+        AuditService::log('culture.modification', $culture, $before, $culture->toArray(), null);
         return back()->with('success', 'Culture mise à jour.');
     }
 }

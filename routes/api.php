@@ -20,7 +20,9 @@ Route::middleware(['auth:sanctum', 'exploitation.access'])->group(function () {
 
     Route::get('/exploitations/{exploitation}/parcelles', [ParcelleController::class, 'index']);
     Route::post('/exploitations/{exploitation}/parcelles', [ParcelleController::class, 'store']);
+    Route::put('/exploitations/{exploitation}/parcelles/{parcelle}', [ParcelleController::class, 'update']);
 
     Route::get('/exploitations/{exploitation}/campagnes', [CampagneController::class, 'index']);
     Route::post('/exploitations/{exploitation}/campagnes', [CampagneController::class, 'store']);
+    Route::put('/exploitations/{exploitation}/campagnes/{campagne}', [CampagneController::class, 'update']);
 });

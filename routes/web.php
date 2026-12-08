@@ -36,6 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/cultures/{culture}', [CultureController::class, 'update'])->name('cultures.update');
     Route::get('/unites', [UniteMesureController::class, 'index'])->name('unites.index');
     Route::post('/unites', [UniteMesureController::class, 'store'])->name('unites.store');
+    Route::post('/unites/{unite}', [UniteMesureController::class, 'update'])->name('unites.update');
 
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/lire-tout', [NotificationController::class, 'markAllRead'])->name('notifications.readAll');
@@ -55,17 +56,22 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('exploitation.access')->group(function () {
     Route::get('/exploitations/{exploitation}', [ExploitationController::class, 'show'])->name('exploitations.show');
+    Route::get('/exploitations/{exploitation}/modifier', [ExploitationController::class, 'edit'])->name('exploitations.edit');
+    Route::post('/exploitations/{exploitation}/modifier', [ExploitationController::class, 'update'])->name('exploitations.update');
 
     Route::get('/exploitations/{exploitation}/parcelles', [ParcelleController::class, 'index'])->name('parcelles.index');
     Route::post('/exploitations/{exploitation}/parcelles', [ParcelleController::class, 'store'])->name('parcelles.store');
+    Route::post('/exploitations/{exploitation}/parcelles/{parcelle}', [ParcelleController::class, 'update'])->name('parcelles.update');
 
     Route::get('/exploitations/{exploitation}/campagnes', [CampagneController::class, 'index'])->name('campagnes.index');
     Route::post('/exploitations/{exploitation}/campagnes', [CampagneController::class, 'store'])->name('campagnes.store');
     Route::post('/exploitations/{exploitation}/campagnes/{campagne}/demarrer', [CampagneController::class, 'demarrer'])->name('campagnes.demarrer');
     Route::post('/exploitations/{exploitation}/campagnes/{campagne}/terminer', [CampagneController::class, 'terminer'])->name('campagnes.terminer');
+    Route::post('/exploitations/{exploitation}/campagnes/{campagne}/modifier', [CampagneController::class, 'update'])->name('campagnes.update');
 
     Route::get('/exploitations/{exploitation}/stocks', [StockController::class, 'index'])->name('stocks.index');
     Route::post('/exploitations/{exploitation}/stocks', [StockController::class, 'storeIntrant'])->name('stocks.storeIntrant');
+    Route::post('/exploitations/{exploitation}/stocks/intrants/{intrant}', [StockController::class, 'updateIntrant'])->name('stocks.updateIntrant');
     Route::post('/exploitations/{exploitation}/mouvements-stock', [StockController::class, 'storeMouvement'])->name('stocks.mouvements.store');
     Route::post('/exploitations/{exploitation}/mouvements-stock/{mouvement}/annuler', [StockController::class, 'annulerMouvement'])->name('stocks.mouvements.annuler');
 
@@ -85,15 +91,19 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/exploitations/{exploitation}/activites', [ActiviteController::class, 'index'])->name('activites.index');
     Route::post('/exploitations/{exploitation}/activites', [ActiviteController::class, 'store'])->name('activites.store');
+    Route::post('/exploitations/{exploitation}/activites/{activite}', [ActiviteController::class, 'update'])->name('activites.update');
 
     Route::get('/exploitations/{exploitation}/observations', [ObservationController::class, 'index'])->name('observations.index');
     Route::post('/exploitations/{exploitation}/observations', [ObservationController::class, 'store'])->name('observations.store');
+    Route::post('/exploitations/{exploitation}/observations/{observation}', [ObservationController::class, 'update'])->name('observations.update');
 
     Route::get('/exploitations/{exploitation}/traitements', [TraitementController::class, 'index'])->name('traitements.index');
     Route::post('/exploitations/{exploitation}/traitements', [TraitementController::class, 'store'])->name('traitements.store');
+    Route::post('/exploitations/{exploitation}/traitements/{traitement}', [TraitementController::class, 'update'])->name('traitements.update');
 
     Route::get('/exploitations/{exploitation}/finances', [FinanceController::class, 'index'])->name('finances.index');
     Route::post('/exploitations/{exploitation}/finances', [FinanceController::class, 'store'])->name('finances.store');
+    Route::post('/exploitations/{exploitation}/finances/{operation}', [FinanceController::class, 'update'])->name('finances.update');
 
     Route::get('/exploitations/{exploitation}/previsions', [PrevisionController::class, 'index'])->name('previsions.index');
     Route::post('/exploitations/{exploitation}/previsions', [PrevisionController::class, 'store'])->name('previsions.store');

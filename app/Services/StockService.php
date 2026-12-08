@@ -13,6 +13,7 @@ use App\Models\UniteMesure;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use App\Services\AuditService;
+use App\Services\CacheService;
 
 class StockService
 {
@@ -88,6 +89,7 @@ class StockService
                 });
             }
 
+            CacheService::forgetDashboard();
             return $mouvement;
         });
     }
@@ -123,6 +125,7 @@ class StockService
             }
 
             $inverse = match ($mouvement->type_mouvement->value ?? $mouvement->type_mouvement) {
+                TypeMouvementStock::StockInitial->value => TypeMouvementStock::AjustementNegatif->value,
                 TypeMouvementStock::Entree->value => TypeMouvementStock::AjustementNegatif->value,
                 TypeMouvementStock::Sortie->value => TypeMouvementStock::AjustementPositif->value,
                 TypeMouvementStock::Consommation->value => TypeMouvementStock::AjustementPositif->value,
@@ -147,7 +150,7 @@ class StockService
     private function delta(string $type, float $quantite): float
     {
         return match ($type) {
-            TypeMouvementStock::Entree->value, TypeMouvementStock::AjustementPositif->value => $quantite,
+            TypeMouvementStock::StockInitial->value, TypeMouvementStock::Entree->value, TypeMouvementStock::AjustementPositif->value => $quantite,
             TypeMouvementStock::Sortie->value, TypeMouvementStock::Consommation->value, TypeMouvementStock::AjustementNegatif->value => -$quantite,
             default => throw ValidationException::withMessages(['type_mouvement' => 'Type de mouvement invalide.']),
         };

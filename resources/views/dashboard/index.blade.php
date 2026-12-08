@@ -22,8 +22,8 @@
     </div>
     <div class="stat-card">
         <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 3v18"/></svg></span>
-        <span class="stat-label">Parcelles</span>
-        <div class="stat-value">{{ $stats['parcelles'] ?? 0 }}</div>
+        <span class="stat-label">Unités de production (parcelles)</span>
+        <div class="stat-value">{{ $stats['unites_production'] ?? ($stats['parcelles'] ?? 0) }}</div>
     </div>
     <div class="stat-card">
         <span class="stat-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v6"/><path d="M12 22v-6"/><path d="M4.93 4.93l4.24 4.24"/><path d="M14.83 14.83l4.24 4.24"/><path d="M2 12h6"/><path d="M16 12h6"/><path d="M4.93 19.07l4.24-4.24"/><path d="M14.83 9.17l4.24-4.24"/></svg></span>
@@ -34,6 +34,11 @@
         <span class="stat-icon clay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
         <span class="stat-label">Récoltes en attente</span>
         <div class="stat-value">{{ $stats['recoltes_en_attente'] ?? 0 }}</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">État des stocks</span>
+        <div class="stat-value">{{ $stats['stocks_total'] ?? 0 }} <span class="unit">réf.</span></div>
+        <div class="muted" style="margin-top:6px;font-size:.82rem;">{{ $stats['stocks_critiques'] ?? 0 }} en alerte / seuil</div>
     </div>
 
     @if($peutVoirFinances ?? false)
@@ -60,6 +65,16 @@
         <span class="stat-icon {{ ($stats['alertes_stock'] ?? 0) > 0 ? 'clay' : '' }}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.3 3.9l-8 14A2 2 0 004 21h16a2 2 0 001.7-3.1l-8-14a2 2 0 00-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
         <span class="stat-label">Alertes stock</span>
         <div class="stat-value">{{ $stats['alertes_stock'] ?? 0 }}</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Qté récoltée validée (indicateur)</span>
+        <div class="stat-value">{{ rtrim(rtrim(number_format((float)($stats['quantite_recoltee_validee'] ?? 0), 2, ',', ' '), '0'), ',') }}</div>
+        <div class="muted" style="margin-top:6px;font-size:.82rem;">Total des récoltes validées</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Taux validation récoltes (indicateur)</span>
+        <div class="stat-value">{{ number_format((float)($stats['taux_validation_recoltes'] ?? 0), 1, ',', ' ') }} <span class="unit">%</span></div>
+        <div class="muted" style="margin-top:6px;font-size:.82rem;">Part des récoltes validées</div>
     </div>
 </div>
 

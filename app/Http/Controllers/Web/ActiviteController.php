@@ -7,6 +7,8 @@ use App\Models\Activite;
 use App\Models\Campagne;
 use App\Models\Exploitation;
 use Illuminate\Http\Request;
+use App\Services\AuditService;
+use App\Services\CacheService;
 
 class ActiviteController extends Controller
 {
@@ -47,7 +49,7 @@ class ActiviteController extends Controller
             abort_unless($user->peutSurCampagne($campagne->id, 'peut_enregistrer_activites'), 403, 'Affectation ou permission manquante sur cette campagne.');
         }
 
-        Activite::create([
+        $activite = Activite::create([
             'exploitation_id' => $exploitation->id,
             'campagne_id' => $campagne->id,
             'user_id' => $user->id,
@@ -56,7 +58,28 @@ class ActiviteController extends Controller
             'date_activite' => $data['date_activite'],
             'cout' => $data['cout'] ?? null,
         ]);
-
+        AuditService::log('activite.creation', $activite, null, $activite->toArray(), $exploitation->id);
+        CacheService::forgetDashboard();
         return back()->with('success', 'Activité enregistrée.');
+    }
+
+    public function update(Request $request, Exploitation $exploitation, Activite $activite)
+    {
+        abort_unless($activite->exploitation_id === $exploitation->id, 404);
+        $user = $request->user();
+        if (!($user->is_platform_admin || $user->estGestionnaire($exploitation->id))) {
+            abort_unless($activite->user_id === $user->id && $user->peutSurCampagne($activite->campagne_id, 'peut_enregistrer_activites'), 403);
+        }
+        $data = $request->validate([
+            'type' => ['required','string','max:50'],
+            'description' => ['nullable','string'],
+            'date_activite' => ['required','date'],
+            'cout' => ['nullable','numeric','min:0'],
+        ]);
+        $before = $activite->toArray();
+        $activite->update($data);
+        AuditService::log('activite.modification', $activite, $before, $activite->toArray(), $exploitation->id);
+        CacheService::forgetDashboard();
+        return back()->with('success', 'Activité mise à jour.');
     }
 }

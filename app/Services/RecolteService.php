@@ -11,6 +11,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use App\Services\AuditService;
+use App\Services\CacheService;
 
 class RecolteService
 {
@@ -34,8 +35,8 @@ class RecolteService
             $this->historiser($recolte, $user, 'declaration', null, $recolte->toArray(), null);
             AuditService::log('recolte.declaration', $recolte, null, $recolte->toArray(), $recolte->exploitation_id);
 
+            CacheService::forgetDashboard();
             return $recolte;
-            // audit
 
         });
     }
@@ -59,6 +60,7 @@ class RecolteService
             ]);
             $this->historiser($recolte, $user, 'modification', $avant, $recolte->fresh()->toArray(), $data['motif'] ?? null);
             AuditService::log('recolte.modification', $recolte, $avant, $recolte->fresh()->toArray(), $recolte->exploitation_id);
+            CacheService::forgetDashboard();
             return $recolte->fresh();
         });
     }
@@ -86,6 +88,7 @@ class RecolteService
             ]);
             $this->historiser($recolte, $user, 'resoumission', $avant, $recolte->fresh()->toArray(), $data['motif'] ?? null);
             AuditService::log('recolte.resoumission', $recolte, $avant, $recolte->fresh()->toArray(), $recolte->exploitation_id);
+            CacheService::forgetDashboard();
             return $recolte->fresh();
         });
     }
@@ -102,6 +105,7 @@ class RecolteService
             $recolte->update(['statut' => StatutRecolte::Annulee->value]);
             $this->historiser($recolte, $user, 'annulation', $avant, $recolte->fresh()->toArray(), $motif);
             AuditService::log('recolte.annulation', $recolte, $avant, $recolte->fresh()->toArray(), $recolte->exploitation_id);
+            CacheService::forgetDashboard();
             return $recolte->fresh();
         });
     }
@@ -124,6 +128,7 @@ class RecolteService
 
             $this->historiser($recolte, $validateur, 'validation', $avant, $recolte->fresh()->toArray(), null);
             AuditService::log('recolte.validation', $recolte, $avant, $recolte->fresh()->toArray(), $recolte->exploitation_id);
+            CacheService::forgetDashboard();
             return $recolte->fresh();
         });
     }
@@ -143,6 +148,7 @@ class RecolteService
             ]);
             $this->historiser($recolte, $validateur, 'rejet', $avant, $recolte->fresh()->toArray(), $motif);
             AuditService::log('recolte.rejet', $recolte, $avant, $recolte->fresh()->toArray(), $recolte->exploitation_id);
+            CacheService::forgetDashboard();
             return $recolte->fresh();
         });
     }
@@ -165,6 +171,7 @@ class RecolteService
 
             $this->historiser($recolte, $gestionnaire, 'correction', $avant, $recolte->fresh()->toArray(), $motif);
             AuditService::log('recolte.correction', $recolte, $avant, $recolte->fresh()->toArray(), $recolte->exploitation_id);
+            CacheService::forgetDashboard();
             return $recolte->fresh();
         });
     }

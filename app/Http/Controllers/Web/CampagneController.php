@@ -9,6 +9,7 @@ use App\Models\Exploitation;
 use App\Models\Parcelle;
 use App\Services\CampagneService;
 use Illuminate\Http\Request;
+use App\Services\CacheService;
 use App\Services\AuditService;
 
 class CampagneController extends Controller
@@ -46,6 +47,7 @@ class CampagneController extends Controller
         $campagne = Campagne::create($data);
         AuditService::log('campagne.creation', $campagne, null, $campagne->toArray(), $exploitation->id);
 
+        CacheService::forgetDashboard();
         return back()->with('success', 'Campagne créée.');
     }
 
@@ -64,4 +66,27 @@ class CampagneController extends Controller
         $service->terminer($campagne);
         return back()->with('success', 'Campagne terminée.');
     }
+
+
+    public function update(Request $request, Exploitation $exploitation, Campagne $campagne)
+    {
+        abort_unless($request->user()->estGestionnaire($exploitation->id), 403);
+        abort_unless($campagne->exploitation_id === $exploitation->id, 404);
+        if (in_array($campagne->statut?->value ?? $campagne->statut, ['terminee', 'annulee', 'archivee'], true)) {
+            return back()->with('error', 'Campagne verrouillée : modification impossible après clôture/annulation.');
+        }
+        $data = $request->validate([
+            'nom' => ['required', 'string', 'max:150'],
+            'variete' => ['nullable', 'string', 'max:120'],
+            'date_debut_prevue' => ['required', 'date'],
+            'date_fin_prevue' => ['nullable', 'date', 'after_or_equal:date_debut_prevue'],
+            'superficie_cultivee' => ['nullable', 'numeric', 'min:0'],
+        ]);
+        $before = $campagne->toArray();
+        $campagne->update($data);
+        AuditService::log('campagne.modification', $campagne, $before, $campagne->fresh()->toArray(), $exploitation->id);
+        CacheService::forgetDashboard();
+        return back()->with('success', 'Campagne mise à jour.');
+    }
+
 }

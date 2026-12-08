@@ -34,7 +34,7 @@ class StockController extends Controller
         $data['stock_id'] = $request->integer('stock_id');
 
         $type = $data['type_mouvement'];
-        $gestionnaireSeulement = in_array($type, ['entree', 'ajustement_positif', 'ajustement_negatif', 'sortie'], true);
+        $gestionnaireSeulement = in_array($type, ['stock_initial', 'entree', 'ajustement_positif', 'ajustement_negatif', 'sortie'], true);
         if ($gestionnaireSeulement) {
             abort_unless($user->estGestionnaire($exploitation->id), 403);
         } elseif ($type === 'consommation' && $user->roleDansExploitation($exploitation->id) === 'agent' && ! $user->is_platform_admin) {

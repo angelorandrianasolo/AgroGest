@@ -6,6 +6,7 @@ use App\Models\Traitement;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use App\Services\CacheService;
 use Illuminate\Validation\ValidationException;
 
 class TraitementService
@@ -48,6 +49,7 @@ class TraitementService
                 'photo_preuve_path' => $data['photo_preuve_path'] ?? null,
             ]);
 
+            CacheService::forgetDashboard();
             return $traitement;
         });
     }

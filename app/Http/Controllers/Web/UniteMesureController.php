@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\UniteMesure;
 use Illuminate\Http\Request;
+use App\Services\AuditService;
 
 class UniteMesureController extends Controller
 {
@@ -32,7 +33,24 @@ class UniteMesureController extends Controller
             'unite_reference_id' => ['nullable','integer','exists:unites_mesure,id'],
             'facteur_conversion' => ['required','numeric','gt:0'],
         ]);
-        UniteMesure::create($data);
+        $unite = UniteMesure::create($data);
+        AuditService::log('unite.creation', $unite, null, $unite->toArray(), null);
         return back()->with('success', 'Unité créée.');
+    }
+
+    public function update(Request $request, \App\Models\UniteMesure $unite)
+    {
+        abort_unless($request->user()->is_platform_admin || $request->user()->exploitationMembres()->where('role','gestionnaire')->where('statut','actif')->exists(), 403);
+        $data = $request->validate([
+            'nom' => ['required','string','max:80'],
+            'symbole' => ['required','string','max:20','unique:unites_mesure,symbole,'.$unite->id],
+            'categorie' => ['required','string','max:20'],
+            'unite_reference_id' => ['nullable','integer','exists:unites_mesure,id'],
+            'facteur_conversion' => ['required','numeric','gt:0'],
+        ]);
+        $before = $unite->toArray();
+        $unite->update($data);
+        AuditService::log('unite.modification', $unite, $before, $unite->toArray(), null);
+        return back()->with('success', 'Unité mise à jour.');
     }
 }

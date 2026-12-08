@@ -12,7 +12,7 @@ class Parcelle extends Model
     use HasFactory;
 
     protected $fillable = [
-        'exploitation_id', 'code', 'nom', 'superficie', 'localisation', 'statut',
+        'exploitation_id', 'code', 'nom', 'type_unite', 'superficie', 'localisation', 'statut',
     ];
 
     protected function casts(): array

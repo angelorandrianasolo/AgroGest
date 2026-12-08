@@ -9,6 +9,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use App\Services\AuditService;
+use App\Services\CacheService;
 
 class CampagneService
 {
@@ -42,6 +43,7 @@ class CampagneService
             $campagne = $campagne->refresh();
             AuditService::log('campagne.demarrage', $campagne, $avant, $campagne->toArray(), $campagne->exploitation_id);
 
+            CacheService::forgetDashboard();
             return $campagne;
         });
     }
@@ -64,6 +66,7 @@ class CampagneService
             ]);
             $campagne = $campagne->refresh();
             AuditService::log('campagne.fin', $campagne, $avant, $campagne->toArray(), $campagne->exploitation_id);
+            CacheService::forgetDashboard();
             return $campagne;
         });
     }

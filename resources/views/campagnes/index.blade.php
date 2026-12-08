@@ -44,13 +44,25 @@
                 <td>{{ $c->culture?->nom }}</td>
                 <td>{{ $c->date_debut_prevue?->format('d/m/Y') }}</td>
                 <td><span class="badge {{ $statut }}">{{ str_replace('_',' ', $statut) }}</span></td>
-                <td class="actions-cell">
+                <td class="actions-cell" style="flex-direction:column;align-items:flex-start;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     @if($statut === 'planifiee')
                         <form method="POST" action="{{ route('campagnes.demarrer', [$exploitation, $c]) }}" class="inline-form">@csrf <button class="btn sm" type="submit">Démarrer</button></form>
                     @elseif($statut === 'en_cours')
                         <form method="POST" action="{{ route('campagnes.terminer', [$exploitation, $c]) }}" class="inline-form">@csrf <button class="btn secondary sm" type="submit">Terminer</button></form>
-                    @else
-                        <span class="muted">—</span>
+                    @endif
+                    </div>
+                    @if(auth()->user()->estGestionnaire($exploitation->id) || auth()->user()->is_platform_admin)
+                    <details style="margin-top:6px;"><summary>Modifier</summary>
+                        <form method="POST" action="{{ route('campagnes.update', [$exploitation,$c]) }}">@csrf
+                            <div class="form-row"><label>Nom</label><input name="nom" value="{{ $c->nom }}" required></div>
+                            <div class="form-row"><label>Variété</label><input name="variete" value="{{ $c->variete }}"></div>
+                            <div class="form-row"><label>Début prévu</label><input type="date" name="date_debut_prevue" value="{{ optional($c->date_debut_prevue)->format('Y-m-d') }}" required></div>
+                            <div class="form-row"><label>Fin prévue</label><input type="date" name="date_fin_prevue" value="{{ optional($c->date_fin_prevue)->format('Y-m-d') }}"></div>
+                            <div class="form-row"><label>Superficie (ha)</label><input type="number" step="0.01" min="0" name="superficie_cultivee" value="{{ $c->superficie_cultivee }}"></div>
+                            <div class="form-actions"><button class="btn sm secondary" type="submit">Enregistrer</button></div>
+                        </form>
+                    </details>
                     @endif
                 </td>
             </tr>

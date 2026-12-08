@@ -33,9 +33,7 @@
         <input type="hidden" name="campagne_id" value="{{ $selected->id }}">
         <button class="btn ghost" type="submit">Générer le résumé (queue)</button>
         <span class="muted" style="font-size:.82rem; margin-left:8px;">Démontre le Job/Queue + journalisation.</span>
-    </form>
     @endif
-    </form>
 </div>
 
 @if($selected && $stats)

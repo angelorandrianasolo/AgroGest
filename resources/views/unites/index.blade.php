@@ -37,7 +37,7 @@
 
 <div class="card flush reveal delay-2">
     <div class="table-wrap"><table>
-        <thead><tr><th>Nom</th><th>Symbole</th><th>Catégorie</th><th>Référence</th><th>Facteur</th></tr></thead>
+        <thead><tr><th>Nom</th><th>Symbole</th><th>Catégorie</th><th>Référence</th><th>Facteur</th><th>Action</th></tr></thead>
         <tbody>
         @forelse($unites as $u)
             <tr>
@@ -46,9 +46,17 @@
                 <td><span class="badge info">{{ $u->categorie }}</span></td>
                 <td>{{ $u->reference?->symbole ?: '—' }}</td>
                 <td>{{ rtrim(rtrim(number_format((float)$u->facteur_conversion,6,',',' '),'0'),',') }}</td>
+                <td>@if(auth()->user()->is_platform_admin || auth()->user()->exploitationMembres()->where('role','gestionnaire')->where('statut','actif')->exists())<details><summary>Modifier</summary><form method="POST" action="{{ route('unites.update',$u) }}">@csrf
+                    <div class="form-row"><label>Nom</label><input name="nom" value="{{ $u->nom }}" required></div>
+                    <div class="form-row"><label>Symbole</label><input name="symbole" value="{{ $u->symbole }}" required></div>
+                    <div class="form-row"><label>Catégorie</label><input name="categorie" value="{{ $u->categorie }}" required></div>
+                    <div class="form-row"><label>Référence</label><select name="unite_reference_id"><option value="">—</option>@foreach($references as $r)<option value="{{ $r->id }}" @selected($u->unite_reference_id==$r->id)>{{ $r->nom }} ({{ $r->symbole }})</option>@endforeach</select></div>
+                    <div class="form-row"><label>Facteur</label><input type="number" step="0.000001" min="0.000001" name="facteur_conversion" value="{{ $u->facteur_conversion }}" required></div>
+                    <div class="form-actions"><button class="btn sm secondary" type="submit">Enregistrer</button></div>
+                </form></details>@else <span class="muted">—</span>@endif</td>
             </tr>
         @empty
-            <tr><td colspan="5" class="table-empty">Aucune unité.</td></tr>
+            <tr><td colspan="6" class="table-empty">Aucune unité.</td></tr>
         @endforelse
         </tbody>
     </table></div>
