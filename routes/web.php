@@ -166,6 +166,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/exploitations/{exploitation}/ventes/{vente}/supprimer', [VenteController::class, 'destroy'])->name('ventes.destroy');
 
     Route::get('/exploitations/{exploitation}/lots-recoltes', [LotRecolteController::class, 'index'])->name('lots.index');
+    Route::get('/exploitations/{exploitation}/lots-recoltes/{lot}/print', [LotRecolteController::class, 'print'])->name('lots.print');
     Route::post('/exploitations/{exploitation}/lots-recoltes', [LotRecolteController::class, 'store'])->name('lots.store');
     Route::post('/exploitations/{exploitation}/lots-recoltes/{lot}', [LotRecolteController::class, 'update'])->name('lots.update');
     Route::post('/exploitations/{exploitation}/lots-recoltes/{lot}/supprimer', [LotRecolteController::class, 'destroy'])->name('lots.destroy');

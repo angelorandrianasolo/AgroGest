@@ -52,6 +52,14 @@ class LotRecolteController extends Controller
         return back()->with('success','Lot supprimé.');
     }
 
+    public function print(Request $request, Exploitation $exploitation, LotRecolte $lot)
+    {
+        abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
+        abort_unless($lot->exploitation_id === $exploitation->id, 404);
+        $lot->load(['recolte.campagne.culture','recolte.campagne.parcelle','unite','exploitation']);
+        return view('lots.print', compact('exploitation','lot'));
+    }
+
     private function validated(Request $request): array
     {
         return $request->validate([
