@@ -48,24 +48,24 @@ class DashboardController extends Controller
 $nbExploitationIds = $exploitationIds->count();
 $totalRotationsVerifiees = 0;
 $rotationsConformes = 0;
+$tauxConformiteRotation = null;
 
-if ($peutVoirFinances || $user->is_platform_admin) {
-    $exploitations = $user->is_platform_admin
-        ? Exploitation::all()
-        : $user->exploitations()->get();
+// Tous les utilisateurs peuvent voir le taux de conformité des cultures
+$exploitations = $user->is_platform_admin
+    ? Exploitation::all()
+    : $user->exploitations()->get();
 
-    foreach ($exploitations as $exploitation) {
-        $assolements = $exploitation->assolements()
-            ->whereNotNull('culture_precedente_id')
-            ->whereNotNull('culture_suivante_id')
-            ->get();
+foreach ($exploitations as $exploitation) {
+    $assolements = $exploitation->assolements()
+        ->whereNotNull('culture_precedente_id')
+        ->whereNotNull('culture_suivante_id')
+        ->get();
 
-        foreach ($assolements as $assolement) {
-            $totalRotationsVerifiees++;
-            // Vérification simple: culture suivante ≠ culture précédente
-            if ((int)$assolement->culture_suivante_id !== (int)$assolement->culture_precedente_id) {
-                $rotationsConformes++;
-            }
+    foreach ($assolements as $assolement) {
+        $totalRotationsVerifiees++;
+        // Vérification simple: culture suivante ≠ culture précédente
+        if ((int)$assolement->culture_suivante_id !== (int)$assolement->culture_precedente_id) {
+            $rotationsConformes++;
         }
     }
 }
