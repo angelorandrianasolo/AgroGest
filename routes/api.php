@@ -45,9 +45,11 @@ Route::middleware(['auth:sanctum', 'exploitation.access'])->group(function () {
 
     Route::get('/exploitations/{exploitation}/ventes', [MaraichageController::class, 'ventes']);
     Route::post('/exploitations/{exploitation}/ventes', [MaraichageController::class, 'storeVente']);
+    Route::put('/exploitations/{exploitation}/ventes/{vente}', [MaraichageController::class, 'updateVente']);
 
     Route::get('/exploitations/{exploitation}/lots-recoltes', [MaraichageController::class, 'lots']);
     Route::post('/exploitations/{exploitation}/lots-recoltes', [MaraichageController::class, 'storeLot']);
+    Route::put('/exploitations/{exploitation}/lots-recoltes/{lot}', [MaraichageController::class, 'updateLot']);
 
     Route::get('/exploitations/{exploitation}/clients', [MaraichageController::class, 'clients']);
     Route::get('/exploitations/{exploitation}/fournisseurs', [MaraichageController::class, 'fournisseurs']);
