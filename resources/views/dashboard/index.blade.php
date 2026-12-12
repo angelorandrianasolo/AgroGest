@@ -76,6 +76,16 @@
         <div class="stat-value">{{ number_format((float)($stats['taux_validation_recoltes'] ?? 0), 1, ',', ' ') }} <span class="unit">%</span></div>
         <div class="muted" style="margin-top:6px;font-size:.82rem;">Part des récoltes validées</div>
     </div>
+    <div class="stat-card">
+        <span class="stat-label">Taux conformité rotation</span>
+        <div class="stat-value">{{ $stats['taux_conformite_rotation'] !== null ? number_format((float)($stats['taux_conformite_rotation']), 1, ',', ' ') : '—' }} <span class="unit">%</span></div>
+        <div class="muted" style="margin-top:6px;font-size:.82rem;">Rotations respectant la règle précédente≠suivante</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Cultures uniques en cours</span>
+        <div class="stat-value">{{ $stats['cultures_uniques_en_cours'] ?? 0 }}</div>
+        <div class="muted" style="margin-top:6px;font-size:.82rem;">Nombre de cultures différentes en production</div>
+    </div>
 </div>
 
 <div class="grid-2 reveal delay-2">

@@ -44,7 +44,47 @@ class DashboardController extends Controller
         $recoltesTotal = Recolte::whereIn('exploitation_id', $exploitationIds)->count();
         $tauxValidation = $recoltesTotal > 0 ? round(((clone $recoltesValidees)->count() / $recoltesTotal) * 100, 1) : 0.0;
 
-        $stats = [
+        // Calcul du taux de conformité des rotations (basé sur la règle d'assolement vérifiée dans AssolementController)
+$nbExploitationIds = $exploitationIds->count();
+$totalRotationsVerifiees = 0;
+$rotationsConformes = 0;
+
+if ($peutVoirFinances || $user->is_platform_admin) {
+    $exploitations = $user->is_platform_admin
+        ? Exploitation::all()
+        : $user->exploitations()->get();
+
+    foreach ($exploitations as $exploitation) {
+        $assolements = $exploitation->assolements()
+            ->whereNotNull('culture_precedente_id')
+            ->whereNotNull('culture_suivante_id')
+            ->get();
+
+        foreach ($assolements as $assolement) {
+            $totalRotationsVerifiees++;
+            // Vérification simple: culture suivante ≠ culture précédente
+            if ((int)$assolement->culture_suivante_id !== (int)$assolement->culture_precedente_id) {
+                $rotationsConformes++;
+            }
+        }
+    }
+}
+
+$tauxConformiteRotation = $totalRotationsVerifiees > 0
+    ? round(($rotationsConformes / $totalRotationsVerifiees) * 100, 1)
+    : null;
+
+// Nombre de cultures uniques en production (campagnes en cours sur les parcelles)
+$culturesUniquesEnCours = Campagne::whereIn('exploitation_id', $exploitationIds)
+    ->where('statut', StatutCampagne::EnCours->value)
+    ->with('parcelle')
+    ->get()
+    -> pluck('parcelle.culture_id')
+    -> filter()
+    ->unique()
+    ->count();
+
+$stats = [
             'exploitations' => $exploitationIds->count(),
             'unites_production' => Parcelle::whereIn('exploitation_id', $exploitationIds)->count(),
             'parcelles' => Parcelle::whereIn('exploitation_id', $exploitationIds)->count(),
@@ -58,15 +98,42 @@ class DashboardController extends Controller
             'alertes_stock' => $stocksCritiques,
             'quantite_recoltee_validee' => $quantiteValidee,
             'taux_validation_recoltes' => $tauxValidation,
+            'taux_conformite_rotation' => $tauxConformiteRotation,
+            'cultures_uniques_en_cours' => $culturesUniquesEnCours,
         ];
 
         $version = \App\Services\CacheService::dashboardVersion();
         $cacheKey = 'dashboard:recent:v'.$version.':'.($user->is_platform_admin ? 'admin' : $user->id).':'.($exploitationIds->implode('-') ?: 'none');
-        $recent = \Illuminate\Support\Facades\Cache::remember($cacheKey, 60, function () use ($exploitationIds) {
-            $activitesRecentes = Activite::whereIn('exploitation_id', $exploitationIds)->with(['campagne','user'])->latest('date_activite')->limit(8)->get();
-            $recoltesRecentes = Recolte::whereIn('exploitation_id', $exploitationIds)->with('campagne')->latest('date_recolte')->limit(8)->get();
+        $buildRecent = function () use ($exploitationIds) {
+            $activitesRecentes = Activite::whereIn('exploitation_id', $exploitationIds)->with(['campagne', 'user'])->latest('date_activite')->limit(8)->get()
+                ->map(fn ($a) => [
+                    'date' => $a->date_activite?->format('d/m/Y'),
+                    'type' => $a->type,
+                    'campagne' => $a->campagne?->nom,
+                    'user' => $a->user?->name ?? $a->user?->nom,
+                ])->values()->all();
+            $recoltesRecentes = Recolte::whereIn('exploitation_id', $exploitationIds)->with(['campagne.culture', 'campagne.parcelle'])->latest('date_recolte')->limit(8)->get()
+                ->map(fn ($r) => [
+                    'date' => $r->date_recolte?->format('d/m/Y'),
+                    'culture' => $r->campagne?->culture?->nom ?? '—',
+                    'parcelle' => $r->campagne?->parcelle?->nom,
+                    'statut' => $r->statut?->value ?? (string) $r->statut,
+                ])->values()->all();
             return compact('activitesRecentes', 'recoltesRecentes');
-        });
+        };
+
+        $recent = \Illuminate\Support\Facades\Cache::remember($cacheKey, 60, $buildRecent);
+
+        // Garde-fou: invalide un ancien cache incompatible (modèles sérialisés) puis reconstruit.
+        $isLegacy = !is_array($recent)
+            || !array_key_exists('activitesRecentes', $recent)
+            || !array_key_exists('recoltesRecentes', $recent)
+            || (!empty($recent['activitesRecentes']) && !is_array($recent['activitesRecentes'][0] ?? null));
+        if ($isLegacy) {
+            \Illuminate\Support\Facades\Cache::forget($cacheKey);
+            $recent = $buildRecent();
+            \Illuminate\Support\Facades\Cache::put($cacheKey, $recent, 60);
+        }
 
         return view('dashboard.index', array_merge(compact('stats', 'peutVoirFinances'), $recent));
     }
