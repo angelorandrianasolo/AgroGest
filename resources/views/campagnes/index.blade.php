@@ -16,8 +16,9 @@
         <div class="grid">
             <div class="form-row"><label>Parcelle</label><select name="parcelle_id" required>@foreach($parcelles as $p)<option value="{{ $p->id }}" @selected(old('parcelle_id')==$p->id)>{{ $p->nom }} ({{ $p->code }})</option>@endforeach</select></div>
             <div class="form-row"><label>Culture</label><select name="culture_id" required>@foreach($cultures as $c)<option value="{{ $c->id }}" @selected(old('culture_id')==$c->id)>{{ $c->nom }}</option>@endforeach</select></div>
+            <div class="form-row"><label>Variété (catalogue)</label><select name="variete_id"><option value="">— Saisie libre —</option>@foreach(($varietes ?? collect()) as $v)<option value="{{ $v->id }}" @selected((string)old('variete_id')===(string)$v->id)>{{ $v->nom }} ({{ $v->culture?->nom }})</option>@endforeach</select></div>
             <div class="form-row"><label>Nom de la campagne</label><input name="nom" value="{{ old('nom') }}" required placeholder="Ex. Tomate saison 2026"></div>
-            <div class="form-row"><label>Variété</label><input name="variete" value="{{ old('variete') }}" placeholder="Optionnel"></div>
+            <div class="form-row"><label>Variété (libre / précision)</label><input name="variete" value="{{ old('variete') }}" placeholder="Optionnel"></div>
             <div class="form-row"><label>Date début prévue</label><input type="date" name="date_debut_prevue" value="{{ old('date_debut_prevue') }}" required></div>
             <div class="form-row"><label>Date fin prévue</label><input type="date" name="date_fin_prevue" value="{{ old('date_fin_prevue') }}"></div>
         </div>
@@ -56,7 +57,8 @@
                     <details style="margin-top:6px;"><summary>Modifier</summary>
                         <form method="POST" action="{{ route('campagnes.update', [$exploitation,$c]) }}">@csrf
                             <div class="form-row"><label>Nom</label><input name="nom" value="{{ $c->nom }}" required></div>
-                            <div class="form-row"><label>Variété</label><input name="variete" value="{{ $c->variete }}"></div>
+                            <div class="form-row"><label>Variété (catalogue)</label><select name="variete_id"><option value="">—</option>@foreach(($varietes ?? collect()) as $v)<option value="{{ $v->id }}" @selected((string)$c->variete_id===(string)$v->id)>{{ $v->nom }}</option>@endforeach</select></div>
+                            <div class="form-row"><label>Variété (libre)</label><input name="variete" value="{{ $c->variete }}"></div>
                             <div class="form-row"><label>Début prévu</label><input type="date" name="date_debut_prevue" value="{{ optional($c->date_debut_prevue)->format('Y-m-d') }}" required></div>
                             <div class="form-row"><label>Fin prévue</label><input type="date" name="date_fin_prevue" value="{{ optional($c->date_fin_prevue)->format('Y-m-d') }}"></div>
                             <div class="form-row"><label>Superficie (ha)</label><input type="number" step="0.01" min="0" name="superficie_cultivee" value="{{ $c->superficie_cultivee }}"></div>

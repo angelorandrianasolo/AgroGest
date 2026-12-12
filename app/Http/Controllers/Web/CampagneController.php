@@ -25,7 +25,8 @@ class CampagneController extends Controller
         $campagnes = $q->orderBy($sort, $dir)->paginate(15)->withQueryString();
         $parcelles = Parcelle::where('exploitation_id', $exploitation->id)->orderBy('nom')->get();
         $cultures = Culture::where('actif', true)->orderBy('nom')->get();
-        return view('campagnes.index', compact('exploitation', 'campagnes', 'parcelles', 'cultures'));
+        $varietes = \App\Models\Variete::where('actif', true)->where(function($q) use ($exploitation){ $q->whereNull('exploitation_id')->orWhere('exploitation_id',$exploitation->id); })->orderBy('nom')->get();
+        return view('campagnes.index', compact('exploitation', 'campagnes', 'parcelles', 'cultures', 'varietes'));
     }
 
     public function store(Request $request, Exploitation $exploitation)
@@ -34,12 +35,18 @@ class CampagneController extends Controller
         $data = $request->validate([
             'parcelle_id' => ['required', 'integer', 'exists:parcelles,id'],
             'culture_id' => ['required', 'integer', 'exists:cultures,id'],
+            'variete_id' => ['nullable', 'integer', 'exists:varietes,id'],
             'nom' => ['required', 'string', 'max:150'],
             'variete' => ['nullable', 'string', 'max:120'],
             'date_debut_prevue' => ['required', 'date'],
             'date_fin_prevue' => ['nullable', 'date', 'after_or_equal:date_debut_prevue'],
             'superficie_cultivee' => ['nullable', 'numeric', 'min:0'],
         ]);
+        if (!empty($data['variete_id'])) {
+            $ok = \App\Models\Variete::where('id',$data['variete_id'])->where('culture_id',$data['culture_id'])->where(function($q) use ($exploitation){ $q->whereNull('exploitation_id')->orWhere('exploitation_id',$exploitation->id); })->exists();
+            abort_unless($ok, 422, 'Variété invalide pour cette culture.');
+            if (empty($data['variete'])) $data['variete'] = \App\Models\Variete::find($data['variete_id'])?->nom;
+        }
 
         $parcelle = Parcelle::where('id', $data['parcelle_id'])->where('exploitation_id', $exploitation->id)->firstOrFail();
         $data['exploitation_id'] = $exploitation->id;
@@ -76,12 +83,18 @@ class CampagneController extends Controller
             return back()->with('error', 'Campagne verrouillée : modification impossible après clôture/annulation.');
         }
         $data = $request->validate([
+            'variete_id' => ['nullable', 'integer', 'exists:varietes,id'],
             'nom' => ['required', 'string', 'max:150'],
             'variete' => ['nullable', 'string', 'max:120'],
             'date_debut_prevue' => ['required', 'date'],
             'date_fin_prevue' => ['nullable', 'date', 'after_or_equal:date_debut_prevue'],
             'superficie_cultivee' => ['nullable', 'numeric', 'min:0'],
         ]);
+        if (!empty($data['variete_id'])) {
+            $ok = \App\Models\Variete::where('id',$data['variete_id'])->where('culture_id',$campagne->culture_id)->where(function($q) use ($exploitation){ $q->whereNull('exploitation_id')->orWhere('exploitation_id',$exploitation->id); })->exists();
+            abort_unless($ok, 422, 'Variété invalide pour cette culture.');
+            if (empty($data['variete'])) $data['variete'] = \App\Models\Variete::find($data['variete_id'])?->nom;
+        }
         $before = $campagne->toArray();
         $campagne->update($data);
         AuditService::log('campagne.modification', $campagne, $before, $campagne->fresh()->toArray(), $exploitation->id);

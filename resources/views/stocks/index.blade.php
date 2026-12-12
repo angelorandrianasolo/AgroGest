@@ -40,6 +40,7 @@
             <div class="grid">
                 <div class="form-row"><label>Type de mouvement</label>
                     <select name="type_mouvement" required>
+                        <option value="stock_initial">Stock initial</option>
                         <option value="entree">Entrée</option>
                         <option value="sortie">Sortie</option>
                         <option value="consommation">Consommation</option>

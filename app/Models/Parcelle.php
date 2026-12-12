@@ -29,4 +29,19 @@ class Parcelle extends Model
     {
         return $this->hasMany(Campagne::class);
     }
+
+    public function assolements(): HasMany
+    {
+        return $this->hasMany(Assolement::class);
+    }
+
+    public function irrigations(): HasMany
+    {
+        return $this->hasMany(Irrigation::class);
+    }
+
+    public function fertilisations(): HasMany
+    {
+        return $this->hasMany(Fertilisation::class);
+    }
 }

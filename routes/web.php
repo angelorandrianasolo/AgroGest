@@ -19,6 +19,17 @@ use App\Http\Controllers\Web\NotificationController;
 use App\Http\Controllers\Web\ProfilController;
 use App\Http\Controllers\Web\AdminUserController;
 use App\Http\Controllers\Web\RechercheController;
+use App\Http\Controllers\Web\VarieteController;
+use App\Http\Controllers\Web\TacheCulturaleController;
+use App\Http\Controllers\Web\SurveillanceSanitaireController;
+use App\Http\Controllers\Web\IrrigationController;
+use App\Http\Controllers\Web\FertilisationController;
+use App\Http\Controllers\Web\UsageMaterielController;
+use App\Http\Controllers\Web\ClientController;
+use App\Http\Controllers\Web\FournisseurController;
+use App\Http\Controllers\Web\VenteController;
+use App\Http\Controllers\Web\LotRecolteController;
+use App\Http\Controllers\Web\AssolementController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
@@ -106,6 +117,61 @@ Route::middleware('auth')->group(function () {
     Route::post('/exploitations/{exploitation}/finances/{operation}', [FinanceController::class, 'update'])->name('finances.update');
 
     Route::get('/exploitations/{exploitation}/previsions', [PrevisionController::class, 'index'])->name('previsions.index');
+    Route::get('/exploitations/{exploitation}/varietes', [VarieteController::class, 'index'])->name('varietes.index');
+    Route::post('/exploitations/{exploitation}/varietes', [VarieteController::class, 'store'])->name('varietes.store');
+    Route::post('/exploitations/{exploitation}/varietes/{variete}', [VarieteController::class, 'update'])->name('varietes.update');
+    Route::post('/exploitations/{exploitation}/varietes/{variete}/supprimer', [VarieteController::class, 'destroy'])->name('varietes.destroy');
+
+    Route::get('/exploitations/{exploitation}/taches', [TacheCulturaleController::class, 'index'])->name('taches.index');
+    Route::post('/exploitations/{exploitation}/taches', [TacheCulturaleController::class, 'store'])->name('taches.store');
+    Route::post('/exploitations/{exploitation}/taches/{tache}', [TacheCulturaleController::class, 'update'])->name('taches.update');
+    Route::post('/exploitations/{exploitation}/taches/{tache}/supprimer', [TacheCulturaleController::class, 'destroy'])->name('taches.destroy');
+
+    Route::get('/exploitations/{exploitation}/sanitaire', [SurveillanceSanitaireController::class, 'index'])->name('sanitaire.index');
+    Route::post('/exploitations/{exploitation}/sanitaire', [SurveillanceSanitaireController::class, 'store'])->name('sanitaire.store');
+    Route::post('/exploitations/{exploitation}/sanitaire/{sanitaire}', [SurveillanceSanitaireController::class, 'update'])->name('sanitaire.update');
+    Route::post('/exploitations/{exploitation}/sanitaire/{sanitaire}/supprimer', [SurveillanceSanitaireController::class, 'destroy'])->name('sanitaire.destroy');
+
+    Route::get('/exploitations/{exploitation}/irrigations', [IrrigationController::class, 'index'])->name('irrigations.index');
+    Route::post('/exploitations/{exploitation}/irrigations', [IrrigationController::class, 'store'])->name('irrigations.store');
+    Route::post('/exploitations/{exploitation}/irrigations/{irrigation}', [IrrigationController::class, 'update'])->name('irrigations.update');
+    Route::post('/exploitations/{exploitation}/irrigations/{irrigation}/supprimer', [IrrigationController::class, 'destroy'])->name('irrigations.destroy');
+
+    Route::get('/exploitations/{exploitation}/fertilisations', [FertilisationController::class, 'index'])->name('fertilisations.index');
+    Route::post('/exploitations/{exploitation}/fertilisations', [FertilisationController::class, 'store'])->name('fertilisations.store');
+    Route::post('/exploitations/{exploitation}/fertilisations/{fertilisation}', [FertilisationController::class, 'update'])->name('fertilisations.update');
+    Route::post('/exploitations/{exploitation}/fertilisations/{fertilisation}/supprimer', [FertilisationController::class, 'destroy'])->name('fertilisations.destroy');
+
+    Route::get('/exploitations/{exploitation}/materiel', [UsageMaterielController::class, 'index'])->name('materiel.index');
+    Route::post('/exploitations/{exploitation}/materiel', [UsageMaterielController::class, 'store'])->name('materiel.store');
+    Route::post('/exploitations/{exploitation}/materiel/{materiel}', [UsageMaterielController::class, 'update'])->name('materiel.update');
+    Route::post('/exploitations/{exploitation}/materiel/{materiel}/supprimer', [UsageMaterielController::class, 'destroy'])->name('materiel.destroy');
+
+    Route::get('/exploitations/{exploitation}/clients', [ClientController::class, 'index'])->name('clients.index');
+    Route::post('/exploitations/{exploitation}/clients', [ClientController::class, 'store'])->name('clients.store');
+    Route::post('/exploitations/{exploitation}/clients/{client}', [ClientController::class, 'update'])->name('clients.update');
+    Route::post('/exploitations/{exploitation}/clients/{client}/supprimer', [ClientController::class, 'destroy'])->name('clients.destroy');
+
+    Route::get('/exploitations/{exploitation}/fournisseurs', [FournisseurController::class, 'index'])->name('fournisseurs.index');
+    Route::post('/exploitations/{exploitation}/fournisseurs', [FournisseurController::class, 'store'])->name('fournisseurs.store');
+    Route::post('/exploitations/{exploitation}/fournisseurs/{fournisseur}', [FournisseurController::class, 'update'])->name('fournisseurs.update');
+    Route::post('/exploitations/{exploitation}/fournisseurs/{fournisseur}/supprimer', [FournisseurController::class, 'destroy'])->name('fournisseurs.destroy');
+
+    Route::get('/exploitations/{exploitation}/ventes', [VenteController::class, 'index'])->name('ventes.index');
+    Route::post('/exploitations/{exploitation}/ventes', [VenteController::class, 'store'])->name('ventes.store');
+    Route::post('/exploitations/{exploitation}/ventes/{vente}', [VenteController::class, 'update'])->name('ventes.update');
+    Route::post('/exploitations/{exploitation}/ventes/{vente}/supprimer', [VenteController::class, 'destroy'])->name('ventes.destroy');
+
+    Route::get('/exploitations/{exploitation}/lots-recoltes', [LotRecolteController::class, 'index'])->name('lots.index');
+    Route::post('/exploitations/{exploitation}/lots-recoltes', [LotRecolteController::class, 'store'])->name('lots.store');
+    Route::post('/exploitations/{exploitation}/lots-recoltes/{lot}', [LotRecolteController::class, 'update'])->name('lots.update');
+    Route::post('/exploitations/{exploitation}/lots-recoltes/{lot}/supprimer', [LotRecolteController::class, 'destroy'])->name('lots.destroy');
+
+    Route::get('/exploitations/{exploitation}/assolements', [AssolementController::class, 'index'])->name('assolements.index');
+    Route::post('/exploitations/{exploitation}/assolements', [AssolementController::class, 'store'])->name('assolements.store');
+    Route::post('/exploitations/{exploitation}/assolements/{assolement}', [AssolementController::class, 'update'])->name('assolements.update');
+    Route::post('/exploitations/{exploitation}/assolements/{assolement}/supprimer', [AssolementController::class, 'destroy'])->name('assolements.destroy');
+
     Route::post('/exploitations/{exploitation}/previsions', [PrevisionController::class, 'store'])->name('previsions.store');
 
     Route::get('/exploitations/{exploitation}/membres', [MembreController::class, 'index'])->name('membres.index');

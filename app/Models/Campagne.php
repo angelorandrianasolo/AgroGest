@@ -14,7 +14,7 @@ class Campagne extends Model
     use HasFactory;
 
     protected $fillable = [
-        'exploitation_id', 'parcelle_id', 'culture_id', 'nom', 'variete',
+        'exploitation_id', 'parcelle_id', 'culture_id', 'variete_id', 'nom', 'variete',
         'date_debut_prevue', 'date_fin_prevue', 'date_debut_reelle', 'date_fin_reelle',
         'superficie_cultivee', 'statut',
     ];
@@ -34,6 +34,13 @@ class Campagne extends Model
     public function exploitation(): BelongsTo { return $this->belongsTo(Exploitation::class); }
     public function parcelle(): BelongsTo { return $this->belongsTo(Parcelle::class); }
     public function culture(): BelongsTo { return $this->belongsTo(Culture::class); }
+    public function varieteRef(): BelongsTo { return $this->belongsTo(Variete::class, 'variete_id'); }
+    public function taches(): HasMany { return $this->hasMany(TacheCulturale::class); }
+    public function irrigations(): HasMany { return $this->hasMany(Irrigation::class); }
+    public function fertilisations(): HasMany { return $this->hasMany(Fertilisation::class); }
+    public function surveillancesSanitaires(): HasMany { return $this->hasMany(SurveillanceSanitaire::class); }
+    public function ventes(): HasMany { return $this->hasMany(Vente::class); }
+    public function lotsRecoltes(): HasMany { return $this->hasMany(LotRecolte::class); }
     public function activites(): HasMany { return $this->hasMany(Activite::class); }
     public function observations(): HasMany { return $this->hasMany(ObservationCampagne::class); }
     public function traitements(): HasMany { return $this->hasMany(Traitement::class); }

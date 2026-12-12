@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Controllers\Web;
+
+use App\Http\Controllers\Controller;
+use App\Models\Exploitation;
+use App\Models\Vente;
+use App\Models\UniteMesure;
+use App\Models\OperationFinanciere;
+use App\Services\AuditService;
+use App\Services\CacheService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class VenteController extends Controller
+{
+    public function index(Request $request, Exploitation $exploitation)
+    {
+        abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
+        $ventes = Vente::where('exploitation_id',$exploitation->id)->with(['campagne','recolte','client','auteur','unite'])->latest('date_vente')->paginate(20)->withQueryString();
+        $campagnes = $exploitation->campagnes()->orderBy('nom')->get();
+        $recoltes = $exploitation->recoltes()->where('statut_validation','validee')->with('campagne')->latest('date_recolte')->get();
+        $clients = $exploitation->clients()->where('actif',true)->orderBy('nom')->get();
+        $unites = UniteMesure::orderBy('nom')->get();
+        return view('ventes.index', compact('exploitation','ventes','campagnes','recoltes','clients','unites'));
+    }
+
+    public function store(Request $request, Exploitation $exploitation)
+    {
+        abort_unless($request->user()->estGestionnaire($exploitation->id),403);
+        $data = $this->validated($request);
+        $this->assertTenant($exploitation,$data);
+        $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
+        $data['montant_total'] = $data['montant_total'] ?? ((float)$data['quantite'] * (float)($data['prix_unitaire'] ?? 0));
+        if (empty($data['numero_document'])) $data['numero_document'] = $this->numero($exploitation, $data['type_document']);
+
+        $vente = DB::transaction(function () use ($data, $exploitation, $request) {
+            $vente = Vente::create($data);
+            AuditService::log('vente.creation',$vente,null,$vente->toArray(),$exploitation->id);
+            if ($request->boolean('enregistrer_recette') && in_array($vente->statut, ['confirmee','livree','payee'], true)) {
+                $op = OperationFinanciere::create([
+                    'exploitation_id' => $exploitation->id,
+                    'campagne_id' => $vente->campagne_id,
+                    'user_id' => $request->user()->id,
+                    'type' => 'recette',
+                    'categorie' => 'vente',
+                    'montant' => $vente->montant_total,
+                    'date_operation' => $vente->date_vente,
+                    'description' => 'Vente '.$vente->numero_document.' - '.$vente->produit.($vente->client?->nom ? ' ('.$vente->client->nom.')' : ''),
+                ]);
+                AuditService::log('finance.creation.depuis_vente',$op,null,$op->toArray(),$exploitation->id);
+            }
+            CacheService::forgetDashboard();
+            return $vente;
+        });
+
+        return back()->with('success','Vente enregistrée.');
+    }
+
+    public function update(Request $request, Exploitation $exploitation, Vente $vente)
+    {
+        abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($vente->exploitation_id===$exploitation->id,404);
+        $data=$this->validated($request); $this->assertTenant($exploitation,$data);
+        $data['montant_total'] = $data['montant_total'] ?? ((float)$data['quantite'] * (float)($data['prix_unitaire'] ?? 0));
+        $before=$vente->toArray(); $vente->update($data);
+        AuditService::log('vente.modification',$vente,$before,$vente->toArray(),$exploitation->id);
+        CacheService::forgetDashboard();
+        return back()->with('success','Vente mise à jour.');
+    }
+
+    public function destroy(Request $request, Exploitation $exploitation, Vente $vente)
+    {
+        abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($vente->exploitation_id===$exploitation->id,404);
+        $before=$vente->toArray(); $vente->delete();
+        AuditService::log('vente.suppression',$vente,$before,null,$exploitation->id);
+        CacheService::forgetDashboard();
+        return back()->with('success','Vente supprimée.');
+    }
+
+    private function validated(Request $request): array
+    {
+        return $request->validate([
+            'campagne_id'=>['nullable','integer','exists:campagnes,id'],
+            'recolte_id'=>['nullable','integer','exists:recoltes,id'],
+            'client_id'=>['nullable','integer','exists:clients,id'],
+            'numero_document'=>['nullable','string','max:60'],
+            'type_document'=>['required','in:vente,bon_livraison,facture'],
+            'date_vente'=>['required','date'],
+            'produit'=>['required','string','max:150'],
+            'quantite'=>['required','numeric','min:0.001'],
+            'unite_id'=>['nullable','integer','exists:unites_mesure,id'],
+            'prix_unitaire'=>['nullable','numeric','min:0'],
+            'montant_total'=>['nullable','numeric','min:0'],
+            'statut'=>['required','in:brouillon,confirmee,livree,payee,annulee'],
+            'mode_paiement'=>['nullable','string','max:40'],
+            'notes'=>['nullable','string'],
+            'enregistrer_recette'=>['nullable','boolean'],
+        ]);
+    }
+    private function assertTenant(Exploitation $exploitation, array $data): void
+    {
+        if(!empty($data['campagne_id'])) abort_unless($exploitation->campagnes()->where('id',$data['campagne_id'])->exists(),422);
+        if(!empty($data['recolte_id'])) abort_unless($exploitation->recoltes()->where('id',$data['recolte_id'])->exists(),422);
+        if(!empty($data['client_id'])) abort_unless($exploitation->clients()->where('id',$data['client_id'])->exists(),422);
+    }
+    private function numero(Exploitation $exploitation, string $type): string
+    {
+        $prefix = match($type){'bon_livraison'=>'BL','facture'=>'FAC',default=>'VTE'};
+        $count = Vente::where('exploitation_id',$exploitation->id)->where('type_document',$type)->count()+1;
+        return $prefix.'-'.now()->format('Ymd').'-'.str_pad((string)$count,4,'0',STR_PAD_LEFT);
+    }
+}
