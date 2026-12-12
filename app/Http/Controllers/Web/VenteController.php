@@ -17,19 +17,20 @@ class VenteController extends Controller
     public function index(Request $request, Exploitation $exploitation)
     {
         abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
-        $ventes = Vente::where('exploitation_id',$exploitation->id)->with(['campagne','recolte','client','auteur','unite'])->latest('date_vente')->paginate(20)->withQueryString();
+        $ventes = Vente::where('exploitation_id',$exploitation->id)->with(['campagne','recolte','lot','client','auteur','unite'])->latest('date_vente')->paginate(20)->withQueryString();
         $campagnes = $exploitation->campagnes()->orderBy('nom')->get();
         $recoltes = $exploitation->recoltes()->where('statut_validation','validee')->with('campagne')->latest('date_recolte')->get();
+        $lots = \App\Models\LotRecolte::where('exploitation_id',$exploitation->id)->where('statut','stocke')->with('recolte.campagne')->latest()->get();
         $clients = $exploitation->clients()->where('actif',true)->orderBy('nom')->get();
         $unites = UniteMesure::orderBy('nom')->get();
-        return view('ventes.index', compact('exploitation','ventes','campagnes','recoltes','clients','unites'));
+        return view('ventes.index', compact('exploitation','ventes','campagnes','recoltes','lots','clients','unites'));
     }
 
     public function store(Request $request, Exploitation $exploitation)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403);
         $data = $this->validated($request);
-        $this->assertTenant($exploitation,$data);
+        $data = $this->assertTenant($exploitation,$data);
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
         $data['montant_total'] = $data['montant_total'] ?? ((float)$data['quantite'] * (float)($data['prix_unitaire'] ?? 0));
         if (empty($data['numero_document'])) $data['numero_document'] = $this->numero($exploitation, $data['type_document']);
@@ -60,7 +61,7 @@ class VenteController extends Controller
     public function update(Request $request, Exploitation $exploitation, Vente $vente)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($vente->exploitation_id===$exploitation->id,404);
-        $data=$this->validated($request); $this->assertTenant($exploitation,$data);
+        $data=$this->validated($request); $data = $this->assertTenant($exploitation,$data);
         $data['montant_total'] = $data['montant_total'] ?? ((float)$data['quantite'] * (float)($data['prix_unitaire'] ?? 0));
         $before=$vente->toArray(); $vente->update($data);
         AuditService::log('vente.modification',$vente,$before,$vente->toArray(),$exploitation->id);
@@ -81,22 +82,22 @@ class VenteController extends Controller
     {
         abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
         abort_unless($vente->exploitation_id === $exploitation->id, 404);
-        $vente->load(['client','campagne.culture','recolte','unite','auteur','exploitation']);
+        $vente->load(['client','campagne.culture','recolte','lot','unite','auteur','exploitation']);
         return view('ventes.print', compact('exploitation','vente'));
     }
 
     public function exportCsv(Request $request, Exploitation $exploitation)
     {
         abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
-        $rows = Vente::where('exploitation_id',$exploitation->id)->with(['client','campagne','unite'])->orderByDesc('date_vente')->get();
+        $rows = Vente::where('exploitation_id',$exploitation->id)->with(['client','campagne','lot','unite'])->orderByDesc('date_vente')->get();
         $filename = 'ventes-exploitation-'.$exploitation->id.'.csv';
         $headers = ['Content-Type' => 'text/csv; charset=UTF-8','Content-Disposition' => "attachment; filename=\"$filename\""];
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['numero','type','date','client','campagne','produit','quantite','unite','prix_unitaire','montant_total','statut','mode_paiement']);
+            fputcsv($out, ['numero','type','date','client','campagne','lot','produit','quantite','unite','prix_unitaire','montant_total','statut','mode_paiement']);
             foreach ($rows as $v) {
-                fputcsv($out, [$v->numero_document,$v->type_document,optional($v->date_vente)->format('Y-m-d'),$v->client?->nom,$v->campagne?->nom,$v->produit,$v->quantite,$v->unite?->symbole,$v->prix_unitaire,$v->montant_total,$v->statut,$v->mode_paiement]);
+                fputcsv($out, [$v->numero_document,$v->type_document,optional($v->date_vente)->format('Y-m-d'),$v->client?->nom,$v->campagne?->nom,$v->lot?->code_lot,$v->produit,$v->quantite,$v->unite?->symbole,$v->prix_unitaire,$v->montant_total,$v->statut,$v->mode_paiement]);
             }
             fclose($out);
         }, $filename, $headers);
@@ -107,6 +108,7 @@ class VenteController extends Controller
         return $request->validate([
             'campagne_id'=>['nullable','integer','exists:campagnes,id'],
             'recolte_id'=>['nullable','integer','exists:recoltes,id'],
+            'lot_recolte_id'=>['nullable','integer','exists:lots_recoltes,id'],
             'client_id'=>['nullable','integer','exists:clients,id'],
             'numero_document'=>['nullable','string','max:60'],
             'type_document'=>['required','in:vente,bon_livraison,facture'],
@@ -122,11 +124,19 @@ class VenteController extends Controller
             'enregistrer_recette'=>['nullable','boolean'],
         ]);
     }
-    private function assertTenant(Exploitation $exploitation, array $data): void
+    private function assertTenant(Exploitation $exploitation, array $data): array
     {
         if(!empty($data['campagne_id'])) abort_unless($exploitation->campagnes()->where('id',$data['campagne_id'])->exists(),422);
         if(!empty($data['recolte_id'])) abort_unless($exploitation->recoltes()->where('id',$data['recolte_id'])->exists(),422);
+        if(!empty($data['lot_recolte_id'])) {
+            $lot = \App\Models\LotRecolte::where('id',$data['lot_recolte_id'])->where('exploitation_id',$exploitation->id)->first();
+            abort_unless($lot,422);
+            $data['recolte_id'] = $data['recolte_id'] ?? $lot->recolte_id;
+            $data['campagne_id'] = $data['campagne_id'] ?? $lot->campagne_id;
+            if (empty($data['produit']) || $data['produit'] === '') $data['produit'] = $lot->recolte?->campagne?->culture?->nom ?? $data['produit'];
+        }
         if(!empty($data['client_id'])) abort_unless($exploitation->clients()->where('id',$data['client_id'])->exists(),422);
+        return $data;
     }
     private function numero(Exploitation $exploitation, string $type): string
     {

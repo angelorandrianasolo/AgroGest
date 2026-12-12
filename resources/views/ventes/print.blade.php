@@ -26,6 +26,7 @@
       <div><strong>Date :</strong> {{ $vente->date_vente?->format('d/m/Y') }}</div>
       <div><strong>Statut :</strong> {{ $vente->statut }}</div>
       <div><strong>Campagne :</strong> {{ $vente->campagne?->nom ?: '—' }}</div>
+      <div><strong>Lot :</strong> {{ $vente->lot?->code_lot ?: '—' }}</div>
     </div>
   </div>
 
