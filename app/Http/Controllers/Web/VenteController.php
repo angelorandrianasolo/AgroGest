@@ -11,6 +11,7 @@ use App\Services\AuditService;
 use App\Services\CacheService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class VenteController extends Controller
 {
@@ -134,6 +135,13 @@ class VenteController extends Controller
             $data['recolte_id'] = $data['recolte_id'] ?? $lot->recolte_id;
             $data['campagne_id'] = $data['campagne_id'] ?? $lot->campagne_id;
             if (empty($data['produit']) || $data['produit'] === '') $data['produit'] = $lot->recolte?->campagne?->culture?->nom ?? $data['produit'];
+            $vendu = \App\Models\Vente::where('lot_recolte_id',$lot->id)->where('statut','!=','annulee')->sum('quantite');
+            $deja = (float) $vendu;
+            if (request()->route('vente')) $deja -= (float) request()->route('vente')->quantite; // update case
+            $restant = (float) $lot->quantite - $deja;
+            if ((float)($data['quantite'] ?? 0) > $restant + 0.0001) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['quantite' => 'Quantité supérieure au restant du lot (reste '.rtrim(rtrim(number_format(max($restant,0),3,'.',''),'0'),'.').').']);
+            }
         }
         if(!empty($data['client_id'])) abort_unless($exploitation->clients()->where('id',$data['client_id'])->exists(),422);
         return $data;
