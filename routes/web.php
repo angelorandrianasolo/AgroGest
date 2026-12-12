@@ -158,6 +158,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/exploitations/{exploitation}/fournisseurs/{fournisseur}/supprimer', [FournisseurController::class, 'destroy'])->name('fournisseurs.destroy');
 
     Route::get('/exploitations/{exploitation}/ventes', [VenteController::class, 'index'])->name('ventes.index');
+    Route::get('/exploitations/{exploitation}/ventes/export-csv', [VenteController::class, 'exportCsv'])->name('ventes.export');
+    Route::get('/exploitations/{exploitation}/ventes/{vente}/print', [VenteController::class, 'print'])->name('ventes.print');
     Route::post('/exploitations/{exploitation}/ventes', [VenteController::class, 'store'])->name('ventes.store');
     Route::post('/exploitations/{exploitation}/ventes/{vente}', [VenteController::class, 'update'])->name('ventes.update');
     Route::post('/exploitations/{exploitation}/ventes/{vente}/supprimer', [VenteController::class, 'destroy'])->name('ventes.destroy');

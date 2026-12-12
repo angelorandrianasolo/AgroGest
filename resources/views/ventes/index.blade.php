@@ -4,7 +4,9 @@
   <a class="back-link" href="{{ route('exploitations.show',$exploitation) }}">← Retour à l'exploitation</a>
   <div class="page-kicker">Commercial</div><h1>Ventes / bons de livraison — {{ $exploitation->nom }}</h1>
   <p class="muted">Enregistrez les ventes, bons de livraison et factures (quantité, prix unitaire, client, campagne/récolte).</p>
-</div></div>
+</div>
+<div style="display:flex;gap:8px;"><a class="btn secondary" href="{{ route('ventes.export',$exploitation) }}">Exporter CSV</a></div>
+</div>
 <div class="card reveal delay-1"><div class="card-header"><h3>Nouvelle vente / document</h3></div>
 <form method="POST" action="{{ route('ventes.store',$exploitation) }}">@csrf
 <div class="grid">
@@ -28,7 +30,7 @@
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>Document</th><th>Client</th><th>Produit</th><th>Qté</th><th>Montant</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
 @forelse($ventes as $v)
 <tr><td>{{ $v->date_vente?->format('d/m/Y') }}</td><td><strong>{{ $v->numero_document }}</strong><div class="muted">{{ str_replace('_',' ',$v->type_document) }}</div></td><td>{{ $v->client?->nom ?: '—' }}</td><td>{{ $v->produit }}<div class="muted">{{ $v->campagne?->nom }}</div></td><td>{{ rtrim(rtrim(number_format((float)$v->quantite,3,',',' '),'0'),',') }} {{ $v->unite?->symbole }}</td><td>{{ number_format((float)$v->montant_total,0,',',' ') }} Ar</td><td><span class="badge {{ in_array($v->statut,['payee','livree','confirmee'])?'validee':($v->statut==='annulee'?'annulee':'en_attente') }}">{{ $v->statut }}</span></td>
-<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('ventes.destroy',[$exploitation,$v]) }}" onsubmit="return confirm('Supprimer ?')">@csrf<button class="btn danger sm">Supprimer</button></form>@endif</td></tr>
+<td style="display:flex;gap:6px;flex-wrap:wrap;"><a class="btn secondary sm" href="{{ route('ventes.print',[$exploitation,$v]) }}" target="_blank">Imprimer/BL</a>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('ventes.destroy',[$exploitation,$v]) }}" onsubmit="return confirm('Supprimer ?')">@csrf<button class="btn danger sm">Supprimer</button></form>@endif</td></tr>
 @empty<tr><td colspan="8" class="table-empty">Aucune vente enregistrée.</td></tr>@endforelse
 </tbody></table></div><div style="margin-top:10px;">{{ $ventes->links() }}</div></div>
 @endsection

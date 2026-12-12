@@ -77,6 +77,31 @@ class VenteController extends Controller
         return back()->with('success','Vente supprimée.');
     }
 
+    public function print(Request $request, Exploitation $exploitation, Vente $vente)
+    {
+        abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
+        abort_unless($vente->exploitation_id === $exploitation->id, 404);
+        $vente->load(['client','campagne.culture','recolte','unite','auteur','exploitation']);
+        return view('ventes.print', compact('exploitation','vente'));
+    }
+
+    public function exportCsv(Request $request, Exploitation $exploitation)
+    {
+        abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
+        $rows = Vente::where('exploitation_id',$exploitation->id)->with(['client','campagne','unite'])->orderByDesc('date_vente')->get();
+        $filename = 'ventes-exploitation-'.$exploitation->id.'.csv';
+        $headers = ['Content-Type' => 'text/csv; charset=UTF-8','Content-Disposition' => "attachment; filename=\"$filename\""];
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['numero','type','date','client','campagne','produit','quantite','unite','prix_unitaire','montant_total','statut','mode_paiement']);
+            foreach ($rows as $v) {
+                fputcsv($out, [$v->numero_document,$v->type_document,optional($v->date_vente)->format('Y-m-d'),$v->client?->nom,$v->campagne?->nom,$v->produit,$v->quantite,$v->unite?->symbole,$v->prix_unitaire,$v->montant_total,$v->statut,$v->mode_paiement]);
+            }
+            fclose($out);
+        }, $filename, $headers);
+    }
+
     private function validated(Request $request): array
     {
         return $request->validate([
