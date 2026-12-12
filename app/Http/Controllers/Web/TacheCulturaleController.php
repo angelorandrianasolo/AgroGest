@@ -25,6 +25,20 @@ class TacheCulturaleController extends Controller
         return view('taches.index', compact('exploitation','taches','campagnes','parcelles','membres','rappels'));
     }
 
+    public function calendrier(Request $request, Exploitation $exploitation)
+    {
+        abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
+        $debut = now()->startOfDay();
+        $fin = now()->addDays(30)->endOfDay();
+        $items = TacheCulturale::where('exploitation_id',$exploitation->id)
+            ->whereBetween('date_prevue', [$debut->toDateString(), $fin->toDateString()])
+            ->whereIn('statut',['planifiee','en_cours'])
+            ->with(['campagne','parcelle','responsable'])
+            ->orderBy('date_prevue')->get();
+        $groupes = $items->groupBy(fn($t)=>$t->date_prevue?->format('Y-m-d'));
+        return view('taches.calendrier', compact('exploitation','groupes'));
+    }
+
     public function store(Request $request, Exploitation $exploitation)
     {
         $this->authorizeMember($request,$exploitation);

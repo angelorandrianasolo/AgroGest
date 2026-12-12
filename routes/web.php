@@ -123,6 +123,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/exploitations/{exploitation}/varietes/{variete}/supprimer', [VarieteController::class, 'destroy'])->name('varietes.destroy');
 
     Route::get('/exploitations/{exploitation}/taches', [TacheCulturaleController::class, 'index'])->name('taches.index');
+    Route::get('/exploitations/{exploitation}/taches/calendrier', [TacheCulturaleController::class, 'calendrier'])->name('taches.calendrier');
     Route::post('/exploitations/{exploitation}/taches', [TacheCulturaleController::class, 'store'])->name('taches.store');
     Route::post('/exploitations/{exploitation}/taches/{tache}', [TacheCulturaleController::class, 'update'])->name('taches.update');
     Route::post('/exploitations/{exploitation}/taches/{tache}/supprimer', [TacheCulturaleController::class, 'destroy'])->name('taches.destroy');
