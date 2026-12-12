@@ -72,17 +72,33 @@ class AssolementController extends Controller
         if (!empty($data['culture_precedente_id']) && (int)$data['culture_precedente_id'] === (int)$data['culture_suivante_id']) {
             throw ValidationException::withMessages(['culture_suivante_id'=>'Rotation déconseillée : la culture suivante est identique à la précédente sur la même parcelle.']);
         }
-        // règle simple: même culture sur même parcelle l'année précédente
-        if (!empty($data['annee'])) {
+
+        $annee = !empty($data['annee']) ? (int) $data['annee'] : null;
+
+        // Règle simple 1: même culture sur même parcelle l'année précédente (année explicite).
+        if ($annee) {
             $exists = Assolement::where('exploitation_id',$exploitation->id)
                 ->where('parcelle_id',$data['parcelle_id'])
                 ->where('culture_suivante_id',$data['culture_suivante_id'])
-                ->where('annee', ((int)$data['annee']) - 1)
+                ->where('annee', $annee - 1)
                 ->when($ignoreId, fn($q)=>$q->where('id','!=',$ignoreId))
                 ->exists();
             if ($exists) {
                 throw ValidationException::withMessages(['culture_suivante_id'=>'Rotation non conforme : cette culture a déjà été réalisée sur la même parcelle l\'année précédente.']);
             }
+        }
+
+        // Règle simple 2: dernier assolement connu de la parcelle (ordre année puis id) ne doit pas avoir la même culture.
+        $dernier = Assolement::where('exploitation_id',$exploitation->id)
+            ->where('parcelle_id',$data['parcelle_id'])
+            ->when($ignoreId, fn($q)=>$q->where('id','!=',$ignoreId))
+            ->when($annee, fn($q)=>$q->where(function($qq) use ($annee){ $qq->whereNull('annee')->orWhere('annee','<=',$annee); }))
+            ->orderByRaw('annee is null') // années connues d'abord
+            ->orderByDesc('annee')
+            ->orderByDesc('id')
+            ->first();
+        if ($dernier && (int)$dernier->culture_suivante_id === (int)$data['culture_suivante_id']) {
+            throw ValidationException::withMessages(['culture_suivante_id'=>'Rotation non conforme : la dernière culture enregistrée sur cette parcelle est identique.']);
         }
     }
 
