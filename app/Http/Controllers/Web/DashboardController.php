@@ -77,10 +77,8 @@ $tauxConformiteRotation = $totalRotationsVerifiees > 0
 // Nombre de cultures uniques en production (campagnes en cours sur les parcelles)
 $culturesUniquesEnCours = Campagne::whereIn('exploitation_id', $exploitationIds)
     ->where('statut', StatutCampagne::EnCours->value)
-    ->with('parcelle')
-    ->get()
-    -> pluck('parcelle.culture_id')
-    -> filter()
+    ->pluck('culture_id')
+    ->filter()
     ->unique()
     ->count();
 
@@ -136,6 +134,65 @@ $stats = [
             \Illuminate\Support\Facades\Cache::put($cacheKey, $recent, 60);
         }
 
-        return view('dashboard.index', array_merge(compact('stats', 'peutVoirFinances'), $recent));
+        // --- Analytics légers, compatibles SQLite/MySQL (agrégation PHP) ---
+        $debutFenetre = now()->subMonths(5)->startOfMonth();
+        $recoltesFenetre = Recolte::whereIn('exploitation_id', $exploitationIds)
+            ->where('statut', StatutRecolte::Validee->value)
+            ->whereDate('date_recolte', '>=', $debutFenetre->toDateString())
+            ->get(['date_recolte', 'quantite']);
+
+        $parMois = $recoltesFenetre->groupBy(fn ($r) => $r->date_recolte?->format('Y-m'))
+            ->map(fn ($g) => (float) $g->sum('quantite'));
+
+        $recoltesParMois = collect(range(5, 0))->map(function ($offset) use ($parMois) {
+            $mois = now()->subMonths($offset)->startOfMonth();
+
+            return [
+                'label' => mb_convert_case($mois->translatedFormat('M'), MB_CASE_TITLE, 'UTF-8'),
+                'valeur' => (float) ($parMois[$mois->format('Y-m')] ?? 0),
+            ];
+        })->values();
+
+        $topCultures = Campagne::whereIn('exploitation_id', $exploitationIds)
+            ->where('statut', StatutCampagne::EnCours->value)
+            ->with('culture')
+            ->get()
+            ->groupBy(fn ($c) => $c->culture?->nom ?? 'Non renseignée')
+            ->map(fn ($g, $nom) => ['nom' => $nom, 'total' => $g->count()])
+            ->sortByDesc('total')
+            ->take(5)
+            ->values();
+
+        $tachesUrgentes = \App\Models\TacheCulturale::whereIn('exploitation_id', $exploitationIds)
+            ->whereIn('statut', ['planifiee', 'en_cours'])
+            ->whereDate('date_prevue', '>=', now()->toDateString())
+            ->whereDate('date_prevue', '<=', now()->addDays(7)->toDateString())
+            ->with(['campagne', 'parcelle', 'responsable'])
+            ->orderBy('date_prevue')
+            ->limit(5)
+            ->get();
+
+        $stocksCritiquesListe = Stock::whereIn('exploitation_id', $exploitationIds)
+            ->whereNotNull('seuil_alerte')
+            ->whereColumn('quantite_disponible', '<=', 'seuil_alerte')
+            ->with(['intrant', 'exploitation'])
+            ->orderBy('quantite_disponible')
+            ->limit(5)
+            ->get();
+
+        $exploitationsResume = $exploitations->map(function ($exploitation) {
+            return [
+                'modele' => $exploitation,
+                'parcelles' => $exploitation->parcelles()->count(),
+                'campagnes' => $exploitation->campagnes()->where('statut', StatutCampagne::EnCours->value)->count(),
+                'recoltes' => $exploitation->recoltes()->count(),
+                'alertes' => $exploitation->stocks()->whereNotNull('seuil_alerte')->whereColumn('quantite_disponible', '<=', 'seuil_alerte')->count(),
+            ];
+        })->sortByDesc('campagnes')->values();
+
+        return view('dashboard.index', array_merge(
+            compact('stats', 'peutVoirFinances', 'recent', 'recoltesParMois', 'topCultures', 'tachesUrgentes', 'stocksCritiquesListe', 'exploitationsResume'),
+            $recent
+        ));
     }
 }
