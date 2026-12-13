@@ -102,10 +102,10 @@
                 <tbody>
                 @forelse($activitesRecentes ?? [] as $a)
                     <tr>
-                        <td>{{ $a->date_activite?->format('d/m/Y') }}</td>
-                        <td>{{ $a->type }}</td>
-                        <td>{{ $a->campagne?->nom }}</td>
-                        <td>{{ $a->user?->nom }}</td>
+                        <td>{{ $a['date'] }}</td>
+                        <td>{{ $a['type'] }}</td>
+                        <td>{{ $a['campagne'] }}</td>
+                        <td>{{ $a['user'] }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="4" class="table-empty">Aucune activité enregistrée pour le moment.</td></tr>
@@ -124,14 +124,14 @@
         </div>
         <div class="table-wrap">
             <table>
-                <thead><tr><th>Date</th><th>Campagne</th><th>Quantité</th><th>Statut</th></tr></thead>
+                <thead><tr><th>Date</th><th>Culture</th><th>Quantité</th><th>Statut</th></tr></thead>
                 <tbody>
                 @forelse($recoltesRecentes ?? [] as $r)
-                    @php $statut = $r->statut?->value ?? $r->statut; @endphp
+                    @php $statut = $r['statut'] ?? ''; @endphp
                     <tr>
-                        <td>{{ $r->date_recolte?->format('d/m/Y') }}</td>
-                        <td>{{ $r->campagne?->nom }}</td>
-                        <td>{{ rtrim(rtrim(number_format((float)$r->quantite, 2, ',', ' '), '0'), ',') }}</td>
+                        <td>{{ $r['date'] }}</td>
+                        <td>{{ $r['culture'] }}</td>
+                        <td>{{ rtrim(rtrim(number_format((float)$r['quantite'], 2, ',', ' '), '0'), ',') }}</td>
                         <td><span class="badge {{ $statut }}">{{ str_replace('_', ' ', $statut) }}</span></td>
                     </tr>
                 @empty

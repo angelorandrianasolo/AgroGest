@@ -118,6 +118,7 @@ $stats = [
                     'culture' => $r->campagne?->culture?->nom ?? '—',
                     'parcelle' => $r->campagne?->parcelle?->nom,
                     'statut' => $r->statut?->value ?? (string) $r->statut,
+                    'quantite' => $r->quantite,
                 ])->values()->all();
             return compact('activitesRecentes', 'recoltesRecentes');
         };
