@@ -28,6 +28,9 @@ RUN groupadd -g ${GID} laravel || true \
 COPY docker/php/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
+# Écoute explicite de PHP-FPM en IPv4 (évite les 502 "Connection refused" via nginx).
+COPY docker/php/zz-listen.conf /usr/local/etc/php-fpm.d/zz-listen.conf
+
 USER laravel
 
 EXPOSE 9000

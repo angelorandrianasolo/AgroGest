@@ -23,7 +23,10 @@ services:
       db:
         condition: service_healthy
     networks:
-      - agrogest
+      agrogest:
+        # IP fixe : nginx met en cache la résolution de "app" au démarrage.
+        # Sans IP fixe, recréer/redémarrer app change son IP et provoque des 502.
+        ipv4_address: 10.89.1.10
 
   web:
     image: nginx:1.27-alpine
