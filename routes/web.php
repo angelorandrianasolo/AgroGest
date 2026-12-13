@@ -34,6 +34,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
 
+Route::get('/inscription', [AuthController::class, 'showSignup'])->name('signup');
+Route::post('/inscription', [AuthController::class, 'storeSignup'])->name('signup.store');
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

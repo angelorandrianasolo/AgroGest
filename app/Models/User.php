@@ -22,12 +22,38 @@ class User extends Authenticatable
         'password',
         'is_platform_admin',
         'statut',
+        'photo_profil',
+        'telephone',
+        'adresse',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
     ];
+
+    protected $appends = [
+        'initiales',
+        'photo_url',
+    ];
+
+    public function getInitialesAttribute(): string
+    {
+        $parts = preg_split('/\s+/', trim((string) $this->nom)) ?: [];
+        $first = mb_substr($parts[0] ?? 'U', 0, 1);
+        $last = count($parts) > 1 ? mb_substr((string) end($parts), 0, 1) : '';
+
+        return mb_strtoupper($first.$last);
+    }
+
+    public function getPhotoUrlAttribute(): ?string
+    {
+        if (! $this->photo_profil || $this->photo_profil === 'default-avatar.png') {
+            return null;
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk('public')->url($this->photo_profil);
+    }
 
     protected function casts(): array
     {
