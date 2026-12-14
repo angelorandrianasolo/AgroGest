@@ -28,11 +28,12 @@
         </div>
     </form>
     @if($selected)
-    <form method="POST" action="{{ route('rapports.generer', $exploitation) }}" style="margin-top:10px;">
+    <form method="POST" action="{{ route('rapports.generer', $exploitation) }}" style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         @csrf
         <input type="hidden" name="campagne_id" value="{{ $selected->id }}">
         <button class="btn ghost" type="submit">Générer le résumé (queue)</button>
-        <span class="muted" style="font-size:.82rem; margin-left:8px;">Démontre le Job/Queue + journalisation.</span>
+        <span class="muted" style="font-size:.82rem;">Produit un CSV dans le stockage et envoie une notification quand c’est prêt.</span>
+    </form>
     @endif
 </div>
 

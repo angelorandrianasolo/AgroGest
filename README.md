@@ -37,20 +37,28 @@ docker compose exec app php artisan queue:work --verbose --tries=3 --timeout=90
 Mot de passe commun : `password`
 
 - `admin@agrogest.test` (admin plateforme)
-- `gestionnaire@agrogest.test` (gestionnaire — Ferme Maraichere Andoharanofotsy)
-- `agent@agrogest.test` (agent — Ferme Maraichere Andoharanofotsy)
+- `gestionnaire@agrogest.test` (gestionnaire — Domaine des Rizières Vertes / Pépinière d’Antsirabe)
+- `gestionnaire2@agrogest.test` (gestionnaire — Jardin de Soavina)
+- `agent1@agrogest.test` (agent terrain)
+- `agent2@agrogest.test` (agent terrain)
+- `agent3@agrogest.test` (agent terrain)
+
+Le seeder est **idempotent** (`firstOrCreate`/`updateOrCreate`) : il n’efface pas les données existantes.
 
 ## Tests
 
 ```bash
-docker compose exec app php artisan test
+docker compose exec -T app php artisan test
 ```
+
+Résultat actuel (local Docker) : **28 tests passés (84 assertions)**.
 
 Tests présents (exemples) :
 - contrôle DAR bloquant/autorisé (`tests/Feature/RecolteDarTest.php`)
 - mouvements de stock transactionnels + stock insuffisant (`tests/Feature/StockServiceTest.php`)
 - autorisation/isolation API tenant (`tests/Feature/ApiAuthorizationTest.php`)
 - règles membres/permissions/DAR manquant (`tests/Feature/AuthorizationRulesTest.php`)
+- campagnes, parcelles, assolements, API CRUD (`tests/Feature/*.php`)
 
 ## Règles métier implémentées
 - Multi-exploitations : isolation par `exploitation_id` + contrôles d’appartenance (middleware/policies/contrôleurs/services).
@@ -108,10 +116,10 @@ Authentification via Sanctum (token personnel). Endpoints protégés (`auth:sanc
 - Les traitements phytosanitaires sont volontairement **non modifiables** après création (traçabilité DAR/snapshot).
 - Le rapport de campagne calcule la marge à partir des opérations financières (les mouvements de stock n'ont pas de prix unitaire).
 - Cache dashboard léger (TTL 60s, invalidation versionnée sur mutations clés), pas de cache fin par agrégat.
-- Les tests automatisés couvrent les règles critiques principales (pas tous les scénarios E2E navigateur ni concurrence multi-process réelle).
+- Les tests automatisés couvrent les règles critiques principales (pas tous les scénarios E2E navigateur ni concurrence multi-process réelle). Les tests s’exécutent sur SQLite en mémoire (config `phpunit.xml` + `tests/bootstrap.php`) pour ne pas impacter la base MySQL de dev.
 - `audit_logs` est branché sur les actions métier sensibles (pas exhaustif sur chaque lecture/consultation).
 - Les captures du rapport doivent être ajoutées par l’étudiant avant export PDF final.
-- Données de démo à personnaliser (exigence du cahier : données propres à chaque étudiant).
+- Les données de démo sont fictives/nommées (Itasy, Analamanga, Vakinankaratra) ; l’étudiant doit personnaliser noms/adresses selon sa consigne avant rendu final.
 
 ## Notes
 - Ne pas versionner `.env` ni secrets.
