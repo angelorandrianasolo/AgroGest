@@ -20,7 +20,7 @@ class VenteController extends Controller
         abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
         $ventes = Vente::where('exploitation_id',$exploitation->id)->with(['campagne','recolte','lot','client','auteur','unite'])->latest('date_vente')->paginate(20)->withQueryString();
         $campagnes = $exploitation->campagnes()->orderBy('nom')->get();
-        $recoltes = $exploitation->recoltes()->where('statut_validation','validee')->with('campagne')->latest('date_recolte')->get();
+        $recoltes = $exploitation->recoltes()->where('statut','validee')->with('campagne')->latest('date_recolte')->get();
         $lots = \App\Models\LotRecolte::where('exploitation_id',$exploitation->id)->where('statut','stocke')->with('recolte.campagne')->latest()->get();
         $clients = $exploitation->clients()->where('actif',true)->orderBy('nom')->get();
         $unites = UniteMesure::orderBy('nom')->get();

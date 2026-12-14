@@ -16,7 +16,7 @@ class LotRecolteController extends Controller
     {
         abort_unless($request->user()->is_platform_admin || $request->user()->estMembreActif($exploitation->id), 403);
         $lots = LotRecolte::where('exploitation_id',$exploitation->id)->with(['recolte.campagne','campagne','unite'])->latest('created_at')->paginate(20)->withQueryString();
-        $recoltes = Recolte::where('exploitation_id',$exploitation->id)->where('statut_validation','validee')->with('campagne')->latest('date_recolte')->get();
+        $recoltes = Recolte::where('exploitation_id',$exploitation->id)->where('statut','validee')->with('campagne')->latest('date_recolte')->get();
         $unites = UniteMesure::orderBy('nom')->get();
         return view('lots.index', compact('exploitation','lots','recoltes','unites'));
     }
