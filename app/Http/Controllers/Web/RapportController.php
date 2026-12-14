@@ -53,9 +53,9 @@ class RapportController extends Controller
         $user = $request->user();
         abort_unless($user->is_platform_admin || $user->estGestionnaire($exploitation->id), 403);
         $campagne = Campagne::where('exploitation_id', $exploitation->id)->findOrFail($request->integer('campagne_id'));
-        GenererRapportCampagne::dispatch($campagne->id);
+        GenererRapportCampagne::dispatch($campagne->id, $user->id);
         AuditService::log('rapport.async_demande', $campagne, null, ['campagne_id'=>$campagne->id], $exploitation->id);
-        return back()->with('success', 'Génération asynchrone du rapport demandée (queue).');
+        return back()->with('success', 'Rapport mis en file d’attente. Vous recevrez une notification quand il sera prêt.');
     }
 
     public function export(Request $request, Exploitation $exploitation): StreamedResponse
