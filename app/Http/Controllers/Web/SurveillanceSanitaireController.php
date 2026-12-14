@@ -7,6 +7,7 @@ use App\Models\Exploitation;
 use App\Models\SurveillanceSanitaire;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SurveillanceSanitaireController extends Controller
 {
@@ -29,6 +30,9 @@ class SurveillanceSanitaireController extends Controller
         $data = $this->validated($request);
         $this->assertTenant($exploitation,$data);
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id; $data['seuil_depasse']=$request->boolean('seuil_depasse');
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/sanitaire", 'public');
+        }
         $s = SurveillanceSanitaire::create($data);
         AuditService::log('surveillance.creation',$s,null,$s->toArray(),$exploitation->id);
         return back()->with('success','Surveillance sanitaire enregistrée.');
@@ -38,6 +42,10 @@ class SurveillanceSanitaireController extends Controller
     {
         $this->authorizeMember($request,$exploitation); abort_unless($sanitaire->exploitation_id===$exploitation->id,404);
         $data=$this->validated($request); $this->assertTenant($exploitation,$data); $data['seuil_depasse']=$request->boolean('seuil_depasse');
+        if ($request->hasFile('photo')) {
+            if ($sanitaire->photo) Storage::disk('public')->delete($sanitaire->photo);
+            $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/sanitaire", 'public');
+        }
         $before=$sanitaire->toArray(); $sanitaire->update($data);
         AuditService::log('surveillance.modification',$sanitaire,$before,$sanitaire->toArray(),$exploitation->id);
         return back()->with('success','Surveillance mise à jour.');
@@ -63,6 +71,7 @@ class SurveillanceSanitaireController extends Controller
             'seuil_depasse'=>['nullable','boolean'],
             'stade_culture'=>['nullable','string','max:120'],
             'symptomes'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
             'protocole_recommande'=>['nullable','string'],
             'action_menee'=>['nullable','string'],
             'statut'=>['required','in:ouvert,sous_surveillance,resolu'],

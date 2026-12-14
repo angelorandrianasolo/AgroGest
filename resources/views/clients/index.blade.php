@@ -21,7 +21,7 @@
 <div class="table-wrap"><table><thead><tr><th>Nom</th><th>Type</th><th>Contact</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
 @forelse($clients as $c)
 <tr><td><strong>{{ $c->nom }}</strong><div class="muted">{{ $c->adresse }}</div></td><td>{{ $c->type }}</td><td>{{ $c->telephone ?: '—' }}<div class="muted">{{ $c->email }}</div></td><td><span class="badge {{ $c->actif?'validee':'annulee' }}">{{ $c->actif?'actif':'inactif' }}</span></td>
-<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('clients.destroy',[$exploitation,$c]) }}" onsubmit="return confirm('Supprimer ?')">@csrf<button class="btn danger sm">Supprimer</button></form>@endif</td></tr>
+<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('clients.destroy',[$exploitation,$c]) }}" data-confirm="Archiver ce client ? Il ne sera plus proposé dans les ventes." data-confirm-title="Archiver le client">@csrf<button class="btn danger sm">Archiver</button></form>@endif</td></tr>
 @empty<tr><td colspan="5" class="table-empty">Aucun client.</td></tr>@endforelse
 </tbody></table></div><div style="margin-top:10px;">{{ $clients->links() }}</div></div>
 @endsection

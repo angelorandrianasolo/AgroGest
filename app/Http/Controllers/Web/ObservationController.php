@@ -9,6 +9,7 @@ use App\Models\ObservationCampagne;
 use Illuminate\Http\Request;
 use App\Services\AuditService;
 use App\Services\CacheService;
+use Illuminate\Support\Facades\Storage;
 
 class ObservationController extends Controller
 {
@@ -40,11 +41,16 @@ class ObservationController extends Controller
             'date_observation' => ['required', 'date'],
             'gravite' => ['nullable', 'string', 'max:20'],
             'description' => ['required', 'string'],
+            'photo' => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         $campagne = Campagne::where('id', $data['campagne_id'])->where('exploitation_id', $exploitation->id)->firstOrFail();
         if ($user->roleDansExploitation($exploitation->id) === 'agent' && !$user->is_platform_admin) {
             abort_unless($user->peutSurCampagne($campagne->id, 'peut_enregistrer_activites'), 403, 'Affectation ou permission manquante sur cette campagne.');
         }
+        $photoPath = $request->hasFile('photo')
+            ? $request->file('photo')->store("exploitations/{$exploitation->id}/observations", 'public')
+            : null;
+
         $observation = ObservationCampagne::create([
             'exploitation_id' => $exploitation->id,
             'campagne_id' => $campagne->id,
@@ -52,6 +58,7 @@ class ObservationController extends Controller
             'date_observation' => $data['date_observation'],
             'gravite' => $data['gravite'] ?? null,
             'description' => $data['description'],
+            'photo' => $photoPath,
         ]);
         AuditService::log('observation.creation', $observation, null, $observation->toArray(), $exploitation->id);
         CacheService::forgetDashboard();
@@ -69,8 +76,15 @@ class ObservationController extends Controller
             'gravite' => ['nullable','string','max:20'],
             'description' => ['required','string'],
             'date_observation' => ['required','date'],
+            'photo' => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/observations", 'public');
+        }
         $before = $observation->toArray();
+        if ($request->hasFile('photo') && $observation->photo) {
+            Storage::disk('public')->delete($observation->photo);
+        }
         $observation->update($data);
         AuditService::log('observation.modification', $observation, $before, $observation->toArray(), $exploitation->id);
         CacheService::forgetDashboard();

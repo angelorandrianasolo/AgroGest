@@ -25,7 +25,7 @@
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>Campagne</th><th>Type</th><th>Produit</th><th>Dose</th><th>Coût</th><th>Actions</th></tr></thead><tbody>
 @forelse($fertilisations as $f)
 <tr><td>{{ $f->date_fertilisation?->format('d/m/Y') }}</td><td>{{ $f->campagne?->nom }}</td><td>{{ $f->type_fertilisation }}</td><td>{{ $f->produit ?: ($f->intrant?->nom ?? '—') }}</td><td>{{ $f->dose !== null ? rtrim(rtrim(number_format((float)$f->dose,3,',',' '),'0'),',').' '.($f->unite?->symbole ?? '') : '—' }}</td><td>{{ $f->cout !== null ? number_format((float)$f->cout,0,',',' ').' Ar' : '—' }}</td>
-<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('fertilisations.destroy',[$exploitation,$f]) }}" onsubmit="return confirm('Supprimer ?')">@csrf<button class="btn danger sm">Supprimer</button></form>@endif</td></tr>
+<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('fertilisations.destroy',[$exploitation,$f]) }}" data-confirm="Archiver cette fertilisation ?" data-confirm-title="Archiver la fertilisation">@csrf<button class="btn danger sm">Archiver</button></form>@endif</td></tr>
 @empty<tr><td colspan="7" class="table-empty">Aucune fertilisation enregistrée.</td></tr>@endforelse
 </tbody></table></div><div style="margin-top:10px;">{{ $fertilisations->links() }}</div></div>
 @endsection

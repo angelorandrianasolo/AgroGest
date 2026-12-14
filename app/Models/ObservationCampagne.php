@@ -14,7 +14,7 @@ class ObservationCampagne extends Model
     protected $table = 'observations_campagne';
 
     protected $fillable = [
-        'exploitation_id', 'campagne_id', 'user_id', 'description', 'gravite', 'date_observation',
+        'exploitation_id', 'campagne_id', 'user_id', 'description', 'photo', 'gravite', 'date_observation',
     ];
 
     protected function casts(): array

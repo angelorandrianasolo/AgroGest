@@ -59,7 +59,7 @@
             <div class="actions"><button class="btn sm" type="submit">Enregistrer</button></div>
           </form>
           @if(auth()->user()->estGestionnaire($exploitation->id))
-          <form method="POST" action="{{ route('taches.destroy',[$exploitation,$t]) }}" onsubmit="return confirm('Supprimer cette tâche ?')">@csrf<button class="btn danger sm" type="submit">Supprimer</button></form>
+          <form method="POST" action="{{ route('taches.destroy',[$exploitation,$t]) }}" data-confirm="Archiver cette tâche ?" data-confirm-title="Archiver la tâche">@csrf<button class="btn danger sm" type="submit">Archiver</button></form>
           @endif
         </details>
       </td>

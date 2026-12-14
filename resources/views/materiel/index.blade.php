@@ -23,7 +23,7 @@
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>Matériel</th><th>Campagne</th><th>Durée</th><th>Carburant</th><th>Coût</th><th>Actions</th></tr></thead><tbody>
 @forelse($usages as $u)
 <tr><td>{{ $u->date_utilisation?->format('d/m/Y') }}</td><td>{{ $u->materiel_nom }}</td><td>{{ $u->campagne?->nom ?: '—' }}</td><td>{{ $u->duree_heures !== null ? $u->duree_heures.' h' : '—' }}</td><td>{{ $u->carburant_quantite !== null ? rtrim(rtrim(number_format((float)$u->carburant_quantite,3,',',' '),'0'),',').' '.($u->carburantUnite?->symbole ?? '') : '—' }}</td><td>{{ $u->cout !== null ? number_format((float)$u->cout,0,',',' ').' Ar' : '—' }}</td>
-<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('materiel.destroy',[$exploitation,$u]) }}" onsubmit="return confirm('Supprimer ?')">@csrf<button class="btn danger sm">Supprimer</button></form>@endif</td></tr>
+<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('materiel.destroy',[$exploitation,$u]) }}" data-confirm="Archiver cet usage matériel ?" data-confirm-title="Archiver l’usage matériel">@csrf<button class="btn danger sm">Archiver</button></form>@endif</td></tr>
 @empty<tr><td colspan="7" class="table-empty">Aucun usage matériel enregistré.</td></tr>@endforelse
 </tbody></table></div><div style="margin-top:10px;">{{ $usages->links() }}</div></div>
 @endsection

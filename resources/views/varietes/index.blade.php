@@ -37,7 +37,7 @@
             <div class="form-row"><label><input type="checkbox" name="actif" value="1" @checked($v->actif)> Active</label></div>
             <div class="actions"><button class="btn sm" type="submit">Enregistrer</button></div>
           </form>
-          <form method="POST" action="{{ route('varietes.destroy',[$exploitation,$v]) }}" onsubmit="return confirm('Supprimer cette variété ?')">@csrf<button class="btn danger sm" type="submit">Supprimer</button></form>
+          <form method="POST" action="{{ route('varietes.destroy',[$exploitation,$v]) }}" data-confirm="Désactiver cette variété ? Elle restera dans l’historique." data-confirm-title="Désactiver la variété">@csrf<button class="btn danger sm" type="submit">Désactiver</button></form>
         </details>
         @else <span class="muted">—</span> @endif
       </td>

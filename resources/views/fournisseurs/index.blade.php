@@ -21,7 +21,7 @@
 <div class="table-wrap"><table><thead><tr><th>Nom</th><th>Type</th><th>Contact</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
 @forelse($fournisseurs as $f)
 <tr><td><strong>{{ $f->nom }}</strong><div class="muted">{{ $f->adresse }}</div></td><td>{{ $f->type ?: '—' }}</td><td>{{ $f->telephone ?: '—' }}<div class="muted">{{ $f->email }}</div></td><td><span class="badge {{ $f->actif?'validee':'annulee' }}">{{ $f->actif?'actif':'inactif' }}</span></td>
-<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('fournisseurs.destroy',[$exploitation,$f]) }}" onsubmit="return confirm('Supprimer ?')">@csrf<button class="btn danger sm">Supprimer</button></form>@endif</td></tr>
+<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('fournisseurs.destroy',[$exploitation,$f]) }}" data-confirm="Archiver ce fournisseur ?" data-confirm-title="Archiver le fournisseur">@csrf<button class="btn danger sm">Archiver</button></form>@endif</td></tr>
 @empty<tr><td colspan="5" class="table-empty">Aucun fournisseur.</td></tr>@endforelse
 </tbody></table></div><div style="margin-top:10px;">{{ $fournisseurs->links() }}</div></div>
 @endsection

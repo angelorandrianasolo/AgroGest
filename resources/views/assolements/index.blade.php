@@ -23,7 +23,7 @@
 <div class="table-wrap"><table><thead><tr><th>Parcelle</th><th>Année</th><th>Précédente</th><th>Suivante</th><th>Statut</th><th>Notes</th><th>Actions</th></tr></thead><tbody>
 @forelse($assolements as $a)
 <tr><td>{{ $a->parcelle?->nom }}</td><td>{{ $a->annee ?: '—' }}</td><td>{{ $a->culturePrecedente?->nom ?: '—' }}</td><td><strong>{{ $a->cultureSuivante?->nom }}</strong></td><td><span class="badge {{ $a->statut==='realise'?'validee':'en_attente' }}">{{ $a->statut }}</span></td><td>{{ \Illuminate\Support\Str::limit($a->notes,60) }}</td>
-<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('assolements.destroy',[$exploitation,$a]) }}" onsubmit="return confirm('Supprimer ?')">@csrf<button class="btn danger sm">Supprimer</button></form>@endif</td></tr>
+<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('assolements.destroy',[$exploitation,$a]) }}" data-confirm="Archiver cet assolement ?" data-confirm-title="Archiver l’assolement">@csrf<button class="btn danger sm">Archiver</button></form>@endif</td></tr>
 @empty<tr><td colspan="7" class="table-empty">Aucun assolement enregistré.</td></tr>@endforelse
 </tbody></table></div><div style="margin-top:10px;">{{ $assolements->links() }}</div></div>
 @endsection

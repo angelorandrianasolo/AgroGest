@@ -24,7 +24,7 @@
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>Campagne</th><th>Parcelle</th><th>Volume</th><th>Durée</th><th>Matériel</th><th>Coût</th><th>Actions</th></tr></thead><tbody>
 @forelse($irrigations as $i)
 <tr><td>{{ $i->date_irrigation?->format('d/m/Y') }}</td><td>{{ $i->campagne?->nom }}</td><td>{{ $i->parcelle?->nom ?: '—' }}</td><td>{{ $i->volume_eau !== null ? rtrim(rtrim(number_format((float)$i->volume_eau,3,',',' '),'0'),',').' '.($i->unite?->symbole ?? '') : '—' }}</td><td>{{ $i->duree_minutes ? $i->duree_minutes.' min' : '—' }}</td><td>{{ $i->materiel ?: $i->source_eau ?: '—' }}</td><td>{{ $i->cout !== null ? number_format((float)$i->cout,0,',',' ').' Ar' : '—' }}</td>
-<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('irrigations.destroy',[$exploitation,$i]) }}" onsubmit="return confirm('Supprimer ?')">@csrf<button class="btn danger sm">Supprimer</button></form>@endif</td></tr>
+<td>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('irrigations.destroy',[$exploitation,$i]) }}" data-confirm="Archiver cette irrigation ?" data-confirm-title="Archiver l’irrigation">@csrf<button class="btn danger sm">Archiver</button></form>@endif</td></tr>
 @empty<tr><td colspan="8" class="table-empty">Aucune irrigation enregistrée.</td></tr>@endforelse
 </tbody></table></div><div style="margin-top:10px;">{{ $irrigations->links() }}</div></div>
 @endsection
