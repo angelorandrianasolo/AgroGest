@@ -73,10 +73,12 @@ class VenteController extends Controller
     public function destroy(Request $request, Exploitation $exploitation, Vente $vente)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($vente->exploitation_id===$exploitation->id,404);
-        $before=$vente->toArray(); $vente->delete();
-        AuditService::log('vente.archivage',$vente,$before,null,$exploitation->id);
+        $before=$vente->toArray();
+        $vente->update(['statut' => 'annulee']);
+        $vente->delete();
+        AuditService::log('vente.archivage',$vente,$before,$vente->fresh()?->toArray(),$exploitation->id);
         CacheService::forgetDashboard();
-        return back()->with('success','Vente archivée.');
+        return back()->with('success','Vente archivée (marquée annulée).');
     }
 
     public function print(Request $request, Exploitation $exploitation, Vente $vente)
