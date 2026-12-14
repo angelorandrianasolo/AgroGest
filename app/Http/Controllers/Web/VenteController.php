@@ -76,8 +76,9 @@ class VenteController extends Controller
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($vente->exploitation_id===$exploitation->id,404);
         $before=$vente->toArray();
         $vente->update(['statut' => 'annulee']);
+        $after = $vente->toArray();
         $vente->delete();
-        AuditService::log('vente.archivage',$vente,$before,$vente->fresh()?->toArray(),$exploitation->id);
+        AuditService::log('vente.archivage',$vente,$before,$after,$exploitation->id);
         CacheService::forgetDashboard();
         return back()->with('success','Vente archivée (marquée annulée).');
     }
