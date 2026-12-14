@@ -383,6 +383,24 @@ class DatabaseSeeder extends Seeder
                     ['culture_precedente_id' => $prevCulture->id, 'statut' => $statutCampagne === 'terminee' ? 'realise' : 'planifie', 'notes' => 'Rotation planifiée pour limiter la pression parasitaire.']
                 );
             }
+
+            // Thème complémentaire relié : élevage (même exploitation, traçabilité/audit)
+            $troupeau = \App\Models\Troupeau::firstOrCreate(
+                ['exploitation_id' => $exploitation->id, 'nom' => ['Lot poules pondeuses', 'Lot chèvres laitières', 'Lot bovins engraissement'][$idx]],
+                ['espece' => ['volaille','caprin','bovin'][$idx], 'race' => ['Locale améliorée','Saanen','Zébu'][$idx], 'effectif' => [60, 12, 8][$idx], 'date_entree' => now()->subDays(45)->toDateString(), 'statut' => 'actif', 'notes' => 'Lot de démonstration']
+            );
+            \App\Models\SoinAnimal::firstOrCreate(
+                ['exploitation_id' => $exploitation->id, 'troupeau_id' => $troupeau->id, 'date_soin' => now()->subDays(7)->toDateString(), 'type_soin' => 'vaccination'],
+                ['user_id' => $manager->id, 'produit' => 'Vaccin polyvalent', 'veterinaire' => 'Dr Rabe', 'cout' => 25000, 'delai_retrait_jours' => 0, 'date_fin_retrait' => null, 'notes' => 'Vaccination annuelle']
+            );
+            \App\Models\AlimentationAnimal::firstOrCreate(
+                ['exploitation_id' => $exploitation->id, 'troupeau_id' => $troupeau->id, 'date_alimentation' => now()->subDays(1)->toDateString(), 'quantite' => 10 + $idx * 5],
+                ['user_id' => $agentA->id, 'unite_id' => $kg->id, 'cout' => 8000, 'notes' => 'Ration journalière']
+            );
+            \App\Models\ProductionAnimale::firstOrCreate(
+                ['exploitation_id' => $exploitation->id, 'troupeau_id' => $troupeau->id, 'date_production' => now()->subDays(1)->toDateString(), 'type_produit' => ['oeufs','lait','viande'][$idx]],
+                ['user_id' => $agentA->id, 'unite_id' => $idx === 0 ? $pc->id : $kg->id, 'quantite' => [30, 15, 50][$idx], 'prix_unitaire' => [500, 1500, 12000][$idx], 'montant_total' => [15000, 22500, 600000][$idx], 'notes' => 'Production de démonstration']
+            );
         }
     }
 }

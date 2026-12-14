@@ -59,4 +59,10 @@ Route::middleware(['auth:sanctum', 'exploitation.access'])->group(function () {
     Route::post('/exploitations/{exploitation}/varietes', [MaraichageController::class, 'storeVariete']);
     Route::get('/exploitations/{exploitation}/materiels', [MaraichageController::class, 'materiels']);
     Route::post('/exploitations/{exploitation}/materiels', [MaraichageController::class, 'storeMateriel']);
+
+    // Élevage (thème complémentaire)
+    Route::get('/exploitations/{exploitation}/troupeaux', [\App\Http\Controllers\Api\ElevageController::class, 'troupeaux']);
+    Route::post('/exploitations/{exploitation}/troupeaux', [\App\Http\Controllers\Api\ElevageController::class, 'storeTroupeau']);
+    Route::post('/exploitations/{exploitation}/soins-animaux', [\App\Http\Controllers\Api\ElevageController::class, 'storeSoin']);
+    Route::post('/exploitations/{exploitation}/productions-animales', [\App\Http\Controllers\Api\ElevageController::class, 'storeProduction']);
 });

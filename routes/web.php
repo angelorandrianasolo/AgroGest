@@ -178,6 +178,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/exploitations/{exploitation}/assolements/{assolement}', [AssolementController::class, 'update'])->name('assolements.update');
     Route::post('/exploitations/{exploitation}/assolements/{assolement}/supprimer', [AssolementController::class, 'destroy'])->name('assolements.destroy');
 
+    // Élevage (thème complémentaire : gestion animale)
+    Route::get('/exploitations/{exploitation}/elevage', [\App\Http\Controllers\Web\ElevageController::class, 'index'])->name('elevage.index');
+    Route::post('/exploitations/{exploitation}/elevage/troupeaux', [\App\Http\Controllers\Web\ElevageController::class, 'storeTroupeau'])->name('elevage.troupeaux.store');
+    Route::post('/exploitations/{exploitation}/elevage/troupeaux/{troupeau}', [\App\Http\Controllers\Web\ElevageController::class, 'updateTroupeau'])->name('elevage.troupeaux.update');
+    Route::post('/exploitations/{exploitation}/elevage/troupeaux/{troupeau}/supprimer', [\App\Http\Controllers\Web\ElevageController::class, 'destroyTroupeau'])->name('elevage.troupeaux.destroy');
+    Route::post('/exploitations/{exploitation}/elevage/soins', [\App\Http\Controllers\Web\ElevageController::class, 'storeSoin'])->name('elevage.soins.store');
+    Route::post('/exploitations/{exploitation}/elevage/alimentations', [\App\Http\Controllers\Web\ElevageController::class, 'storeAlimentation'])->name('elevage.alimentations.store');
+    Route::post('/exploitations/{exploitation}/elevage/productions', [\App\Http\Controllers\Web\ElevageController::class, 'storeProduction'])->name('elevage.productions.store');
+
     Route::post('/exploitations/{exploitation}/previsions', [PrevisionController::class, 'store'])->name('previsions.store');
 
     Route::get('/exploitations/{exploitation}/membres', [MembreController::class, 'index'])->name('membres.index');
