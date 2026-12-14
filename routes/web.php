@@ -187,6 +187,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/exploitations/{exploitation}/elevage/alimentations', [\App\Http\Controllers\Web\ElevageController::class, 'storeAlimentation'])->name('elevage.alimentations.store');
     Route::post('/exploitations/{exploitation}/elevage/productions', [\App\Http\Controllers\Web\ElevageController::class, 'storeProduction'])->name('elevage.productions.store');
 
+    // Compostage / recyclage (thème complémentaire)
+    Route::get('/exploitations/{exploitation}/composts', [\App\Http\Controllers\Web\CompostController::class, 'index'])->name('composts.index');
+    Route::post('/exploitations/{exploitation}/composts', [\App\Http\Controllers\Web\CompostController::class, 'store'])->name('composts.store');
+    Route::post('/exploitations/{exploitation}/composts/{compost}', [\App\Http\Controllers\Web\CompostController::class, 'update'])->name('composts.update');
+    Route::post('/exploitations/{exploitation}/composts/{compost}/supprimer', [\App\Http\Controllers\Web\CompostController::class, 'destroy'])->name('composts.destroy');
+    Route::post('/exploitations/{exploitation}/composts-suivis', [\App\Http\Controllers\Web\CompostController::class, 'storeSuivi'])->name('composts.suivis.store');
+
     Route::post('/exploitations/{exploitation}/previsions', [PrevisionController::class, 'store'])->name('previsions.store');
 
     Route::get('/exploitations/{exploitation}/membres', [MembreController::class, 'index'])->name('membres.index');
