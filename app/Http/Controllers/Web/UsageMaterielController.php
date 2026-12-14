@@ -44,8 +44,8 @@ class UsageMaterielController extends Controller
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($materiel->exploitation_id===$exploitation->id,404);
         $before=$materiel->toArray(); $materiel->delete();
-        AuditService::log('materiel_usage.suppression',$materiel,$before,null,$exploitation->id);
-        return back()->with('success','Usage matériel supprimé.');
+        AuditService::log('materiel_usage.archivage',$materiel,$before,null,$exploitation->id);
+        return back()->with('success','Usage matériel archivé.');
     }
 
     private function validated(Request $request): array

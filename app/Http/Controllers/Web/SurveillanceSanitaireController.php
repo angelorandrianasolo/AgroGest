@@ -47,8 +47,8 @@ class SurveillanceSanitaireController extends Controller
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($sanitaire->exploitation_id===$exploitation->id,404);
         $before=$sanitaire->toArray(); $sanitaire->delete();
-        AuditService::log('surveillance.suppression',$sanitaire,$before,null,$exploitation->id);
-        return back()->with('success','Surveillance supprimée.');
+        AuditService::log('surveillance.archivage',$sanitaire,$before,null,$exploitation->id);
+        return back()->with('success','Surveillance archivée.');
     }
 
     private function validated(Request $request): array

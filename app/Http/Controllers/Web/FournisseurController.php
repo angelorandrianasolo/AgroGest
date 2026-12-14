@@ -38,7 +38,10 @@ class FournisseurController extends Controller
     public function destroy(Request $request, Exploitation $exploitation, Fournisseur $fournisseur)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($fournisseur->exploitation_id===$exploitation->id,404);
-        $before=$fournisseur->toArray(); $fournisseur->delete(); AuditService::log('fournisseur.suppression',$fournisseur,$before,null,$exploitation->id);
-        return back()->with('success','Fournisseur supprimé.');
+        $before=$fournisseur->toArray();
+        $fournisseur->update(['actif' => false]);
+        $fournisseur->delete();
+        AuditService::log('fournisseur.archivage',$fournisseur,$before,$fournisseur->toArray(),$exploitation->id);
+        return back()->with('success','Fournisseur archivé.');
     }
 }

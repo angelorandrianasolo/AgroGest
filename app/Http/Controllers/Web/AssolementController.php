@@ -63,8 +63,8 @@ class AssolementController extends Controller
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($assolement->exploitation_id===$exploitation->id,404);
         $before=$assolement->toArray(); $assolement->delete();
-        AuditService::log('assolement.suppression',$assolement,$before,null,$exploitation->id);
-        return back()->with('success','Assolement supprimé.');
+        AuditService::log('assolement.archivage',$assolement,$before,null,$exploitation->id);
+        return back()->with('success','Assolement archivé.');
     }
 
     private function verifierRotation(Exploitation $exploitation, array $data, ?int $ignoreId = null): void

@@ -92,8 +92,8 @@ class TacheCulturaleController extends Controller
         abort_unless($request->user()->estGestionnaire($exploitation->id),403);
         abort_unless($tache->exploitation_id===$exploitation->id,404);
         $before=$tache->toArray(); $tache->delete();
-        AuditService::log('tache.suppression',$tache,$before,null,$exploitation->id);
-        return back()->with('success','Tâche supprimée.');
+        AuditService::log('tache.archivage',$tache,$before,null,$exploitation->id);
+        return back()->with('success','Tâche archivée.');
     }
 
     private function authorizeMember(Request $request, Exploitation $exploitation): void

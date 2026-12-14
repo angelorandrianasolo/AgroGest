@@ -70,8 +70,8 @@ class IrrigationController extends Controller
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($irrigation->exploitation_id===$exploitation->id,404);
         $before=$irrigation->toArray(); $irrigation->delete();
-        AuditService::log('irrigation.suppression',$irrigation,$before,null,$exploitation->id);
-        return back()->with('success','Irrigation supprimée.');
+        AuditService::log('irrigation.archivage',$irrigation,$before,null,$exploitation->id);
+        return back()->with('success','Irrigation archivée.');
     }
 
     private function authMember(Request $request, Exploitation $exploitation): void

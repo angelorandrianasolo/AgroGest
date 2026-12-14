@@ -60,9 +60,9 @@ class VarieteController extends Controller
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id), 403);
         abort_unless($variete->exploitation_id === $exploitation->id, 403);
-        $before=$variete->toArray();
-        $variete->delete();
-        AuditService::log('variete.suppression',$variete,$before,null,$exploitation->id);
-        return back()->with('success','Variété supprimée.');
+        $before = $variete->toArray();
+        $variete->update(['actif' => false]);
+        AuditService::log('variete.desactivation', $variete, $before, $variete->fresh()->toArray(), $exploitation->id);
+        return back()->with('success', 'Variété désactivée.');
     }
 }

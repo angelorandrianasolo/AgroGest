@@ -74,9 +74,9 @@ class VenteController extends Controller
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($vente->exploitation_id===$exploitation->id,404);
         $before=$vente->toArray(); $vente->delete();
-        AuditService::log('vente.suppression',$vente,$before,null,$exploitation->id);
+        AuditService::log('vente.archivage',$vente,$before,null,$exploitation->id);
         CacheService::forgetDashboard();
-        return back()->with('success','Vente supprimée.');
+        return back()->with('success','Vente archivée.');
     }
 
     public function print(Request $request, Exploitation $exploitation, Vente $vente)

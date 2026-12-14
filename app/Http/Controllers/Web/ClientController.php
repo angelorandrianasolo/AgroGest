@@ -38,7 +38,10 @@ class ClientController extends Controller
     public function destroy(Request $request, Exploitation $exploitation, Client $client)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($client->exploitation_id===$exploitation->id,404);
-        $before=$client->toArray(); $client->delete(); AuditService::log('client.suppression',$client,$before,null,$exploitation->id);
-        return back()->with('success','Client supprimé.');
+        $before=$client->toArray();
+        $client->update(['actif' => false]);
+        $client->delete();
+        AuditService::log('client.archivage',$client,$before,$client->toArray(),$exploitation->id);
+        return back()->with('success','Client archivé.');
     }
 }

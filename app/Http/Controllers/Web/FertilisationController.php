@@ -47,8 +47,8 @@ class FertilisationController extends Controller
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($fertilisation->exploitation_id===$exploitation->id,404);
         $before=$fertilisation->toArray(); $fertilisation->delete();
-        AuditService::log('fertilisation.suppression',$fertilisation,$before,null,$exploitation->id);
-        return back()->with('success','Fertilisation supprimée.');
+        AuditService::log('fertilisation.archivage',$fertilisation,$before,null,$exploitation->id);
+        return back()->with('success','Fertilisation archivée.');
     }
 
     private function validated(Request $request): array

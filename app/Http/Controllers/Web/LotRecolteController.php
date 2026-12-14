@@ -48,8 +48,8 @@ class LotRecolteController extends Controller
     public function destroy(Request $request, Exploitation $exploitation, LotRecolte $lot)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($lot->exploitation_id===$exploitation->id,404);
-        $before=$lot->toArray(); $lot->delete(); AuditService::log('lot_recolte.suppression',$lot,$before,null,$exploitation->id);
-        return back()->with('success','Lot supprimé.');
+        $before=$lot->toArray(); $lot->delete(); AuditService::log('lot_recolte.archivage',$lot,$before,null,$exploitation->id);
+        return back()->with('success','Lot archivé.');
     }
 
     public function print(Request $request, Exploitation $exploitation, LotRecolte $lot)
