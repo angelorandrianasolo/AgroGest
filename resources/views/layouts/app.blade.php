@@ -1130,6 +1130,12 @@
     </div>
 </dialog>
 
+  <dialog id="imgLightbox" style="border:none;border-radius:16px;padding:10px;max-width:min(980px,96vw);background:#fff;box-shadow:var(--shadow-lg);">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><button class="icon-btn" type="button" id="imgLightboxClose" aria-label="Fermer">✕</button></div>
+    <img id="imgLightboxImg" src="" alt="Aperçu" style="width:100%;max-height:78vh;object-fit:contain;border-radius:14px;background:#0c1512;display:block;"/>
+    <p id="imgLightboxCap" class="muted" style="margin:10px 4px 2px;"></p>
+  </dialog>
+
 <script>
 (function(){
     const root = document.documentElement;
@@ -1234,6 +1240,37 @@
     });
 
     /* ---------- Confirm dialog ---------- */
+
+    // Image lightbox (photos preuves/terrain)
+    (function(){
+      const dlg = document.getElementById('imgLightbox');
+      const img = document.getElementById('imgLightboxImg');
+      const cap = document.getElementById('imgLightboxCap');
+      const close = document.getElementById('imgLightboxClose');
+      if(!dlg) return;
+      document.addEventListener('click', function(e){
+        const t = e.target.closest('[data-lightbox]');
+        if (t) {
+          e.preventDefault();
+          const src = t.getAttribute('data-lightbox') || t.getAttribute('href') || t.getAttribute('src');
+          if(!src) return;
+          img.src = src; cap.textContent = t.getAttribute('data-caption') || t.getAttribute('alt') || '';
+          if (dlg.showModal) dlg.showModal(); else window.open(src,'_blank');
+        }
+      });
+      close?.addEventListener('click', ()=>dlg.close());
+      dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
+    })();
+    // Image preview on file inputs
+    document.addEventListener('change', function(e){
+      const input = e.target;
+      if (!(input instanceof HTMLInputElement) || input.type !== 'file' || !input.matches('[data-preview]')) return;
+      const img = input.parentElement?.querySelector('[data-preview-img]');
+      const file = input.files && input.files[0];
+      if (!img) return;
+      if (!file) { img.style.display='none'; img.removeAttribute('src'); return; }
+      img.src = URL.createObjectURL(file); img.style.display='block';
+    });
     const confirmDialog = document.getElementById('confirmDialog');
     let pendingForm = null;
     document.addEventListener('submit', function(e){

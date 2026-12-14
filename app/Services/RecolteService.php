@@ -30,6 +30,7 @@ class RecolteService
                 'quantite' => $data['quantite'],
                 'date_recolte' => $data['date_recolte'],
                 'statut' => StatutRecolte::EnAttente->value,
+                'photo' => $data['photo'] ?? null,
             ]);
 
             $this->historiser($recolte, $user, 'declaration', null, $recolte->toArray(), null);

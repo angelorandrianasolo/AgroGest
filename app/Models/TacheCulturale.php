@@ -11,7 +11,7 @@ class TacheCulturale extends Model
 {
     use HasFactory, SoftDeletes;
     protected $table = 'taches_culturales';
-    protected $fillable = ['exploitation_id','campagne_id','parcelle_id','responsable_id','cree_par','titre','type','date_prevue','date_realisation','statut','priorite','rappel_le','notes'];
+    protected $fillable = ['exploitation_id','campagne_id','parcelle_id','responsable_id','cree_par','titre','type','date_prevue','date_realisation','statut','priorite','rappel_le','notes', 'photo',];
     protected function casts(): array { return ['date_prevue'=>'date','date_realisation'=>'date','rappel_le'=>'date']; }
     public function exploitation(): BelongsTo { return $this->belongsTo(Exploitation::class); }
     public function campagne(): BelongsTo { return $this->belongsTo(Campagne::class); }

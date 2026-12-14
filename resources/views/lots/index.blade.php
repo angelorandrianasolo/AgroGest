@@ -6,7 +6,7 @@
   <p class="muted">Créez des lots de récolte pour la traçabilité (tri, calibre, qualité, écarts/pertes).</p>
 </div></div>
 <div class="card reveal delay-1"><div class="card-header"><h3>Nouveau lot</h3></div>
-<form method="POST" action="{{ route('lots.store',$exploitation) }}">@csrf
+<form enctype="multipart/form-data" method="POST" action="{{ route('lots.store',$exploitation) }}">@csrf
 <div class="grid">
   <div class="form-row"><label>Récolte validée</label><select name="recolte_id" required>@foreach($recoltes as $r)<option value="{{$r->id}}">#{{$r->id}} — {{ $r->campagne?->nom }} ({{ $r->date_recolte?->format('d/m/Y') }})</option>@endforeach</select></div>
   <div class="form-row"><label>Code lot (auto si vide)</label><input name="code_lot"></div>
@@ -22,7 +22,7 @@
 <div class="form-row"><label>Notes</label><textarea name="notes" rows="2"></textarea></div>
 <div class="actions"><button class="btn">Créer le lot</button></div></form></div>
 <div class="card reveal delay-2" style="margin-top:14px;"><div class="card-header"><h3>Lots</h3></div>
-<div class="table-wrap"><table><thead><tr><th>Code lot</th><th>Récolte/Campagne</th><th>Quantité</th><th>Calibre/Qualité</th><th>Écart</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Photo</th><th>Code lot</th><th>Récolte/Campagne</th><th>Quantité</th><th>Calibre/Qualité</th><th>Écart</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
 @forelse($lots as $l)
 <tr><td><strong>{{ $l->code_lot }}</strong><div class="muted">{{ $l->date_conditionnement?->format('d/m/Y') }}</div></td><td>#{{ $l->recolte_id }} {{ $l->campagne?->nom }}</td><td>{{ rtrim(rtrim(number_format((float)$l->quantite,3,',',' '),'0'),',') }} {{ $l->unite?->symbole }}</td><td>{{ $l->calibre ?: '—' }} <div class="muted">{{ $l->qualite }}</div></td><td>{{ (float)$l->quantite_ecartee > 0 ? rtrim(rtrim(number_format((float)$l->quantite_ecartee,3,',',' '),'0'),',').' ('.$l->motif_ecart.')' : '—' }}</td><td><span class="badge {{ $l->statut==='stocke'?'en_attente':($l->statut==='vendu'?'validee':'annulee') }}">{{ $l->statut }}</span></td>
 <td style="display:flex;gap:6px;flex-wrap:wrap;"><a class="btn secondary sm" href="{{ route('lots.print',[$exploitation,$l]) }}" target="_blank">Étiquette</a>@if(auth()->user()->estGestionnaire($exploitation->id))<form method="POST" action="{{ route('lots.destroy',[$exploitation,$l]) }}" data-confirm="Archiver ce lot de récolte ? L’historique sera conservé." data-confirm-title="Archiver le lot">@csrf<button class="btn danger sm">Archiver</button></form>@endif</td></tr>

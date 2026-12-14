@@ -11,13 +11,14 @@
 
 <div class="card reveal delay-1">
     <div class="card-header"><div><h3>Déclarer une récolte</h3><p class="card-sub">Le délai avant récolte (DAR) des traitements phytosanitaires est contrôlé automatiquement. Une récolte non conforme est refusée.</p></div></div>
-    <form method="POST" action="{{ route('recoltes.store', $exploitation) }}">
+    <form method="POST" action="{{ route('recoltes.store', $exploitation) }}" enctype="multipart/form-data">
         @csrf
         <div class="grid">
             <div class="form-row"><label>Campagne</label><select name="campagne_id" required>@foreach($campagnes as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select></div>
             <div class="form-row"><label>Quantité</label><input type="number" step="0.001" min="0.001" name="quantite" required></div>
             <div class="form-row"><label>Unité</label><select name="unite_id" required>@foreach($unites as $u)<option value="{{ $u->id }}">{{ $u->nom }} ({{ $u->symbole }})</option>@endforeach</select></div>
             <div class="form-row"><label>Date de récolte</label><input type="date" name="date_recolte" value="{{ old('date_recolte', date('Y-m-d')) }}" required></div>
+            <div class="form-row" style="grid-column:1/-1"><label>Photo du produit récolté (optionnelle)</label><input type="file" name="photo" accept="image/*" data-preview><p class="muted" style="font-size:.8rem;margin-top:6px;">Ajoutez une photo du lot/produit pour la traçabilité visuelle.</p><img data-preview-img style="display:none;margin-top:8px;max-height:160px;border-radius:12px;border:1px solid var(--line);"/></div>
         </div>
         <div class="form-actions"><button class="btn" type="submit">Déclarer la récolte</button></div>
     </form>
@@ -35,11 +36,12 @@
         <div class="form-actions"><button class="btn sm" type="submit">Filtrer</button><a class="btn secondary sm" href="{{ route('recoltes.index', $exploitation) }}">Réinitialiser</a></div>
     </form>
     <div class="table-wrap"><table>
-        <thead><tr><th>Date</th><th>Campagne</th><th>Quantité</th><th>Statut</th><th>Auteur</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Photo</th><th>Date</th><th>Campagne</th><th>Quantité</th><th>Statut</th><th>Auteur</th><th>Actions</th></tr></thead>
         <tbody>
         @forelse($recoltes as $r)
             @php $statut = $r->statut?->value ?? $r->statut; @endphp
             <tr>
+                <td>@if($r->photo)<img class="photo-thumb" src="{{ asset('storage/'.$r->photo) }}" alt="Photo récolte" data-lightbox="{{ asset('storage/'.$r->photo) }}" data-caption="Récolte {{ $r->campagne?->nom }} — {{ $r->date_recolte?->format('d/m/Y') }}">@else<span class="photo-empty">—</span>@endif</td>
                 <td>{{ $r->date_recolte?->format('d/m/Y') }}</td>
                 <td>{{ $r->campagne?->nom }}</td>
                 <td><strong>{{ rtrim(rtrim(number_format((float)$r->quantite, 3, ',', ' '), '0'), ',') }}</strong> {{ $r->unite?->symbole }}</td>
@@ -101,7 +103,7 @@
                 </td>
             </tr>
         @empty
-            <tr><td colspan="6" class="table-empty">Aucune récolte déclarée.</td></tr>
+            <tr><td colspan="7" class="table-empty">Aucune récolte déclarée.</td></tr>
         @endforelse
         </tbody>
     </table></div>

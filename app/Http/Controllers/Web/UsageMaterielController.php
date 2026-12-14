@@ -8,6 +8,7 @@ use App\Models\UsageMateriel;
 use App\Models\UniteMesure;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class UsageMaterielController extends Controller
 {
@@ -25,6 +26,7 @@ class UsageMaterielController extends Controller
     {
         $this->authMember($request,$exploitation);
         $data=$this->validated($request); $this->assertTenant($exploitation,$data);
+        if ($request->hasFile('photo')) $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/materiel", 'public');
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
         $m=UsageMateriel::create($data);
         AuditService::log('materiel_usage.creation',$m,null,$m->toArray(),$exploitation->id);
@@ -35,6 +37,7 @@ class UsageMaterielController extends Controller
     {
         $this->authMember($request,$exploitation); abort_unless($materiel->exploitation_id===$exploitation->id,404);
         $data=$this->validated($request); $this->assertTenant($exploitation,$data);
+        if ($request->hasFile('photo')) { if ($materiel->photo) Storage::disk('public')->delete($materiel->photo); $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/materiel", 'public'); }
         $before=$materiel->toArray(); $materiel->update($data);
         AuditService::log('materiel_usage.modification',$materiel,$before,$materiel->toArray(),$exploitation->id);
         return back()->with('success','Usage matériel mis à jour.');
@@ -60,6 +63,7 @@ class UsageMaterielController extends Controller
             'carburant_unite_id'=>['nullable','integer','exists:unites_mesure,id'],
             'cout'=>['nullable','numeric','min:0'],
             'remarque'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
     }
     private function authMember(Request $request, Exploitation $exploitation): void { $u=$request->user(); abort_unless($u->estGestionnaire($exploitation->id) || ($u->roleDansExploitation($exploitation->id)==='agent' && $u->peut('peut_enregistrer_activites',$exploitation->id)),403); }

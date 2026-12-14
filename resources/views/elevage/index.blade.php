@@ -2,7 +2,7 @@
 @section('content')
 <div class="page-head reveal"><div>
   <a class="back-link" href="{{ route('exploitations.show',$exploitation) }}">← Retour à l'exploitation</a>
-  <div class="page-kicker">Thème complémentaire</div>
+  <div class="page-kicker">Module</div>
   <h1>Élevage — {{ $exploitation->nom }}</h1>
   <p class="muted">Suivi des troupeaux/lots animaux, soins sanitaires, alimentation et productions (lait/œufs/viande). Relié à l’exploitation et à la traçabilité.</p>
 </div></div>
@@ -17,7 +17,7 @@
 <div class="grid-2 reveal delay-2">
   <div class="card">
     <div class="card-header"><div><h3>Nouveau troupeau / lot</h3><p class="card-sub">Ex. vaches laitières, poules pondeuses, chèvres.</p></div></div>
-    <form method="POST" action="{{ route('elevage.troupeaux.store',$exploitation) }}" enctype="multipart/form-data">@csrf
+    <form enctype="multipart/form-data" method="POST" action="{{ route('elevage.troupeaux.store',$exploitation) }}" enctype="multipart/form-data">@csrf
       <div class="grid">
         <div class="form-row"><label>Nom du lot</label><input name="nom" required placeholder="Ex. Lot poules pondeuses A"></div>
         <div class="form-row"><label>Espèce</label><select name="espece">@foreach(['bovin','ovin','caprin','volaille','porcin','autre'] as $e)<option value="{{$e}}">{{$e}}</option>@endforeach</select></div>
@@ -34,7 +34,7 @@
 
   <div class="card">
     <div class="card-header"><div><h3>Enregistrer un soin / santé</h3><p class="card-sub">Vaccination, traitement, vermifuge, suivi vétérinaire.</p></div></div>
-    <form method="POST" action="{{ route('elevage.soins.store',$exploitation) }}" enctype="multipart/form-data">@csrf
+    <form enctype="multipart/form-data" method="POST" action="{{ route('elevage.soins.store',$exploitation) }}" enctype="multipart/form-data">@csrf
       <div class="grid">
         <div class="form-row"><label>Troupeau</label><select name="troupeau_id" required>@foreach($troupeaux as $t)<option value="{{$t->id}}">{{$t->nom}} ({{$t->espece}})</option>@endforeach</select></div>
         <div class="form-row"><label>Type de soin</label><select name="type_soin">@foreach(['vaccination','traitement','deparasitage','controle','autre'] as $s)<option value="{{$s}}">{{$s}}</option>@endforeach</select></div>
@@ -54,7 +54,7 @@
 <div class="grid-2 reveal delay-3" style="margin-top:14px;">
   <div class="card">
     <div class="card-header"><div><h3>Alimentation</h3></div></div>
-    <form method="POST" action="{{ route('elevage.alimentations.store',$exploitation) }}">@csrf
+    <form enctype="multipart/form-data" method="POST" action="{{ route('elevage.alimentations.store',$exploitation) }}">@csrf
       <div class="grid">
         <div class="form-row"><label>Troupeau</label><select name="troupeau_id" required>@foreach($troupeaux as $t)<option value="{{$t->id}}">{{$t->nom}}</option>@endforeach</select></div>
         <div class="form-row"><label>Date</label><input type="date" name="date_alimentation" value="{{ date('Y-m-d') }}" required></div>
@@ -68,7 +68,7 @@
   </div>
   <div class="card">
     <div class="card-header"><div><h3>Production animale</h3><p class="card-sub">Lait, œufs, viande, miel...</p></div></div>
-    <form method="POST" action="{{ route('elevage.productions.store',$exploitation) }}">@csrf
+    <form enctype="multipart/form-data" method="POST" action="{{ route('elevage.productions.store',$exploitation) }}">@csrf
       <div class="grid">
         <div class="form-row"><label>Troupeau</label><select name="troupeau_id" required>@foreach($troupeaux as $t)<option value="{{$t->id}}">{{$t->nom}}</option>@endforeach</select></div>
         <div class="form-row"><label>Produit</label><select name="type_produit">@foreach(['lait','oeufs','viande','miel','autre'] as $p)<option value="{{$p}}">{{$p}}</option>@endforeach</select></div>
@@ -115,7 +115,7 @@
   <div class="card"><div class="card-header"><h3>Derniers soins</h3></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Troupeau</th><th>Soin</th><th>Retrait</th></tr></thead><tbody>
     @forelse($soins as $s)<tr><td>{{ $s->date_soin?->format('d/m/Y') }}</td><td>{{ $s->troupeau?->nom }}</td><td>{{ $s->type_soin }}<div class="muted">{{ $s->produit }}</div></td><td>@if($s->date_fin_retrait)<span class="badge {{ $s->date_fin_retrait->isFuture() ? 'annulee':'validee' }}">jusqu'au {{ $s->date_fin_retrait->format('d/m/Y') }}</span>@else<span class="muted">—</span>@endif</td></tr>@empty<tr><td colspan="4" class="table-empty">Aucun soin.</td></tr>@endforelse
   </tbody></table></div></div>
-  <div class="card"><div class="card-header"><h3>Dernières productions</h3></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Troupeau</th><th>Produit</th><th>Quantité</th></tr></thead><tbody>
+  <div class="card"><div class="card-header"><h3>Dernières productions</h3></div><div class="table-wrap"><table><thead><tr><th>Photo</th><th>Date</th><th>Troupeau</th><th>Produit</th><th>Quantité</th></tr></thead><tbody>
     @forelse($productions as $p)<tr><td>{{ $p->date_production?->format('d/m/Y') }}</td><td>{{ $p->troupeau?->nom }}</td><td>{{ $p->type_produit }}</td><td>{{ rtrim(rtrim(number_format((float)$p->quantite,3,',',' '),'0'),',') }} {{ $p->unite?->symbole }}</td></tr>@empty<tr><td colspan="4" class="table-empty">Aucune production.</td></tr>@endforelse
   </tbody></table></div></div>
 </div>

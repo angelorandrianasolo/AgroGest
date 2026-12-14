@@ -6,7 +6,7 @@
   <p class="muted">Suivez les apports (sol, foliaire, fertigation, amendement), doses et coûts.</p>
 </div></div>
 <div class="card reveal delay-1"><div class="card-header"><h3>Nouvelle fertilisation</h3></div>
-<form method="POST" action="{{ route('fertilisations.store',$exploitation) }}">@csrf
+<form method="POST" action="{{ route('fertilisations.store',$exploitation) }}" enctype="multipart/form-data">@csrf
 <div class="grid">
   <div class="form-row"><label>Campagne</label><select name="campagne_id" required>@foreach($campagnes as $c)<option value="{{$c->id}}">{{$c->nom}}</option>@endforeach</select></div>
   <div class="form-row"><label>Parcelle</label><select name="parcelle_id"><option value="">—</option>@foreach($parcelles as $p)<option value="{{$p->id}}">{{$p->nom}}</option>@endforeach</select></div>
@@ -20,7 +20,7 @@
   <div class="form-row"><label>Coût (Ar)</label><input type="number" step="0.01" min="0" name="cout"></div>
 </div>
 <div class="form-row"><label>Remarque</label><textarea name="remarque" rows="2"></textarea></div>
-<div class="actions"><button class="btn">Enregistrer</button></div></form></div>
+<div class="form-row"><label>Photo (optionnelle)</label><input type="file" name="photo" accept="image/*" data-preview><img data-preview-img style="display:none;margin-top:8px;max-height:140px;border-radius:12px;border:1px solid var(--line);"/></div><div class="actions"><button class="btn">Enregistrer</button></div></form></div>
 <div class="card reveal delay-2" style="margin-top:14px;"><div class="card-header"><h3>Historique fertilisation</h3></div>
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>Campagne</th><th>Type</th><th>Produit</th><th>Dose</th><th>Coût</th><th>Actions</th></tr></thead><tbody>
 @forelse($fertilisations as $f)

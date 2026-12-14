@@ -25,6 +25,7 @@ class StoreLotRecolteRequest extends FormRequest
             'quantite_ecartee' => ['nullable', 'numeric', 'min:0'],
             'motif_ecart' => ['nullable', 'string', 'max:150'],
             'statut' => ['required', 'in:stocke,expedie,vendu,rejete'],
+            'photo' => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ];
     }

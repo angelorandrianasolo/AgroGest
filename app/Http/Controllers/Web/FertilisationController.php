@@ -9,6 +9,7 @@ use App\Models\UniteMesure;
 use App\Models\Intrant;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class FertilisationController extends Controller
 {
@@ -28,6 +29,7 @@ class FertilisationController extends Controller
         $this->authMember($request,$exploitation);
         $data = $this->validated($request);
         $this->assertTenant($exploitation,$data);
+        if ($request->hasFile('photo')) $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/fertilisations", 'public');
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
         $f=Fertilisation::create($data);
         AuditService::log('fertilisation.creation',$f,null,$f->toArray(),$exploitation->id);
@@ -38,6 +40,7 @@ class FertilisationController extends Controller
     {
         $this->authMember($request,$exploitation); abort_unless($fertilisation->exploitation_id===$exploitation->id,404);
         $data=$this->validated($request); $this->assertTenant($exploitation,$data);
+        if ($request->hasFile('photo')) { if ($fertilisation->photo) Storage::disk('public')->delete($fertilisation->photo); $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/fertilisations", 'public'); }
         $before=$fertilisation->toArray(); $fertilisation->update($data);
         AuditService::log('fertilisation.modification',$fertilisation,$before,$fertilisation->toArray(),$exploitation->id);
         return back()->with('success','Fertilisation mise à jour.');
@@ -65,6 +68,7 @@ class FertilisationController extends Controller
             'methode'=>['nullable','string','max:120'],
             'cout'=>['nullable','numeric','min:0'],
             'remarque'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
     }
     private function authMember(Request $request, Exploitation $exploitation): void

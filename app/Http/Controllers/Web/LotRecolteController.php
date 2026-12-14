@@ -10,6 +10,7 @@ use App\Models\UniteMesure;
 use App\Http\Requests\StoreLotRecolteRequest;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class LotRecolteController extends Controller
 {
@@ -29,6 +30,7 @@ class LotRecolteController extends Controller
         $recolte = Recolte::where('id',$data['recolte_id'])->where('exploitation_id',$exploitation->id)->firstOrFail();
         $data['exploitation_id']=$exploitation->id;
         $data['campagne_id']=$recolte->campagne_id;
+        if ($request->hasFile('photo')) $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/lots", 'public');
         if (empty($data['code_lot'])) $data['code_lot'] = 'LOT-'.$recolte->id.'-'.now()->format('YmdHis');
         $lot=LotRecolte::create($data);
         AuditService::log('lot_recolte.creation',$lot,null,$lot->toArray(),$exploitation->id);
@@ -41,6 +43,7 @@ class LotRecolteController extends Controller
         $data=$request->validated();
         $recolte = Recolte::where('id',$data['recolte_id'])->where('exploitation_id',$exploitation->id)->firstOrFail();
         $data['campagne_id']=$recolte->campagne_id;
+        if ($request->hasFile('photo')) { if ($lot->photo) Storage::disk('public')->delete($lot->photo); $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/lots", 'public'); }
         $before=$lot->toArray(); $lot->update($data);
         AuditService::log('lot_recolte.modification',$lot,$before,$lot->toArray(),$exploitation->id);
         return back()->with('success','Lot mis à jour.');

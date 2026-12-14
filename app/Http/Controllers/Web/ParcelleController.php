@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Exploitation;
 use App\Models\Parcelle;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Services\AuditService;
 
 class ParcelleController extends Controller
@@ -34,7 +35,9 @@ class ParcelleController extends Controller
             'superficie' => ['required', 'numeric', 'min:0.01'],
             'localisation' => ['nullable', 'string', 'max:255'],
             'statut' => ['nullable', 'string', 'max:20'],
+            'photo' => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
+        if ($request->hasFile('photo')) $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/parcelles", 'public');
         $data['exploitation_id'] = $exploitation->id;
         $data['statut'] = $data['statut'] ?? 'active';
         $data['type_unite'] = $data['type_unite'] ?? 'parcelle';
@@ -56,7 +59,12 @@ class ParcelleController extends Controller
             'superficie' => ['required', 'numeric', 'min:0.01'],
             'localisation' => ['nullable', 'string', 'max:255'],
             'statut' => ['required', 'string', 'max:20'],
+            'photo' => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
+        if ($request->hasFile('photo')) {
+            if ($parcelle->photo) Storage::disk('public')->delete($parcelle->photo);
+            $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/parcelles", 'public');
+        }
         $before = $parcelle->toArray();
         $parcelle->update($data);
         AuditService::log('parcelle.modification', $parcelle, $before, $parcelle->toArray(), $exploitation->id);

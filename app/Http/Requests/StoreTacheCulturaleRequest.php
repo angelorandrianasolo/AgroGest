@@ -24,6 +24,7 @@ class StoreTacheCulturaleRequest extends FormRequest
             'statut' => ['required', 'in:planifiee,en_cours,faite,annulee'],
             'priorite' => ['required', 'in:basse,moyenne,haute,urgente'],
             'rappel_le' => ['nullable', 'date'],
+            'photo' => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ];
     }

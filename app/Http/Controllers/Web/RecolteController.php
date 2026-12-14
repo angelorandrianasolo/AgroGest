@@ -9,6 +9,7 @@ use App\Models\Recolte;
 use App\Models\UniteMesure;
 use App\Services\RecolteService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class RecolteController extends Controller
 {

@@ -2,7 +2,7 @@
 @section('content')
 <div class="page-head reveal"><div>
   <a class="back-link" href="{{ route('exploitations.show',$exploitation) }}">← Retour à l'exploitation</a>
-  <div class="page-kicker">Thème complémentaire</div>
+  <div class="page-kicker">Module</div>
   <h1>Compostage & recyclage — {{ $exploitation->nom }}</h1>
   <p class="muted">Valorisez les déchets organiques (résidus de récolte, fumier, tontes) : suivi des tas, température/humidité, retournements et maturité.</p>
 </div></div>
@@ -17,7 +17,7 @@
 <div class="grid-2 reveal delay-2">
   <div class="card">
     <div class="card-header"><div><h3>Nouveau compost</h3><p class="card-sub">Tas, bac ou lombricompostage.</p></div></div>
-    <form method="POST" action="{{ route('composts.store',$exploitation) }}" enctype="multipart/form-data">@csrf
+    <form enctype="multipart/form-data" method="POST" action="{{ route('composts.store',$exploitation) }}" enctype="multipart/form-data">@csrf
       <div class="grid">
         <div class="form-row"><label>Nom</label><input name="nom" required placeholder="Ex. Tas nord - fumier + pailles"></div>
         <div class="form-row"><label>Méthode</label><select name="methode">@foreach(['tas','bac','lombricompost','andain','autre'] as $m)<option value="{{$m}}">{{$m}}</option>@endforeach</select></div>
@@ -37,7 +37,7 @@
 
   <div class="card">
     <div class="card-header"><div><h3>Relevé / suivi</h3><p class="card-sub">Température, humidité, retournement.</p></div></div>
-    <form method="POST" action="{{ route('composts.suivis.store',$exploitation) }}" enctype="multipart/form-data">@csrf
+    <form enctype="multipart/form-data" method="POST" action="{{ route('composts.suivis.store',$exploitation) }}" enctype="multipart/form-data">@csrf
       <div class="grid">
         <div class="form-row"><label>Compost</label><select name="compost_id" required>@foreach($composts as $c)<option value="{{$c->id}}">{{$c->nom}}</option>@endforeach</select></div>
         <div class="form-row"><label>Date</label><input type="date" name="date_releve" value="{{ date('Y-m-d') }}" required></div>
@@ -77,7 +77,7 @@
           </details>
         @endif</td>
       </tr>
-    @empty<tr><td colspan="6" class="table-empty">Aucun compost.</td></tr>@endforelse
+    @empty<tr><td colspan="7" class="table-empty">Aucun compost.</td></tr>@endforelse
   </tbody></table></div>
   <div style="margin-top:10px;">{{ $composts->links() }}</div>
 </div>

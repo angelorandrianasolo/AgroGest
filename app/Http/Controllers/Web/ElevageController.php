@@ -42,8 +42,8 @@ class ElevageController extends Controller
             'effectif'=>['required','integer','min:0'],
             'date_entree'=>['nullable','date'],
             'statut'=>['required','in:actif,vendu,reforme,archive'],
-            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
             'notes'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         if ($request->hasFile('photo')) $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/elevage", 'public');
         $data['exploitation_id'] = $exploitation->id;
@@ -63,8 +63,8 @@ class ElevageController extends Controller
             'effectif'=>['required','integer','min:0'],
             'date_entree'=>['nullable','date'],
             'statut'=>['required','in:actif,vendu,reforme,archive'],
-            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
             'notes'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         if ($request->hasFile('photo')) {
             if ($troupeau->photo) Storage::disk('public')->delete($troupeau->photo);
@@ -95,8 +95,8 @@ class ElevageController extends Controller
             'veterinaire'=>['nullable','string','max:150'],
             'cout'=>['nullable','numeric','min:0'],
             'delai_retrait_jours'=>['nullable','integer','min:0'],
-            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
             'notes'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         $troupeau = Troupeau::where('exploitation_id',$exploitation->id)->findOrFail($data['troupeau_id']);
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
@@ -118,8 +118,10 @@ class ElevageController extends Controller
             'unite_id'=>['nullable','integer','exists:unites_mesure,id'],
             'cout'=>['nullable','numeric','min:0'],
             'notes'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         Troupeau::where('exploitation_id',$exploitation->id)->findOrFail($data['troupeau_id']);
+        if($request->hasFile('photo')) $data['photo']=$request->file('photo')->store("exploitations/{$exploitation->id}/elevage",'public');
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
         $a = AlimentationAnimal::create($data);
         AuditService::log('alimentation_animal.creation',$a,null,$a->toArray(),$exploitation->id);
@@ -138,8 +140,10 @@ class ElevageController extends Controller
             'prix_unitaire'=>['nullable','numeric','min:0'],
             'montant_total'=>['nullable','numeric','min:0'],
             'notes'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         Troupeau::where('exploitation_id',$exploitation->id)->findOrFail($data['troupeau_id']);
+        if($request->hasFile('photo')) $data['photo']=$request->file('photo')->store("exploitations/{$exploitation->id}/elevage",'public');
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
         $data['montant_total'] = $data['montant_total'] ?? ((float)$data['quantite'] * (float)($data['prix_unitaire'] ?? 0));
         $p = ProductionAnimale::create($data);

@@ -11,7 +11,7 @@ class UsageMateriel extends Model
 {
     use HasFactory, SoftDeletes;
     protected $table = 'usages_materiel';
-    protected $fillable = ['exploitation_id','campagne_id','activite_id','user_id','materiel_nom','date_utilisation','duree_heures','carburant_quantite','carburant_unite_id','cout','remarque'];
+    protected $fillable = ['exploitation_id','campagne_id','activite_id','user_id','materiel_nom','date_utilisation','duree_heures','carburant_quantite','carburant_unite_id','cout','remarque', 'photo',];
     protected function casts(): array { return ['date_utilisation'=>'date','duree_heures'=>'decimal:2','carburant_quantite'=>'decimal:3','cout'=>'decimal:2']; }
     public function exploitation(): BelongsTo { return $this->belongsTo(Exploitation::class); }
     public function campagne(): BelongsTo { return $this->belongsTo(Campagne::class); }

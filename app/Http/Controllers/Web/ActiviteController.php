@@ -7,6 +7,7 @@ use App\Models\Activite;
 use App\Models\Campagne;
 use App\Models\Exploitation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Services\AuditService;
 use App\Services\CacheService;
 
@@ -76,6 +77,10 @@ class ActiviteController extends Controller
             'date_activite' => ['required','date'],
             'cout' => ['nullable','numeric','min:0'],
         ]);
+        if ($request->hasFile('photo')) {
+            if ($activite->photo) Storage::disk('public')->delete($activite->photo);
+            $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/activites", 'public');
+        }
         $before = $activite->toArray();
         $activite->update($data);
         AuditService::log('activite.modification', $activite, $before, $activite->toArray(), $exploitation->id);

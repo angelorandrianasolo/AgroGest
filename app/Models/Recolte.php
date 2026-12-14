@@ -14,8 +14,7 @@ class Recolte extends Model
 
     protected $fillable = [
         'exploitation_id', 'campagne_id', 'user_id', 'unite_id', 'quantite',
-        'date_recolte', 'statut', 'validee_par', 'validee_le', 'motif_rejet',
-    ];
+        'date_recolte', 'statut', 'validee_par', 'validee_le', 'motif_rejet', 'photo',];
 
     protected function casts(): array
     {

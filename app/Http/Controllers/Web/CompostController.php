@@ -41,8 +41,8 @@ class CompostController extends Controller
             'volume'=>['nullable','numeric','min:0'],
             'unite_id'=>['nullable','integer','exists:unites_mesure,id'],
             'localisation'=>['nullable','string','max:150'],
-            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
             'notes'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         if ($request->hasFile('photo')) $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/composts", 'public');
         $data['exploitation_id'] = $exploitation->id;
@@ -65,8 +65,8 @@ class CompostController extends Controller
             'volume'=>['nullable','numeric','min:0'],
             'unite_id'=>['nullable','integer','exists:unites_mesure,id'],
             'localisation'=>['nullable','string','max:150'],
-            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
             'notes'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         if ($request->hasFile('photo')) {
             if ($compost->photo) Storage::disk('public')->delete($compost->photo);
@@ -96,8 +96,8 @@ class CompostController extends Controller
             'temperature'=>['nullable','numeric','min:-20','max:120'],
             'humidite'=>['nullable','numeric','min:0','max:100'],
             'action'=>['required','in:controle,retournement,arrosage,ajout_matiere'],
-            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
             'notes'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         Compost::where('exploitation_id',$exploitation->id)->findOrFail($data['compost_id']);
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$user->id;

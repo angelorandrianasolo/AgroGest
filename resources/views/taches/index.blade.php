@@ -8,7 +8,7 @@
 @if($rappels > 0)<div class="alert" style="margin-bottom:12px;">🔔 {{ $rappels }} rappel(s) de tâche dû(s) aujourd'hui ou en retard.</div>@endif
 <div class="card reveal delay-1">
   <div class="card-header"><div><h3>Nouvelle tâche planifiée</h3><p class="card-sub">Le rappel permet d'anticiper l'intervention (planning fin / rappel).</p></div></div>
-  <form method="POST" action="{{ route('taches.store',$exploitation) }}">@csrf
+  <form method="POST" action="{{ route('taches.store',$exploitation) }}" enctype="multipart/form-data">@csrf
     <div class="grid">
       <div class="form-row"><label>Titre</label><input name="titre" required value="{{ old('titre') }}" placeholder="Ex. Semis tomate pépinière"></div>
       <div class="form-row"><label>Type</label><select name="type">@foreach(['pepiniere','preparation_sol','semis','repiquage','irrigation','fertilisation','desherbage','traitement','paillage','tuteurage','recolte','conditionnement','entretien','general'] as $t)<option value="{{ $t }}">{{ str_replace('_',' ',$t) }}</option>@endforeach</select></div>
@@ -44,7 +44,7 @@
       <td><span class="badge {{ $t->statut==='faite'?'validee':($t->statut==='annulee'?'annulee':'en_attente') }}">{{ str_replace('_',' ',$t->statut) }}</span></td>
       <td>
         <details><summary class="btn secondary sm">Modifier</summary>
-          <form method="POST" action="{{ route('taches.update',[$exploitation,$t]) }}" style="margin-top:8px;min-width:280px;">@csrf
+          <form method="POST" action="{{ route('taches.update',[$exploitation,$t]) }}" style="margin-top:8px;min-width:280px;" enctype="multipart/form-data">@csrf
             <div class="form-row"><label>Titre</label><input name="titre" value="{{ $t->titre }}" required></div>
             <div class="form-row"><label>Type</label><input name="type" value="{{ $t->type }}" required></div>
             <div class="form-row"><label>Campagne</label><select name="campagne_id"><option value="">—</option>@foreach($campagnes as $c)<option value="{{$c->id}}" @selected((string)$t->campagne_id===(string)$c->id)>{{$c->nom}}</option>@endforeach</select></div>

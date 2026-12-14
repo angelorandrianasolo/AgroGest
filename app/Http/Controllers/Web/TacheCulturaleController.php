@@ -8,6 +8,7 @@ use App\Models\TacheCulturale;
 use App\Http\Requests\StoreTacheCulturaleRequest;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class TacheCulturaleController extends Controller
 {
@@ -45,6 +46,7 @@ class TacheCulturaleController extends Controller
         $this->authorizeMember($request,$exploitation);
         $data = $request->validated();
         $this->assertTenant($exploitation,$data);
+        if ($request->hasFile('photo')) $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/taches", 'public');
         $data['exploitation_id']=$exploitation->id;
         $data['cree_par']=$request->user()->id;
         $t = TacheCulturale::create($data);
@@ -58,6 +60,7 @@ class TacheCulturaleController extends Controller
         abort_unless($tache->exploitation_id===$exploitation->id,404);
         $data = $request->validated();
         $this->assertTenant($exploitation,$data);
+        if ($request->hasFile('photo')) { if ($tache->photo) Storage::disk('public')->delete($tache->photo); $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/taches", 'public'); }
         $before=$tache->toArray();
         $tache->update($data);
         AuditService::log('tache.modification',$tache,$before,$tache->toArray(),$exploitation->id);

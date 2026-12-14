@@ -12,8 +12,7 @@ class Activite extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'exploitation_id', 'campagne_id', 'user_id', 'type', 'description', 'date_activite', 'cout',
-    ];
+        'exploitation_id', 'campagne_id', 'user_id', 'type', 'description', 'date_activite', 'cout', 'photo',];
 
     protected function casts(): array
     {

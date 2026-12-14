@@ -8,6 +8,7 @@ use App\Models\Irrigation;
 use App\Models\UniteMesure;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class IrrigationController extends Controller
 {
@@ -35,9 +36,11 @@ class IrrigationController extends Controller
             'materiel'=>['nullable','string','max:150'],
             'cout'=>['nullable','numeric','min:0'],
             'remarque'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         abort_unless($exploitation->campagnes()->where('id',$data['campagne_id'])->exists(),422);
         if(!empty($data['parcelle_id'])) abort_unless($exploitation->parcelles()->where('id',$data['parcelle_id'])->exists(),422);
+        if ($request->hasFile('photo')) $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/irrigations", 'public');
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
         $i=Irrigation::create($data);
         AuditService::log('irrigation.creation',$i,null,$i->toArray(),$exploitation->id);
@@ -58,9 +61,11 @@ class IrrigationController extends Controller
             'materiel'=>['nullable','string','max:150'],
             'cout'=>['nullable','numeric','min:0'],
             'remarque'=>['nullable','string'],
+            'photo'=>['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ]);
         abort_unless($exploitation->campagnes()->where('id',$data['campagne_id'])->exists(),422);
         if(!empty($data['parcelle_id'])) abort_unless($exploitation->parcelles()->where('id',$data['parcelle_id'])->exists(),422);
+        if ($request->hasFile('photo')) { if ($irrigation->photo) Storage::disk('public')->delete($irrigation->photo); $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/irrigations", 'public'); }
         $before=$irrigation->toArray(); $irrigation->update($data);
         AuditService::log('irrigation.modification',$irrigation,$before,$irrigation->toArray(),$exploitation->id);
         return back()->with('success','Irrigation mise à jour.');
