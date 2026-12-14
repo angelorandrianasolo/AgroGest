@@ -7,6 +7,7 @@ use App\Models\Exploitation;
 use App\Models\Vente;
 use App\Models\UniteMesure;
 use App\Models\OperationFinanciere;
+use App\Http\Requests\StoreVenteRequest;
 use App\Services\AuditService;
 use App\Services\CacheService;
 use Illuminate\Http\Request;
@@ -27,10 +28,10 @@ class VenteController extends Controller
         return view('ventes.index', compact('exploitation','ventes','campagnes','recoltes','lots','clients','unites'));
     }
 
-    public function store(Request $request, Exploitation $exploitation)
+    public function store(StoreVenteRequest $request, Exploitation $exploitation)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403);
-        $data = $this->validated($request);
+        $data = $request->validated();
         $data = $this->assertTenant($exploitation,$data);
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
         $data['montant_total'] = $data['montant_total'] ?? ((float)$data['quantite'] * (float)($data['prix_unitaire'] ?? 0));
@@ -59,10 +60,10 @@ class VenteController extends Controller
         return back()->with('success','Vente enregistrée.');
     }
 
-    public function update(Request $request, Exploitation $exploitation, Vente $vente)
+    public function update(StoreVenteRequest $request, Exploitation $exploitation, Vente $vente)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($vente->exploitation_id===$exploitation->id,404);
-        $data=$this->validated($request); $data = $this->assertTenant($exploitation,$data);
+        $data=$request->validated(); $data = $this->assertTenant($exploitation,$data);
         $data['montant_total'] = $data['montant_total'] ?? ((float)$data['quantite'] * (float)($data['prix_unitaire'] ?? 0));
         $before=$vente->toArray(); $vente->update($data);
         AuditService::log('vente.modification',$vente,$before,$vente->toArray(),$exploitation->id);
@@ -106,27 +107,6 @@ class VenteController extends Controller
         }, $filename, $headers);
     }
 
-    private function validated(Request $request): array
-    {
-        return $request->validate([
-            'campagne_id'=>['nullable','integer','exists:campagnes,id'],
-            'recolte_id'=>['nullable','integer','exists:recoltes,id'],
-            'lot_recolte_id'=>['nullable','integer','exists:lots_recoltes,id'],
-            'client_id'=>['nullable','integer','exists:clients,id'],
-            'numero_document'=>['nullable','string','max:60'],
-            'type_document'=>['required','in:vente,bon_livraison,facture'],
-            'date_vente'=>['required','date'],
-            'produit'=>['required','string','max:150'],
-            'quantite'=>['required','numeric','min:0.001'],
-            'unite_id'=>['nullable','integer','exists:unites_mesure,id'],
-            'prix_unitaire'=>['nullable','numeric','min:0'],
-            'montant_total'=>['nullable','numeric','min:0'],
-            'statut'=>['required','in:brouillon,confirmee,livree,payee,annulee'],
-            'mode_paiement'=>['nullable','string','max:40'],
-            'notes'=>['nullable','string'],
-            'enregistrer_recette'=>['nullable','boolean'],
-        ]);
-    }
     private function assertTenant(Exploitation $exploitation, array $data): array
     {
         if(!empty($data['campagne_id'])) abort_unless($exploitation->campagnes()->where('id',$data['campagne_id'])->exists(),422);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\Exploitation;
 use App\Models\TacheCulturale;
+use App\Http\Requests\StoreTacheCulturaleRequest;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
 
@@ -39,22 +40,10 @@ class TacheCulturaleController extends Controller
         return view('taches.calendrier', compact('exploitation','groupes'));
     }
 
-    public function store(Request $request, Exploitation $exploitation)
+    public function store(StoreTacheCulturaleRequest $request, Exploitation $exploitation)
     {
         $this->authorizeMember($request,$exploitation);
-        $data = $request->validate([
-            'campagne_id'=>['nullable','integer','exists:campagnes,id'],
-            'parcelle_id'=>['nullable','integer','exists:parcelles,id'],
-            'responsable_id'=>['nullable','integer','exists:users,id'],
-            'titre'=>['required','string','max:180'],
-            'type'=>['required','string','max:60'],
-            'date_prevue'=>['required','date'],
-            'date_realisation'=>['nullable','date'],
-            'statut'=>['required','in:planifiee,en_cours,faite,annulee'],
-            'priorite'=>['required','in:basse,moyenne,haute'],
-            'rappel_le'=>['nullable','date'],
-            'notes'=>['nullable','string'],
-        ]);
+        $data = $request->validated();
         $this->assertTenant($exploitation,$data);
         $data['exploitation_id']=$exploitation->id;
         $data['cree_par']=$request->user()->id;
@@ -63,23 +52,11 @@ class TacheCulturaleController extends Controller
         return back()->with('success','Tâche planifiée.');
     }
 
-    public function update(Request $request, Exploitation $exploitation, TacheCulturale $tache)
+    public function update(StoreTacheCulturaleRequest $request, Exploitation $exploitation, TacheCulturale $tache)
     {
         $this->authorizeMember($request,$exploitation);
         abort_unless($tache->exploitation_id===$exploitation->id,404);
-        $data = $request->validate([
-            'campagne_id'=>['nullable','integer','exists:campagnes,id'],
-            'parcelle_id'=>['nullable','integer','exists:parcelles,id'],
-            'responsable_id'=>['nullable','integer','exists:users,id'],
-            'titre'=>['required','string','max:180'],
-            'type'=>['required','string','max:60'],
-            'date_prevue'=>['required','date'],
-            'date_realisation'=>['nullable','date'],
-            'statut'=>['required','in:planifiee,en_cours,faite,annulee'],
-            'priorite'=>['required','in:basse,moyenne,haute'],
-            'rappel_le'=>['nullable','date'],
-            'notes'=>['nullable','string'],
-        ]);
+        $data = $request->validated();
         $this->assertTenant($exploitation,$data);
         $before=$tache->toArray();
         $tache->update($data);

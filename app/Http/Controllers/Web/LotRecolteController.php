@@ -7,6 +7,7 @@ use App\Models\Exploitation;
 use App\Models\LotRecolte;
 use App\Models\Recolte;
 use App\Models\UniteMesure;
+use App\Http\Requests\StoreLotRecolteRequest;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
 
@@ -21,10 +22,10 @@ class LotRecolteController extends Controller
         return view('lots.index', compact('exploitation','lots','recoltes','unites'));
     }
 
-    public function store(Request $request, Exploitation $exploitation)
+    public function store(StoreLotRecolteRequest $request, Exploitation $exploitation)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403);
-        $data=$this->validated($request);
+        $data=$request->validated();
         $recolte = Recolte::where('id',$data['recolte_id'])->where('exploitation_id',$exploitation->id)->firstOrFail();
         $data['exploitation_id']=$exploitation->id;
         $data['campagne_id']=$recolte->campagne_id;
@@ -34,10 +35,10 @@ class LotRecolteController extends Controller
         return back()->with('success','Lot de récolte créé.');
     }
 
-    public function update(Request $request, Exploitation $exploitation, LotRecolte $lot)
+    public function update(StoreLotRecolteRequest $request, Exploitation $exploitation, LotRecolte $lot)
     {
         abort_unless($request->user()->estGestionnaire($exploitation->id),403); abort_unless($lot->exploitation_id===$exploitation->id,404);
-        $data=$this->validated($request);
+        $data=$request->validated();
         $recolte = Recolte::where('id',$data['recolte_id'])->where('exploitation_id',$exploitation->id)->firstOrFail();
         $data['campagne_id']=$recolte->campagne_id;
         $before=$lot->toArray(); $lot->update($data);
@@ -58,22 +59,5 @@ class LotRecolteController extends Controller
         abort_unless($lot->exploitation_id === $exploitation->id, 404);
         $lot->load(['recolte.campagne.culture','recolte.campagne.parcelle','unite','exploitation']);
         return view('lots.print', compact('exploitation','lot'));
-    }
-
-    private function validated(Request $request): array
-    {
-        return $request->validate([
-            'recolte_id'=>['required','integer','exists:recoltes,id'],
-            'code_lot'=>['nullable','string','max:80'],
-            'date_conditionnement'=>['nullable','date'],
-            'quantite'=>['required','numeric','min:0.001'],
-            'unite_id'=>['nullable','integer','exists:unites_mesure,id'],
-            'calibre'=>['nullable','string','max:60'],
-            'qualite'=>['nullable','string','max:60'],
-            'quantite_ecartee'=>['nullable','numeric','min:0'],
-            'motif_ecart'=>['nullable','string','max:255'],
-            'statut'=>['required','in:stocke,vendu,detruit'],
-            'notes'=>['nullable','string'],
-        ]);
     }
 }
