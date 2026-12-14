@@ -61,7 +61,7 @@ class MaraichageModulesTest extends TestCase
         $clientId = \App\Models\Client::where('nom','Client A')->value('id');
 
         $recolte = Recolte::create([
-            'exploitation_id'=>$exploitation->id,'campagne_id'=>$campagne->id,'date_recolte'=>now()->toDateString(),'quantite'=>50,'unite_id'=>$unite->id,'statut_validation'=>'validee','validee_par'=>$user->id,'saisie_par'=>$user->id,'user_id'=>$user->id
+            'exploitation_id'=>$exploitation->id,'campagne_id'=>$campagne->id,'date_recolte'=>now()->toDateString(),'quantite'=>50,'unite_id'=>$unite->id,'statut'=>'validee','validee_par'=>$user->id,'validee_le'=>now(),'user_id'=>$user->id
         ]);
         $this->actingAs($user)->post(route('ventes.store',$exploitation), [
             'type_document'=>'vente','date_vente'=>now()->toDateString(),'client_id'=>$clientId,'campagne_id'=>$campagne->id,'recolte_id'=>$recolte->id,
