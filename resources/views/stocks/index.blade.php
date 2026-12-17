@@ -26,7 +26,7 @@
             </div>
             <div class="grid">
                 <div class="form-row"><label>Seuil d'alerte</label><input type="number" step="0.001" min="0" name="seuil_alerte" value="{{ old('seuil_alerte') }}" placeholder="Quantité minimale"></div>
-                <div class="form-row"><label>Photo étiquette (optionnel)</label><input type="file" name="photo_etiquette" accept="image/*"></div>
+                <div class="form-row"><label>Photo étiquette (optionnel)</label><input type="file" name="photo_etiquette" accept="image/*" data-preview><p class="muted" style="font-size:.8rem;margin-top:6px;">Photo du produit/étiquette pour identifier rapidement l’intrant.</p><img data-preview-img style="display:none;margin-top:8px;max-height:140px;border-radius:12px;border:1px solid var(--line);"/></div>
             </div>
             <div class="form-actions"><button class="btn" type="submit">Créer l'intrant</button></div>
         </form>

@@ -11,6 +11,7 @@ use App\Http\Requests\StoreVenteRequest;
 use App\Services\AuditService;
 use App\Services\CacheService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -33,6 +34,7 @@ class VenteController extends Controller
         abort_unless($request->user()->estGestionnaire($exploitation->id),403);
         $data = $request->validated();
         $data = $this->assertTenant($exploitation,$data);
+        if ($request->hasFile('photo')) $data['photo'] = $request->file('photo')->store("exploitations/{$exploitation->id}/ventes", 'public');
         $data['exploitation_id']=$exploitation->id; $data['user_id']=$request->user()->id;
         $data['montant_total'] = $data['montant_total'] ?? ((float)$data['quantite'] * (float)($data['prix_unitaire'] ?? 0));
         if (empty($data['numero_document'])) $data['numero_document'] = $this->numero($exploitation, $data['type_document']);
