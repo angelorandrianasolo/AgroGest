@@ -7,7 +7,7 @@
 </div></div>
 <div class="card reveal delay-1">
   <div class="card-header"><div><h3>Nouvelle variété</h3></div></div>
-  <form method="POST" action="{{ route('varietes.store',$exploitation) }}">@csrf
+  <form method="POST" action="{{ route('varietes.store',$exploitation) }}" enctype="multipart/form-data">@csrf
     <div class="grid">
       <div class="form-row"><label>Culture</label><select name="culture_id" required>@foreach($cultures as $c)<option value="{{ $c->id }}">{{ $c->nom }}</option>@endforeach</select></div>
       <div class="form-row"><label>Nom de la variété</label><input name="nom" required value="{{ old('nom') }}" placeholder="Ex. Roma VF"></div>
@@ -20,7 +20,7 @@
 </div>
 <div class="card reveal delay-2" style="margin-top:14px;">
   <div class="card-header"><div><h3>Variétés disponibles</h3></div><span class="badge">{{ $varietes->count() }} variété(s)</span></div>
-  <div class="table-wrap"><table><thead><tr><th>Culture</th><th>Variété</th><th>Cycle</th><th>Portée</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>Photo</th><th>Culture</th><th>Variété</th><th>Cycle</th><th>Portée</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
   @forelse($varietes as $v)
     <tr>
       <td>{{ $v->culture?->nom }}</td><td><strong>{{ $v->nom }}</strong><div class="muted">{{ $v->description }}</div></td><td>{{ $v->cycle_jours ?: '—' }}</td>
@@ -29,7 +29,7 @@
       <td>
         @if($v->exploitation_id === $exploitation->id)
         <details><summary class="btn secondary sm">Modifier</summary>
-          <form method="POST" action="{{ route('varietes.update',[$exploitation,$v]) }}" style="margin-top:8px;min-width:260px;">@csrf
+          <form method="POST" action="{{ route('varietes.update',[$exploitation,$v]) }}" style="margin-top:8px;min-width:260px;" enctype="multipart/form-data">@csrf
             <div class="form-row"><label>Culture</label><select name="culture_id">@foreach($cultures as $c)<option value="{{ $c->id }}" @selected($v->culture_id==$c->id)>{{ $c->nom }}</option>@endforeach</select></div>
             <div class="form-row"><label>Nom</label><input name="nom" value="{{ $v->nom }}" required></div>
             <div class="form-row"><label>Cycle</label><input name="cycle_jours" value="{{ $v->cycle_jours }}"></div>

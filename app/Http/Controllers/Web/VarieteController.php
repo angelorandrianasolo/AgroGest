@@ -8,6 +8,7 @@ use App\Models\Culture;
 use App\Models\Variete;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class VarieteController extends Controller
 {

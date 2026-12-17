@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Variete extends Model
 {
     use HasFactory, SoftDeletes;
-    protected $fillable = ['culture_id','exploitation_id','nom','cycle_jours','description','actif'];
+    protected $fillable = ['culture_id','exploitation_id','nom','cycle_jours','description','actif','photo'];
     protected function casts(): array { return ['actif' => 'boolean']; }
     public function culture(): BelongsTo { return $this->belongsTo(Culture::class); }
     public function exploitation(): BelongsTo { return $this->belongsTo(Exploitation::class); }
